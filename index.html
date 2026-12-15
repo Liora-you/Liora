@@ -585,11 +585,206 @@ section { padding: 120px 9%; }
   max-width: 620px;
 }
 
+/* 阶段序号 */
+
+.timeline-date .st-num {
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: #c2a1a9;
+  margin-right: 11px;
+}
+
+/* 事实清单（学术背景） */
+
+.exp-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 42px;
+  max-width: 680px;
+  margin: 24px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.exp-facts div {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 14px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.exp-facts dt {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #b28e98;
+  padding-top: 2px;
+}
+
+.exp-facts dd {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--ink);
+}
+
+/* 经历条目 */
+
+.exp-list {
+  list-style: none;
+  max-width: 680px;
+  margin: 24px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.exp-list li {
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.exp-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin-bottom: 7px;
+}
+
+.exp-list strong {
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: .5px;
+  color: var(--ink);
+}
+
+.exp-list em {
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #b28e98;
+}
+
+.exp-list p {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.95;
+  color: var(--muted);
+  max-width: 620px;
+}
+
+/* 范围注记 */
+
+.exp-note {
+  font-size: 11px;
+  line-height: 1.95;
+  color: #a98b93;
+  font-style: italic;
+  max-width: 620px;
+  margin: 22px 0 0;
+  padding-left: 15px;
+  border-left: 2px solid var(--pink);
+}
+
+/* 预留展示位 */
+
+.exp-reserve {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  max-width: 680px;
+  margin: 24px 0 0;
+}
+
+.exp-reserve .exp-slot {
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(145deg,#eee4e5,#d8c6ca);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.exp-reserve .exp-slot span {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #8b7d81;
+  text-align: center;
+  padding: 14px;
+  line-height: 1.8;
+}
+
+.exp-reserve .exp-slot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 经历板块链接 */
+
+.exp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 24px;
+  padding: 13px 20px;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  transition: .3s;
+}
+
+.exp-link:hover {
+  background: var(--ink);
+  color: white;
+}
+
 /* SKILLS */
 
 #skills { background: #eee9e9; }
 
-.skills-header { margin-bottom: 50px; }
+.skills-header { margin-bottom: 55px; }
+
+/* 分区小标题 A / B */
+
+.block-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-bottom: 30px;
+}
+
+.block-letter {
+  font-family: var(--serif);
+  font-size: 15px;
+  color: #c2a1a9;
+}
+
+.block-title {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 400;
+  margin: 0;
+}
+
+.block-sub {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.block-rule {
+  flex: 1;
+  min-width: 40px;
+  height: 1px;
+  background: #d7ccce;
+  transform: translateY(-4px);
+}
+
+/* A — 技能卡片 */
 
 .skills-grid {
   display: grid;
@@ -599,67 +794,537 @@ section { padding: 120px 9%; }
 }
 
 .skill-box {
-  padding: 30px 23px;
+  padding: 32px 24px 30px;
   border-right: 1px solid #d7ccce;
   border-bottom: 1px solid #d7ccce;
-  min-height: 190px;
+  min-height: 270px;
   transition: .3s;
+  display: flex;
+  flex-direction: column;
 }
 
 .skill-box:hover { background: rgba(255,255,255,.45); }
+
+.skill-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
 
 .skill-num {
   font-family: var(--serif);
   color: #b28e98;
   font-size: 25px;
+  line-height: 1;
+}
+
+.skill-icon {
+  width: 26px;
+  height: 26px;
+  color: #c2a1a9;
+  flex: none;
 }
 
 .skill-box h3 {
   font-family: var(--serif);
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 400;
-  margin: 13px 0;
+  line-height: 1.3;
+  margin: 0;
 }
 
-.skill-box p {
+.skill-name-zh {
   font-size: 11px;
+  letter-spacing: 2px;
+  color: #b28e98;
+  margin-top: 8px;
+}
+
+.skill-list {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  border-top: 1px solid #e2d8da;
+}
+
+.skill-list li {
+  position: relative;
+  padding: 11px 0 11px 15px;
+  font-size: 11px;
+  line-height: 1.75;
   color: var(--muted);
-  line-height: 2;
+  border-bottom: 1px solid #e2d8da;
 }
 
-/* APPROACH */
+.skill-list li:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 19px;
+  width: 7px;
+  height: 1px;
+  background: #c2a1a9;
+}
 
-#approach { background: var(--bg); }
+.skills-note {
+  margin: 26px 0 0;
+  padding-left: 15px;
+  border-left: 2px solid var(--pink);
+  font-size: 10.5px;
+  line-height: 1.95;
+  font-style: italic;
+  color: #a98b93;
+  max-width: 760px;
+}
 
-.approach-grid {
+/* B — 思维方式 */
+
+.mindset-block {
+  margin-top: 95px;
+  padding: 60px 55px 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.mind-list { border-top: 1px solid var(--line); }
+
+.mind-item {
   display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 25px;
-  margin-top: 50px;
+  grid-template-columns: 105px 290px 1fr;
+  gap: 45px;
+  align-items: start;
+  padding: 36px 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.approach-card {
-  border-top: 1px solid var(--pink);
-  padding-top: 25px;
-}
-
-.approach-card .num {
+.mind-num {
   font-family: var(--serif);
-  font-size: 36px;
+  font-size: 54px;
+  line-height: .9;
+  color: #d9c5ca;
+}
+
+.mind-key {
+  font-family: var(--serif);
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.mind-key-zh {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #b28e98;
+  margin-top: 10px;
+}
+
+.mind-desc {
+  margin: 5px 0 0;
+  font-size: 12px;
+  line-height: 2.05;
+  color: var(--muted);
+  max-width: 470px;
+}
+
+/* PERSONAL NOTE */
+
+#note { background: var(--bg); }
+
+.note-block { margin-top: 85px; }
+
+.note-desc {
+  margin: 0 0 28px;
+  font-size: 12px;
+  line-height: 2;
+  color: var(--muted);
+  max-width: 560px;
+}
+
+/* 01 — MEET ME */
+
+.meet-frame {
+  position: relative;
+  width: min(880px, 100%);
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(135deg,#eee4e5,#d9c5ca);
+  overflow: hidden;
+}
+
+.meet-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #252225;
+}
+
+.meet-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+  padding: 24px;
+}
+
+.meet-placeholder:before {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 1px solid rgba(52,50,53,.13);
+  pointer-events: none;
+}
+
+.meet-play {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  border: 1px solid var(--ink);
+  background: rgba(252,251,250,.72);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+}
+
+.meet-play svg { margin-left: 4px; }
+
+.meet-pending {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #75666b;
+}
+
+.meet-hint {
+  font-size: 11px;
+  line-height: 1.9;
+  letter-spacing: .5px;
+  color: #8b7d81;
+  max-width: 330px;
+}
+
+.meet-caption {
+  margin-top: 14px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+/* 02 — EXPLORE MY WORLD */
+
+.explore {
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  gap: 70px;
+  align-items: start;
+}
+
+.explore-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.explore-key {
+  position: relative;
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  align-items: baseline;
+  padding: 22px 0 20px;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  text-align: left;
+  color: var(--taupe);
+  transition: color .35s ease, padding-left .5s cubic-bezier(.2,.7,.2,1);
+}
+
+.explore-key:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 1px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .6s cubic-bezier(.2,.7,.2,1);
+}
+
+.explore-key-num {
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: #c9b3b9;
+  transition: color .35s ease;
+}
+
+.explore-key-word {
+  font-family: var(--serif);
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.explore-key-sub {
+  grid-column: 2;
+  margin-top: 8px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #c2a9af;
+  transition: color .35s ease;
+}
+
+.explore-key:hover,
+.explore-key.is-active {
+  color: var(--ink);
+  padding-left: 12px;
+}
+
+.explore-key:hover .explore-key-sub,
+.explore-key.is-active .explore-key-sub { color: #b28e98; }
+
+.explore-key.is-active .explore-key-num { color: #b28e98; }
+
+.explore-key.is-active:before { transform: scaleX(1); }
+
+.explore-panel { display: grid; }
+
+.explore-pane {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition: opacity .4s ease, transform .5s cubic-bezier(.2,.7,.2,1), visibility 0s linear .4s;
+}
+
+.explore-pane.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition: opacity .55s ease .12s, transform .65s cubic-bezier(.2,.7,.2,1) .12s, visibility 0s;
+}
+
+.explore-pane-num {
+  font-family: var(--serif);
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #b28e98;
+}
+
+.explore-pane-word {
+  font-family: var(--serif);
+  font-size: clamp(30px, 4vw, 46px);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 10px 0 0;
+}
+
+.explore-pane-sub {
+  margin-top: 10px;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #b28e98;
+}
+
+.explore-pane-desc {
+  margin: 24px 0 0;
+  font-size: 13px;
+  line-height: 2.1;
+  color: var(--muted);
+  max-width: 520px;
+}
+
+.explore-related-label {
+  margin-top: 34px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: #b28e98;
+}
+
+.explore-link {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 42px 1fr 22px;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 0;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  text-align: left;
+  color: var(--ink);
+  transition: padding-left .4s cubic-bezier(.2,.7,.2,1);
+}
+
+.explore-link-num {
+  font-family: var(--serif);
+  font-size: 12px;
   color: #c2a1a9;
 }
 
-.approach-card h3 {
+.explore-link-title {
   font-family: var(--serif);
-  font-size: 23px;
-  font-weight: 400;
-  margin: 15px 0;
+  font-size: 19px;
+  transition: color .3s ease;
 }
 
-.approach-card p {
+.explore-link-arrow {
+  justify-self: end;
+  font-size: 14px;
   color: var(--muted);
-  font-size: 12px;
-  line-height: 2;
+  transition: transform .35s cubic-bezier(.2,.7,.2,1), color .3s ease;
+}
+
+.explore-link:hover { padding-left: 10px; }
+
+.explore-link:hover .explore-link-title { color: #a77e89; }
+
+.explore-link:hover .explore-link-arrow {
+  color: var(--ink);
+  transform: translate(3px, -3px);
+}
+
+/* 03 — A LITTLE MESSAGE */
+
+.letter-stage {
+  width: min(600px, 100%);
+  margin: 0 auto;
+  padding-top: 105px;
+}
+
+.letter-env {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 200px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.env-back,
+.env-front,
+.env-flap { position: absolute; left: 0; right: 0; }
+
+.env-back {
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  background: #e7dcde;
+}
+
+.env-front {
+  top: 0;
+  bottom: 0;
+  z-index: 3;
+  background: linear-gradient(160deg,#e2d3d6,#d7c5c9);
+  clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+}
+
+.env-flap {
+  top: 0;
+  height: 58%;
+  z-index: 4;
+  background: linear-gradient(180deg,#dccbce,#d0bcc1);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform .75s cubic-bezier(.4,0,.2,1), z-index 0s linear .35s;
+}
+
+.letter.is-open .env-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.env-seal {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  transform: translate(-50%, -50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #c2a1a9;
+  color: #fcfbfa;
+  font-family: var(--serif);
+  font-size: 17px;
+  display: grid;
+  place-items: center;
+  z-index: 5;
+  transition: opacity .35s ease;
+}
+
+.letter.is-open .env-seal { opacity: 0; }
+
+.letter-cta {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: var(--muted);
+  transition: color .3s ease;
+}
+
+.letter-env:hover + .letter-cta { color: var(--ink); }
+
+.letter-paper {
+  position: relative;
+  z-index: 2;
+  margin-top: -28px;
+  background: var(--paper);
+  box-shadow: 0 18px 50px rgba(52,50,53,.08);
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  padding: 0 42px;
+  border: 0 solid var(--line);
+  transform: translateY(-18px);
+  transition: max-height .8s cubic-bezier(.2,.7,.2,1),
+              opacity .5s ease,
+              transform .65s cubic-bezier(.2,.7,.2,1),
+              padding .5s ease,
+              border-width .3s ease;
+}
+
+.letter.is-open .letter-paper {
+  max-height: 560px;
+  opacity: 1;
+  padding: 40px 42px 36px;
+  border-width: 1px;
+  transform: translateY(0);
+}
+
+.letter-paper:before {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 1px;
+  background: var(--pink);
+  margin-bottom: 22px;
+}
+
+.letter-paper p {
+  margin: 0 0 14px;
+  font-size: 12.5px;
+  line-height: 2.15;
+  color: #6d676a;
+}
+
+.letter-paper .letter-sign {
+  margin: 24px 0 0;
+  text-align: right;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 16px;
+  color: #a98b93;
 }
 
 /* CONTACT */
@@ -727,6 +1392,8 @@ footer {
   width: min(1080px, 100%);
   max-height: 92vh;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   position: relative;
   padding: 55px 7%;
   border: 1px solid rgba(255,255,255,.5);
@@ -809,6 +1476,7 @@ footer {
 }
 
 .modal-cover img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -844,6 +1512,7 @@ footer {
   font-size: 10px;
   letter-spacing: .7px;
   transition: .3s;
+  cursor: pointer;
 }
 
 .modal-section-nav a:hover {
@@ -883,7 +1552,123 @@ footer {
   margin-bottom: 25px;
 }
 
-/* WORK GALLERY */
+/* SECTION KICKER + META */
+
+.modal-section-kicker {
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #b28e98;
+  margin: -4px 0 16px;
+  font-weight: 600;
+}
+
+.modal-meta {
+  display: grid;
+  gap: 9px;
+  max-width: 620px;
+  margin: 0 0 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.modal-meta div {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 14px;
+  align-items: baseline;
+}
+
+.modal-meta dt {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #b28e98;
+}
+
+.modal-meta dd {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+/* 展示点列表 */
+
+.modal-points {
+  list-style: none;
+  max-width: 660px;
+  margin: 0 0 30px;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.modal-points li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 16px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.modal-points .pt-num {
+  font-family: var(--serif);
+  font-size: 13px;
+  color: #b28e98;
+  letter-spacing: 1px;
+  padding-top: 2px;
+}
+
+.modal-points strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .6px;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.modal-points p {
+  font-size: 11.5px;
+  line-height: 1.95;
+  color: var(--muted);
+}
+
+/* 范围说明 / 补充注记 */
+
+.modal-section-note {
+  font-size: 11px;
+  line-height: 1.95;
+  color: #a98b93;
+  font-style: italic;
+  max-width: 620px;
+  margin: 0 0 28px;
+  padding-left: 15px;
+  border-left: 2px solid var(--pink);
+}
+
+/* 分类内链接 */
+
+.modal-section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  margin: 0 0 30px;
+  padding: 13px 20px;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  transition: .3s;
+}
+
+.modal-section-link:hover {
+  background: var(--ink);
+  color: white;
+}
+
+/* SLOTS — 图片 / 视频占位格 */
 
 .modal-gallery {
   display: grid;
@@ -891,63 +1676,62 @@ footer {
   gap: 15px;
 }
 
-.modal-gallery-item {
-  min-width: 0;
-  background: #eee8e8;
+.modal-gallery.cols-1 {
+  grid-template-columns: 1fr;
 }
 
-.modal-gallery-placeholder {
+.modal-video-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+  margin-top: 4px;
+}
+
+.modal-video-row.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 240px));
+  justify-content: start;
+}
+
+.modal-slot {
+  position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  min-width: 0;
+  overflow: hidden;
   background: linear-gradient(145deg,#eee4e5,#d8c6ca);
-  color: #75666b;
-  text-align: center;
-  padding: 20px;
+  display: grid;
+  place-items: center;
 }
 
-.modal-gallery-placeholder span {
-  font-family: var(--serif);
-  font-size: 25px;
+.modal-slot.is-video {
+  background: #252225;
 }
 
-.modal-gallery-placeholder small {
-  font-size: 8px;
+.modal-slot.is-empty span {
+  font-size: 9px;
   letter-spacing: 2px;
-  margin-top: 10px;
   color: #8b7d81;
+  text-align: center;
+  padding: 14px;
+  line-height: 1.8;
 }
 
-.modal-gallery-item img {
+.modal-slot.is-video.is-empty span {
+  color: rgba(255,255,255,.45);
+}
+
+.modal-slot img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
   object-fit: cover;
 }
 
-.modal-gallery-caption {
-  padding: 12px 4px;
-  font-size: 10px;
-  color: var(--muted);
-  letter-spacing: 1px;
-}
-
-/* VIDEO */
-
-.modal-video-wrap {
-  margin-top: 35px;
-  background: #eee8e8;
-  padding: 12px;
-}
-
-.modal-video {
+.modal-slot video {
   display: block;
   width: 100%;
-  max-height: 520px;
+  height: 100%;
   background: #252225;
+  object-fit: contain;
 }
 
 /* TAGS */
@@ -1004,6 +1788,191 @@ footer {
   color: white;
 }
 
+/* FLOATING CONTACT DOCK */
+
+.contact-dock {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 90;
+  width: 196px;
+  padding: 18px 16px 14px;
+  background: rgba(252,251,250,.94);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(52,50,53,.08);
+  box-shadow: 0 12px 40px rgba(52,50,53,.10);
+  transition: width .35s cubic-bezier(.2,.7,.2,1), padding .35s cubic-bezier(.2,.7,.2,1);
+}
+
+.modal.active ~ .contact-dock {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dock-title {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #b28e98;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.dock-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dock-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  transition: .25s;
+}
+
+.dock-item.is-disabled {
+  opacity: .5;
+  pointer-events: none;
+}
+
+.dock-icon {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: #b28e98;
+  display: grid;
+  place-items: center;
+  transition: .3s;
+}
+
+.dock-icon svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+a.dock-item:hover .dock-icon {
+  background: var(--pink-light);
+  border-color: var(--pink);
+  color: var(--ink);
+}
+
+.dock-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.dock-body small {
+  display: block;
+  font-size: 8.5px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+
+.dock-body strong {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.dock-qr {
+  margin-top: 7px;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #fff;
+  border: 1px solid var(--line);
+  padding: 6px;
+  display: grid;
+  place-items: center;
+}
+
+.dock-qr img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.dock-qr-fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg,#eee4e5,#d8c6ca);
+  color: #8b7d81;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-align: center;
+  padding: 8px;
+  line-height: 1.7;
+}
+
+.dock-toggle {
+  position: absolute;
+  left: -13px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  transition: .3s;
+}
+
+.dock-toggle svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+  transition: transform .35s;
+}
+
+.dock-toggle:hover {
+  background: var(--pink-light);
+  color: var(--ink);
+}
+
+.contact-dock.collapsed {
+  width: 48px;
+  padding: 12px 9px;
+}
+
+.contact-dock.collapsed .dock-title,
+.contact-dock.collapsed .dock-body {
+  display: none;
+}
+
+.contact-dock.collapsed .dock-list {
+  gap: 10px;
+  align-items: center;
+}
+
+.contact-dock.collapsed .dock-item {
+  justify-content: center;
+}
+
+.contact-dock.collapsed .dock-toggle svg {
+  transform: rotate(180deg);
+}
+
+@media(max-width:650px) {
+  .contact-dock { right: 12px; }
+  .contact-dock:not(.collapsed) { width: 178px; }
+}
+
 /* MOBILE */
 
 @media(max-width:650px) {
@@ -1014,8 +1983,10 @@ footer {
 
   .modal-content {
     max-height: 100vh;
+    height: 100vh;
     width: 100%;
-    padding: 30px 23px;
+    padding: 30px 23px 60px;
+    border: none;
   }
 
   .modal-topbar {
@@ -1039,6 +2010,27 @@ footer {
   .modal-gallery {
     grid-template-columns: 1fr;
     gap: 12px;
+  }
+
+  .modal-video-row.cols-2 {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .modal-meta div {
+    grid-template-columns: 78px 1fr;
+    gap: 10px;
+  }
+
+  .modal-points li {
+    grid-template-columns: 28px 1fr;
+    gap: 12px;
+    padding: 14px 0;
+  }
+
+  .modal-section-link {
+    width: 100%;
+    justify-content: space-between;
   }
 
   .modal-work-section {
@@ -1092,7 +2084,16 @@ footer {
   .hero-visual { height: 430px; }
   .about-grid { grid-template-columns: 1fr; gap: 45px; }
   .skills-grid { grid-template-columns: 1fr 1fr; }
-  .approach-grid { grid-template-columns: 1fr; gap: 35px; }
+  .mindset-block { margin-top: 75px; padding: 48px 32px 8px; }
+  .mind-item {
+    grid-template-columns: 72px 1fr;
+    gap: 10px 24px;
+    padding: 30px 0;
+  }
+  .mind-desc { grid-column: 2; }
+  .explore { grid-template-columns: 1fr; gap: 36px; }
+  .explore-key-word { font-size: 26px; }
+  .letter-stage { padding-top: 90px; }
 }
 
 @media(max-width:550px) {
@@ -1101,11 +2102,36 @@ footer {
   .work-grid { grid-template-columns: 1fr; gap: 35px; }
   .works-heading { align-items: start; flex-direction: column; }
   .skills-grid { grid-template-columns: 1fr 1fr; }
-  .skill-box { padding: 20px 14px; min-height: 175px; }
+  .skill-box { padding: 22px 15px 20px; min-height: 0; }
+  .skill-num { font-size: 21px; }
+  .skill-box h3 { font-size: 17px; }
+  .skill-icon { width: 22px; height: 22px; }
+  .mindset-block { margin-top: 60px; padding: 38px 20px 6px; }
+  .mind-item {
+    grid-template-columns: 54px 1fr;
+    gap: 8px 16px;
+    padding: 26px 0;
+  }
+  .mind-num { font-size: 40px; }
+  .mind-key { font-size: 21px; }
+  .mind-desc { grid-column: 2; }
   .about-visual { min-height: 340px; padding: 20px; }
   .about-visual-inner { height: 290px; }
   .about-facts { gap: 17px; }
-  .modal-content { padding: 35px 22px; }
+  .exp-facts { grid-template-columns: 1fr; }
+  .exp-facts div { grid-template-columns: 88px 1fr; }
+  .exp-reserve { grid-template-columns: 1fr; }
+  .note-block { margin-top: 65px; }
+  .meet-frame { aspect-ratio: 4 / 3; }
+  .meet-play { width: 60px; height: 60px; }
+  .explore-key { padding: 18px 0 16px; }
+  .explore-key-word { font-size: 23px; }
+  .explore-link-title { font-size: 16px; }
+  .letter-stage { padding-top: 80px; }
+  .letter-env { height: 165px; }
+  .letter-paper { padding: 0 22px; }
+  .letter.is-open .letter-paper { padding: 30px 22px 28px; }
+  .modal-content { padding: 35px 22px 60px; }
   footer { flex-direction: column; gap: 8px; text-align: center; }
 }
 </style>
@@ -1125,7 +2151,7 @@ footer {
     <button type="button" class="lang-toggle" id="langToggle" onclick="toggleLang()">中文 / EN</button>
     <a href="#contact" class="nav-contact" data-i18n="nav_contact">LET'S TALK ↗</a>
   </div>
-  <button type="button" class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <button type="button" class="menu-btn" id="menuBtn" aria-label="Open navigation" data-i18n-aria="aria_menu">☰</button>
 </nav>
 
 <!-- HOME -->
@@ -1179,11 +2205,11 @@ footer {
       <div class="about-facts">
         <div class="fact">
           <small data-i18n="fact_edu_label">EDUCATION</small>
-          <strong data-i18n="fact_edu_val">Finance Undergraduate</strong>
+          <strong data-i18n="fact_edu_val">Northwest University</strong>
         </div>
         <div class="fact">
           <small data-i18n="fact_focus_label">ACADEMIC FOCUS</small>
-          <strong data-i18n="fact_focus_val">Finance & FinTech</strong>
+          <strong data-i18n="fact_focus_val">Finance</strong>
         </div>
         <div class="fact">
           <small data-i18n="fact_int_label">INTERESTS</small>
@@ -1217,7 +2243,7 @@ footer {
         and communication experiences.
       </p>
     </div>
-    <div class="works-count" data-i18n="works_count">SELECTED PROJECTS — 01 / 06</div>
+    <div class="works-count" data-i18n="works_count">SELECTED PROJECTS — 06 / 06</div>
   </div>
 
   <div class="work-grid">
@@ -1313,7 +2339,7 @@ footer {
           <span data-i18n-html="w4_ph">Spaces<br>with Purpose.</span>
           <small data-i18n="w4_ph_sub">CONCEPT CAMPAIGN</small>
         </div>
-        <img src="assets/campaign.jpg" alt="Campaign concept"
+        <img src="assets/event.jpg" alt="Campus event"
           onerror="this.style.display='none'">
         <span class="work-number">05 / 06</span>
         <span class="work-arrow">↗</span>
@@ -1334,7 +2360,7 @@ footer {
           <span data-i18n-html="w5_ph">Data into<br>Insights.</span>
           <small data-i18n="w5_ph_sub">MARKET RESEARCH</small>
         </div>
-        <img src="assets/insights.jpg" alt="Market insights"
+        <img src="assets/office.jpg" alt="Office tools"
           onerror="this.style.display='none'">
         <span class="work-number">06 / 06</span>
         <span class="work-arrow">↗</span>
@@ -1361,35 +2387,171 @@ footer {
 
   <div class="timeline">
 
+    <!-- 01 学术背景 -->
     <div class="timeline-item reveal">
-      <div class="timeline-date" data-i18n="e0_date">2026 · DIGITAL CONTENT & BRANDING</div>
-      <h3 class="timeline-title" data-i18n="e0_title">ELY Bags</h3>
-      <div class="timeline-sub" data-i18n="e0_sub">Website Building · Video Editing · Brand Presentation</div>
+      <div class="timeline-date"><span class="st-num">01</span><span data-i18n="e0_date">2024.09 — 2028.06</span></div>
+      <h3 class="timeline-title" data-i18n="e0_title">Academic Foundation</h3>
+      <div class="timeline-sub" data-i18n="e0_sub">Northwest University · Finance · Undergraduate</div>
       <p class="timeline-desc" data-i18n="e0_desc">
-        Independently developed a company website and participated
-        in digital brand presentation. Edited a corporate promotional
-        video and organized visual and written content for the website.
+        Where the way I look at problems was formed — structure first, then
+        evidence, then a decision.
       </p>
+
+      <dl class="exp-facts">
+        <div>
+          <dt data-i18n="e0_f1_k">UNIVERSITY</dt>
+          <dd data-i18n="e0_f1_v">Northwest University</dd>
+        </div>
+        <div>
+          <dt data-i18n="e0_f2_k">MAJOR</dt>
+          <dd data-i18n="e0_f2_v">Finance · Undergraduate</dd>
+        </div>
+        <div>
+          <dt data-i18n="e0_f3_k">PERIOD</dt>
+          <dd data-i18n="e0_f3_v">2024.09 — 2028.06</dd>
+        </div>
+        <div>
+          <dt data-i18n="e0_f4_k">RANKING</dt>
+          <dd data-i18n="e0_f4_v">Top 20% of the major</dd>
+        </div>
+        <div>
+          <dt data-i18n="e0_f5_k">SCHOLARSHIP</dt>
+          <dd data-i18n="e0_f5_v">University Third-Class Scholarship, 2025–2026</dd>
+        </div>
+        <div>
+          <dt data-i18n="e0_f6_k">LANGUAGE</dt>
+          <dd data-i18n="e0_f6_v">CET-4 and CET-6 passed</dd>
+        </div>
+      </dl>
     </div>
 
+    <!-- 02 数字与创意探索 -->
     <div class="timeline-item reveal">
-      <div class="timeline-date" data-i18n="e1_date">UNIVERSITY EXPERIENCE</div>
-      <h3 class="timeline-title" data-i18n="e1_title">Volunteer Service Department</h3>
-      <div class="timeline-sub" data-i18n="e1_sub">Social Media Content · Xiumi</div>
+      <div class="timeline-date"><span class="st-num">02</span><span data-i18n="e1_date">2025.06</span></div>
+      <h3 class="timeline-title" data-i18n="e1_title">Digital &amp; Creative Exploration</h3>
+      <div class="timeline-sub" data-i18n="e1_sub">Computer Design Contest · Documentary Track</div>
       <p class="timeline-desc" data-i18n="e1_desc">
-        Created and formatted WeChat Official Account content using
-        Xiumi, supporting the communication and presentation of
-        volunteer-related activities.
+        The first time I treated the camera as a way to say something rather
+        than a way to record something.
+      </p>
+
+      <div class="exp-reserve">
+        <div class="exp-slot">
+          <span data-i18n="e1_r1">CERTIFICATE TO BE ADDED</span>
+        </div>
+        <div class="exp-slot">
+          <span data-i18n="e1_r2">DOCUMENTARY STILL TO BE ADDED</span>
+        </div>
+      </div>
+
+      <p class="exp-note" data-i18n="e1_note">
+        This is a documentary-track award, about visual storytelling and
+        creative expression — not a programming or data analysis award.
       </p>
     </div>
 
+    <!-- 03 校园参与 -->
     <div class="timeline-item reveal">
-      <div class="timeline-date" data-i18n="e2_date">ACADEMIC BACKGROUND</div>
-      <h3 class="timeline-title" data-i18n="e2_title">Finance & Financial Technology</h3>
-      <div class="timeline-sub" data-i18n="e2_sub">Undergraduate Studies</div>
+      <div class="timeline-date"><span class="st-num">03</span><span data-i18n="e2_date">UNIVERSITY</span></div>
+      <h3 class="timeline-title" data-i18n="e2_title">Campus Engagement</h3>
+      <div class="timeline-sub" data-i18n="e2_sub">Organisation · Coordination · Communication</div>
       <p class="timeline-desc" data-i18n="e2_desc">
-        Developed analytical thinking, data processing skills and
-        an understanding of business and financial environments.
+        The first time the work depended on other people as much as on me.
+      </p>
+
+      <ul class="exp-list">
+        <li>
+          <div class="exp-item-head">
+            <strong data-i18n="e2_i1_t">Volunteer Service Department</strong>
+            <em data-i18n="e2_i1_r">EDITORIAL LAYOUT</em>
+          </div>
+          <p data-i18n="e2_i1_d">
+            Typesetting and formatting of the department's WeChat Official
+            Account posts in Xiumi, supporting the communication of
+            volunteer-related activities.
+          </p>
+        </li>
+        <li>
+          <div class="exp-item-head">
+            <strong data-i18n="e2_i2_t">College Talent Competition</strong>
+            <em data-i18n="e2_i2_r">OVERALL EVENT LEAD</em>
+          </div>
+          <p data-i18n="e2_i2_d">
+            Planning and coordination beforehand, running each segment on
+            site, and coordinating the people involved in the event.
+          </p>
+        </li>
+        <li>
+          <div class="exp-item-head">
+            <strong data-i18n="e2_i3_t">Music Festival</strong>
+            <em data-i18n="e2_i3_r">ARTIST TEAM LIAISON</em>
+          </div>
+          <p data-i18n="e2_i3_d">
+            The single point of contact with the artist team — passing
+            information between both sides and supporting on-site execution.
+          </p>
+        </li>
+        <li>
+          <div class="exp-item-head">
+            <strong data-i18n="e2_i4_t">Three Rural Areas · Teaching Project</strong>
+            <em data-i18n="e2_i4_r">ON-SITE PHOTOGRAPHY</em>
+          </div>
+          <p data-i18n="e2_i4_d">
+            Photographed the teaching activities on site and supplied the
+            images used in the campaign post, which was completed by the team.
+          </p>
+        </li>
+      </ul>
+
+      <p class="exp-note" data-i18n="e2_note">
+        The roles above are what I actually held. On the music festival I was
+        the liaison inside the organising team — not artist management, and
+        not the overall lead of the festival.
+      </p>
+    </div>
+
+    <!-- 04 商业实践 -->
+    <div class="timeline-item reveal">
+      <div class="timeline-date"><span class="st-num">04</span><span data-i18n="e3_date">2026</span></div>
+      <h3 class="timeline-title" data-i18n="e3_title">Business Practice</h3>
+      <div class="timeline-sub" data-i18n="e3_sub">ELY Bags · Website Building · Video Editing</div>
+      <p class="timeline-desc" data-i18n="e3_desc">
+        The step from campus work to a real commercial project, where the
+        result had to be used by people outside the team.
+      </p>
+
+      <ul class="exp-list">
+        <li>
+          <div class="exp-item-head">
+            <strong data-i18n="e3_i1_t">Company Website</strong>
+            <em data-i18n="e3_i1_r">COMPLETED INDEPENDENTLY</em>
+          </div>
+          <p data-i18n="e3_i1_d">
+            Page structure, page building, content organisation and launch —
+            all completed on my own. The site is live and used by the company
+            to receive inquiries from overseas buyers.
+          </p>
+        </li>
+        <li>
+          <div class="exp-item-head">
+            <strong data-i18n="e3_i2_t">Factory Promotional Video</strong>
+            <em data-i18n="e3_i2_r">EDITING</em>
+          </div>
+          <p data-i18n="e3_i2_d">
+            Responsible for the editing of the company's factory promotional
+            video, covering shot selection, pacing and the presentation of
+            brand information.
+          </p>
+        </li>
+      </ul>
+
+      <a class="exp-link" href="https://elybags.com/" target="_blank" rel="noopener noreferrer">
+        <span data-i18n="e3_link">elybags.com</span> ↗
+      </a>
+
+      <p class="exp-note" data-i18n="e3_note">
+        The website and the video are shown in detail under Projects 04 and
+        03. This section covers the experience; the projects carry the work.
       </p>
     </div>
 
@@ -1399,66 +2561,275 @@ footer {
 <!-- SKILLS -->
 <section id="skills">
   <div class="skills-header reveal">
-    <div class="section-label" data-i18n="skills_label">04 — WHAT I BRING</div>
-    <h2 class="section-title" data-i18n-html="skills_title">Skills & <em>perspectives.</em></h2>
-    <p class="section-intro" data-i18n="skills_intro">
-      A combination of creative execution and business-oriented thinking.
+    <div class="section-label" data-i18n="skills_label">04 — SKILLS & MINDSET</div>
+    <h2 class="section-title reveal" data-i18n-html="skills_title">Skills &amp; <em>mindset.</em></h2>
+    <p class="section-intro reveal" data-i18n="skills_intro">
+      Digital creation, business practice, project execution and
+      collaboration — what I can do, and how I work.
     </p>
   </div>
 
+  <!-- A — SKILLS -->
+  <div class="block-head reveal">
+    <span class="block-letter">A</span>
+    <h3 class="block-title" data-i18n="sk_a_title">Skills</h3>
+    <span class="block-sub" data-i18n="sk_a_sub">TOOLS &amp; ABILITIES IN PRACTICE</span>
+    <span class="block-rule"></span>
+  </div>
+
   <div class="skills-grid">
-    <div class="skill-box reveal">
-      <div class="skill-num">01</div>
-      <h3 data-i18n="s0_title">Visual Design</h3>
-      <p data-i18n-html="s0_desc">Canva<br>Poster Design<br>Visual Layout</p>
+
+    <article class="skill-box reveal">
+      <div class="skill-top">
+        <div class="skill-num">01</div>
+        <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="1.5"></rect>
+          <line x1="3" y1="8.5" x2="21" y2="8.5"></line>
+          <line x1="6" y1="6.2" x2="6.6" y2="6.2"></line>
+          <line x1="8.4" y1="6.2" x2="9" y2="6.2"></line>
+          <line x1="6.5" y1="12" x2="13" y2="12"></line>
+          <line x1="6.5" y1="15.5" x2="17.5" y2="15.5"></line>
+        </svg>
+      </div>
+      <h3>Digital &amp; Web</h3>
+      <div class="skill-name-zh">数字与网站</div>
+      <ul class="skill-list">
+        <li data-i18n="s0_i0">Website building with WordPress, GitHub &amp; Cloudflare</li>
+        <li data-i18n="s0_i1">Page design &amp; content management</li>
+        <li data-i18n="s0_i2">Plugin setup, API connection &amp; custom skill building</li>
+        <li data-i18n="s0_i3">AI-assisted website development</li>
+      </ul>
+    </article>
+
+    <article class="skill-box reveal">
+      <div class="skill-top">
+        <div class="skill-num">02</div>
+        <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4.5" width="18" height="15" rx="1.5"></rect>
+          <circle cx="8.5" cy="9.5" r="1.6"></circle>
+          <path d="M4 17.5l5-5 4.5 4.5 2.5-2.5 4 4"></path>
+        </svg>
+      </div>
+      <h3>Visual &amp; Content</h3>
+      <div class="skill-name-zh">视觉与内容</div>
+      <ul class="skill-list">
+        <li data-i18n="s1_i0">Graphic design with Canva</li>
+        <li data-i18n="s1_i1">Video editing</li>
+        <li data-i18n="s1_i2">Corporate promotional content</li>
+        <li data-i18n="s1_i3">WeChat Official Account layout with Xiumi</li>
+        <li data-i18n="s1_i4">Overseas social accounts — TikTok, Instagram, YouTube</li>
+      </ul>
+    </article>
+
+    <article class="skill-box reveal">
+      <div class="skill-top">
+        <div class="skill-num">03</div>
+        <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="7.5" width="18" height="12.5" rx="1.5"></rect>
+          <path d="M9 7.5V5.2A1.2 1.2 0 0 1 10.2 4h3.6A1.2 1.2 0 0 1 15 5.2v2.3"></path>
+          <line x1="3" y1="13" x2="21" y2="13"></line>
+        </svg>
+      </div>
+      <h3>Business &amp; Project</h3>
+      <div class="skill-name-zh">商业与项目执行</div>
+      <ul class="skill-list">
+        <li data-i18n="s2_i0">B2B foreign trade fundamentals</li>
+        <li data-i18n="s2_i1">OEM / ODM business understanding</li>
+        <li data-i18n="s2_i2">Alibaba International Station — basic operation</li>
+        <li data-i18n="s2_i3">Project follow-through &amp; event coordination</li>
+      </ul>
+    </article>
+
+    <article class="skill-box reveal">
+      <div class="skill-top">
+        <div class="skill-num">04</div>
+        <svg class="skill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 5.5h16v11H10l-4.5 3.5v-3.5H4z"></path>
+          <path d="M12 8.2l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z"></path>
+        </svg>
+      </div>
+      <h3>AI &amp; Language</h3>
+      <div class="skill-name-zh">AI 与语言应用</div>
+      <ul class="skill-list">
+        <li data-i18n="s3_i0">AI tools for assisted work — ChatGPT, Gemini, Muse, Grok, DeepSeek, Doubao</li>
+        <li data-i18n="s3_i1">CET-4 &amp; CET-6 passed</li>
+      </ul>
+    </article>
+
+  </div>
+
+  <p class="skills-note reveal" data-i18n="skills_note">
+    These are the tools and abilities I have actually used in my own projects.
+    AI tools are used for research, drafting and troubleshooting; the content,
+    decisions and final delivery are my own.
+  </p>
+
+  <!-- B — MINDSET -->
+  <div class="mindset-block reveal">
+
+    <div class="block-head">
+      <span class="block-letter">B</span>
+      <h3 class="block-title" data-i18n="sk_b_title">Mindset</h3>
+      <span class="block-sub" data-i18n="sk_b_sub">HOW I APPROACH THE WORK</span>
+      <span class="block-rule"></span>
     </div>
-    <div class="skill-box reveal">
-      <div class="skill-num">02</div>
-      <h3 data-i18n="s1_title">Content Creation</h3>
-      <p data-i18n-html="s1_desc">Xiumi<br>Social Media Content<br>Editorial Formatting</p>
-    </div>
-    <div class="skill-box reveal">
-      <div class="skill-num">03</div>
-      <h3 data-i18n="s2_title">Digital Media</h3>
-      <p data-i18n-html="s2_desc">Video Editing<br>Website Building<br>Digital Presentation</p>
-    </div>
-    <div class="skill-box reveal">
-      <div class="skill-num">04</div>
-      <h3 data-i18n="s3_title">Business & Data</h3>
-      <p data-i18n-html="s3_desc">Microsoft Office<br>Data Organization<br>Analytical Thinking</p>
+
+    <div class="mind-list">
+
+      <div class="mind-item">
+        <div class="mind-num">01</div>
+        <div>
+          <h3 class="mind-key" data-i18n="m0_title">Learn by Doing</h3>
+          <div class="mind-key-zh" data-i18n="m0_sub">在实践中学习</div>
+        </div>
+        <p class="mind-desc" data-i18n="m0_desc">
+          When a tool or a task is unfamiliar, I learn it by trying it,
+          then apply it to a real project.
+        </p>
+      </div>
+
+      <div class="mind-item">
+        <div class="mind-num">02</div>
+        <div>
+          <h3 class="mind-key" data-i18n="m1_title">Take Ownership</h3>
+          <div class="mind-key-zh" data-i18n="m1_sub">主动承担与推进</div>
+        </div>
+        <p class="mind-desc" data-i18n="m1_desc">
+          I take on concrete tasks and follow them from early preparation
+          through to delivery, until the work is actually done.
+        </p>
+      </div>
+
+      <div class="mind-item">
+        <div class="mind-num">03</div>
+        <div>
+          <h3 class="mind-key" data-i18n="m2_title">Connect &amp; Collaborate</h3>
+          <div class="mind-key-zh" data-i18n="m2_sub">沟通与协作</div>
+        </div>
+        <p class="mind-desc" data-i18n="m2_desc">
+          I communicate with different roles, align what each side needs,
+          and keep tasks moving — inside a team and with external partners.
+        </p>
+      </div>
+
+      <div class="mind-item">
+        <div class="mind-num">04</div>
+        <div>
+          <h3 class="mind-key" data-i18n="m3_title">Think Across Disciplines</h3>
+          <div class="mind-key-zh" data-i18n="m3_sub">跨领域思考</div>
+        </div>
+        <p class="mind-desc" data-i18n="m3_desc">
+          I bring my finance background together with digital tools and
+          creative expression — to read a problem from more than one angle
+          and find a workable way forward.
+        </p>
+      </div>
+
     </div>
   </div>
 </section>
 
-<!-- APPROACH -->
-<section id="approach">
-  <div class="section-label reveal" data-i18n="app_label">05 — MY APPROACH</div>
-  <h2 class="section-title reveal" data-i18n-html="app_title">How I think.<br><em>How I work.</em></h2>
+<!-- PERSONAL NOTE -->
+<section id="note">
+  <div class="reveal">
+    <div class="section-label" data-i18n="note_label">05 — A PERSONAL NOTE</div>
+    <h2 class="section-title" data-i18n-html="note_title">A personal <em>note.</em></h2>
+    <p class="section-intro" data-i18n="note_intro">
+      A short introduction, a way to look around, and a note of thanks.
+    </p>
+  </div>
 
-  <div class="approach-grid">
-    <div class="approach-card reveal">
-      <div class="num">01</div>
-      <h3 data-i18n="a0_title">Understand the Audience.</h3>
-      <p data-i18n="a0_desc">
-        Good communication starts with understanding
-        who we are speaking to and what they truly need.
-      </p>
+  <!-- 01 — MEET ME -->
+  <div class="note-block reveal">
+    <div class="block-head">
+      <span class="block-letter">01</span>
+      <h3 class="block-title" data-i18n="nm_title">Meet Me</h3>
+      <span class="block-sub" data-i18n="nm_sub">A SHORT INTRODUCTION IN ENGLISH</span>
+      <span class="block-rule"></span>
     </div>
-    <div class="approach-card reveal">
-      <div class="num">02</div>
-      <h3 data-i18n="a1_title">Create with Purpose.</h3>
-      <p data-i18n="a1_desc">
-        Transform information and ideas into clear,
-        engaging and meaningful visual content.
-      </p>
+
+    <p class="note-desc" data-i18n="nm_desc">
+      A short video introduction in English — who I am, what I study,
+      and what I am looking for.
+    </p>
+
+    <div class="meet-frame">
+      <video id="noteVideo" class="meet-video" controls playsinline preload="metadata" style="display:none"></video>
+      <div class="meet-placeholder" id="notePlaceholder">
+        <span class="meet-play" aria-hidden="true">
+          <svg width="20" height="22" viewBox="0 0 20 22" fill="currentColor">
+            <path d="M2 1.5v19l16-9.5z"></path>
+          </svg>
+        </span>
+        <span class="meet-pending" data-i18n="nm_video_pending">VIDEO TO BE ADDED</span>
+        <span class="meet-hint" data-i18n="nm_video_hint">
+          The English self-introduction video will be placed here.
+        </span>
+      </div>
     </div>
-    <div class="approach-card reveal">
-      <div class="num">03</div>
-      <h3 data-i18n="a2_title">Deliver with Responsibility.</h3>
-      <p data-i18n="a2_desc">
-        Pay attention to details, communicate effectively
-        and take ownership of every task.
-      </p>
+    <div class="meet-caption" data-i18n="nm_caption">ENGLISH SELF-INTRODUCTION</div>
+  </div>
+
+  <!-- 02 — EXPLORE MY WORLD -->
+  <div class="note-block reveal">
+    <div class="block-head">
+      <span class="block-letter">02</span>
+      <h3 class="block-title" data-i18n="ex_title">Explore My World</h3>
+      <span class="block-sub" data-i18n="ex_sub">FOUR SIDES OF ME</span>
+      <span class="block-rule"></span>
+    </div>
+
+    <p class="note-desc" data-i18n="ex_desc">
+      Pick a keyword to see a different side of me — and the projects behind it.
+    </p>
+
+    <div class="explore">
+      <div class="explore-list" id="exploreList"></div>
+      <div class="explore-panel" id="explorePanel"></div>
+    </div>
+  </div>
+
+  <!-- 03 — A LITTLE MESSAGE -->
+  <div class="note-block reveal">
+    <div class="block-head">
+      <span class="block-letter">03</span>
+      <h3 class="block-title" data-i18n="lt_title">A Little Message</h3>
+      <span class="block-sub" data-i18n="lt_sub">THANK YOU FOR READING</span>
+      <span class="block-rule"></span>
+    </div>
+
+    <div class="letter" id="letter">
+      <div class="letter-stage">
+
+        <button type="button" class="letter-env" id="letterToggle"
+                aria-expanded="false" aria-controls="letterPaper"
+                data-i18n-aria="aria_letter">
+          <span class="env-back"></span>
+          <span class="env-flap"></span>
+          <span class="env-front"></span>
+          <span class="env-seal" aria-hidden="true">L.</span>
+        </button>
+
+        <div class="letter-cta" id="letterCta" data-i18n="lt_cta_open">OPEN THE LETTER</div>
+
+        <div class="letter-paper" id="letterPaper">
+          <p data-i18n="lt_p1">
+            Thank you for taking the time to look through my work.
+            A portfolio only shows a small part of a person, so I
+            appreciate the attention you have given it.
+          </p>
+          <p data-i18n="lt_p2">
+            If anything here raised a question, or if you would like to
+            talk about an opportunity, I would be glad to hear from you.
+          </p>
+          <p class="letter-sign" data-i18n="lt_sign">— Liora</p>
+        </div>
+
+      </div>
     </div>
   </div>
 </section>
@@ -1473,8 +2844,8 @@ footer {
   <p class="contact-desc" data-i18n="contact_desc">
     Open to opportunities, collaborations and new challenges.
   </p>
-  <a class="contact-email" href="mailto:YOUR_EMAIL@example.com">
-    YOUR_EMAIL@example.com ↗
+  <a class="contact-email" href="mailto:zhangjinyou11525@gmail.com">
+    zhangjinyou11525@gmail.com ↗
   </a>
 </section>
 
@@ -1489,7 +2860,7 @@ footer {
 <div class="modal" id="projectModal"
      onclick="closeOutside(event)">
 
-  <div class="modal-content">
+  <div class="modal-content" id="modalContent">
 
     <!-- TOP BAR -->
     <div class="modal-topbar">
@@ -1500,7 +2871,8 @@ footer {
       <button type="button"
               class="modal-close"
               onclick="closeModal()"
-              aria-label="Close project">
+              aria-label="Close project"
+              data-i18n-aria="aria_close">
         ×
       </button>
     </div>
@@ -1512,14 +2884,13 @@ footer {
 
       <h2 class="modal-project-title" id="modalTitle"></h2>
 
-      <p class="modal-description" id="modalDescription"></p >
+      <p class="modal-description" id="modalDescription"></p>
 
     </div>
 
     <!-- COVER -->
     <div class="modal-cover">
-      < img id="modalImage" alt="Project cover"
-           style="display:none">
+      <img id="modalImage" alt="Project cover" style="display:none">
 
       <div class="modal-cover-caption" id="modalCoverCaption">
         SELECTED WORKS · LIORA
@@ -1534,19 +2905,6 @@ footer {
     <div id="modalSections">
     </div>
 
-    <!-- VIDEO -->
-    <div class="modal-video-wrap"
-         id="modalVideoWrap"
-         style="display:none">
-
-      <video id="modalVideo"
-             class="modal-video"
-             controls
-             playsinline>
-      </video>
-
-    </div>
-
     <!-- TAGS -->
     <div class="modal-tags" id="modalTags">
     </div>
@@ -1554,7 +2912,7 @@ footer {
     <!-- FOOTER -->
     <div class="modal-footer">
 
-      <div class="modal-footer-note">
+      <div class="modal-footer-note" data-i18n="modal_footer_note">
         Made with curiosity & intention.
       </div>
 
@@ -1567,12 +2925,77 @@ footer {
         <span data-i18n="modal_view">VIEW PROJECT</span>
         ↗
 
-      </a >
+      </a>
 
     </div>
 
   </div>
 </div>
+
+<!-- FLOATING CONTACT DOCK -->
+<aside class="contact-dock" id="contactDock" aria-label="Contact" data-i18n-aria="aria_dock">
+  <button type="button" class="dock-toggle" id="dockToggle"
+          aria-label="Toggle contact panel" aria-expanded="true"
+          data-i18n-aria="aria_dock_toggle">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 6l6 6-6 6"/>
+    </svg>
+  </button>
+
+  <div class="dock-title" data-i18n="dock_title">CONTACT</div>
+
+  <div class="dock-list">
+
+    <a class="dock-item" id="dockEmail" href="mailto:zhangjinyou11525@gmail.com">
+      <span class="dock-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="5" width="18" height="14" rx="1.5"/>
+          <path d="M3.5 7l8.5 6 8.5-6"/>
+        </svg>
+      </span>
+      <span class="dock-body">
+        <small data-i18n="dock_email">EMAIL</small>
+        <strong id="dockEmailText">zhangjinyou11525@gmail.com</strong>
+      </span>
+    </a>
+
+    <div class="dock-item">
+      <span class="dock-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 12.5c0 3.6-3.6 6.5-8 6.5-1 0-2-.15-2.9-.42L5 20.5l.7-3.1C4.3 16.3 3.5 14.5 3.5 12.5 3.5 8.9 7.1 6 12 6s8 2.9 8 6.5z"/>
+          <circle cx="9.2" cy="12" r=".9" fill="currentColor" stroke="none"/>
+          <circle cx="14.8" cy="12" r=".9" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <span class="dock-body">
+        <small data-i18n="dock_wechat">WECHAT</small>
+        <div class="dock-qr">
+          <img id="dockQr" src="assets/wechat-qr.jpg" alt="WeChat QR code">
+          <span class="dock-qr-fallback" id="dockQrFallback"
+                style="display:none" data-i18n="dock_qr_pending">QR TO BE ADDED</span>
+        </div>
+      </span>
+    </div>
+
+    <a class="dock-item" id="dockPhone" href="#">
+      <span class="dock-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/>
+        </svg>
+      </span>
+      <span class="dock-body">
+        <small data-i18n="dock_phone">PHONE</small>
+        <strong id="dockPhoneText">TO BE ADDED</strong>
+      </span>
+    </a>
+
+  </div>
+</aside>
+
 <script>
 const translations = {
   en: {
@@ -1608,49 +3031,141 @@ const translations = {
     works_label: "02 — SELECTED WORKS",
     works_title: "Things I've <em>created.</em>",
     works_intro: "A collection of visual experiments, digital projects and communication experiences.",
-    works_count: "SELECTED PROJECTS — 01 / 06",
+    works_count: "SELECTED PROJECTS — 06 / 06",
     w0_ph: "Visual<br>Language.", w0_ph_sub: "GRAPHIC DESIGN", w0_cat: "VISUAL DESIGN · CANVA", w0_title: "A Study in Visuals",
-    w1_ph: "Stories<br>That Connect.", w1_ph_sub: "SOCIAL MEDIA", w1_cat: "CONTENT · XIUMI", w1_title: "Social Media Stories",
-    w2_ph: "Beyond<br>the Frame.", w2_ph_sub: "VIDEO PRODUCTION", w2_cat: "VIDEO · ELY BAGS", w2_title: "Brand Storytelling",
-    w3_ph: "Building<br>an Identity.", w3_ph_sub: "DIGITAL BRANDING", w3_cat: "WEB DESIGN · ELY BAGS", w3_title: "Digital Brand Experience",
-    w4_ph: "Spaces<br>with Purpose.", w4_ph_sub: "CONCEPT CAMPAIGN", w4_cat: "MARKETING · SELF-INITIATED", w4_title: "A Space to Grow",
-    w5_ph: "Data into<br>Insights.", w5_ph_sub: "MARKET RESEARCH", w5_cat: "RESEARCH · SELF-INITIATED", w5_title: "Market Insights",
+    w1_ph: "Stories<br>That Connect.", w1_ph_sub: "EDITORIAL & PHOTO", w1_cat: "CONTENT · LAYOUT & PHOTOGRAPHY", w1_title: "Editorial & Content",
+    w2_ph: "Beyond<br>the Frame.", w2_ph_sub: "VIDEO EDITING", w2_cat: "VIDEO EDITING · MULTI-FORMAT", w2_title: "Editing & Rhythm",
+    w3_ph: "A Live<br>Website.", w3_ph_sub: "DIGITAL PROJECT", w3_cat: "DIGITAL PROJECT · ELY BAGS", w3_title: "Digital Experience",
+    w4_ph: "On Stage<br>& On Site.", w4_ph_sub: "EVENT MANAGEMENT", w4_cat: "EVENT MANAGEMENT · CAMPUS", w4_title: "Two Events, Two Roles",
+    w5_ph: "Everyday<br>Tools.", w5_ph_sub: "OFFICE & DATA", w5_cat: "OFFICE & PRODUCTIVITY", w5_title: "Office & Productivity Tools",
     exp_label: "03 — EXPERIENCE & BACKGROUND",
     exp_title: "Where I've <em>grown.</em>",
-    exp_intro: "Different experiences, one continuous process of learning.",
-    e0_date: "2026 · DIGITAL CONTENT & BRANDING",
-    e0_title: "ELY Bags",
-    e0_sub: "Website Building · Video Editing · Brand Presentation",
-    e0_desc: "Independently developed a company website and participated in digital brand presentation. Edited a corporate promotional video and organized visual and written content for the website.",
-    e1_date: "UNIVERSITY EXPERIENCE",
-    e1_title: "Volunteer Service Department",
-    e1_sub: "Social Media Content · Xiumi",
-    e1_desc: "Created and formatted WeChat Official Account content using Xiumi, supporting the communication and presentation of volunteer-related activities.",
-    e2_date: "ACADEMIC BACKGROUND",
-    e2_title: "Finance & Financial Technology",
-    e2_sub: "Undergraduate Studies",
-    e2_desc: "Developed analytical thinking, data processing skills and an understanding of business and financial environments.",
-    skills_label: "04 — WHAT I BRING",
-    skills_title: "Skills & <em>perspectives.</em>",
-    skills_intro: "A combination of creative execution and business-oriented thinking.",
-    s0_title: "Visual Design", s0_desc: "Canva<br>Poster Design<br>Visual Layout",
-    s1_title: "Content Creation", s1_desc: "Xiumi<br>Social Media Content<br>Editorial Formatting",
-    s2_title: "Digital Media", s2_desc: "Video Editing<br>Website Building<br>Digital Presentation",
-    s3_title: "Business & Data", s3_desc: "Microsoft Office<br>Data Organization<br>Analytical Thinking",
-    app_label: "05 — MY APPROACH",
-    app_title: "How I think.<br><em>How I work.</em>",
-    a0_title: "Understand the Audience.",
-    a0_desc: "Good communication starts with understanding who we are speaking to and what they truly need.",
-    a1_title: "Create with Purpose.",
-    a1_desc: "Transform information and ideas into clear, engaging and meaningful visual content.",
-    a2_title: "Deliver with Responsibility.",
-    a2_desc: "Pay attention to details, communicate effectively and take ownership of every task.",
+    exp_intro: "Four stages, from a Finance student to someone who builds, coordinates and delivers. Projects show the work; this section shows how I got there.",
+    e0_date: "2024.09 — 2028.06",
+    e0_title: "Academic Foundation",
+    e0_sub: "Northwest University · Finance · Undergraduate",
+    e0_desc: "Where the way I look at problems was formed — structure first, then evidence, then a decision. That habit is what I later brought into layout, planning and project work.",
+    e0_f1_k: "UNIVERSITY", e0_f1_v: "Northwest University",
+    e0_f2_k: "MAJOR", e0_f2_v: "Finance · Undergraduate",
+    e0_f3_k: "PERIOD", e0_f3_v: "2024.09 — 2028.06",
+    e0_f4_k: "RANKING", e0_f4_v: "Top 20% of the major",
+    e0_f5_k: "SCHOLARSHIP", e0_f5_v: "University Third-Class Scholarship, 2025–2026",
+    e0_f6_k: "LANGUAGE", e0_f6_v: "CET-4 and CET-6 passed",
+    e1_date: "2025.06",
+    e1_title: "Digital & Creative Exploration",
+    e1_sub: "Computer Design Contest · Documentary Track",
+    e1_desc: "In June 2025 I took part in the Computer Design Contest with a documentary entry, which received a provincial third prize. The work was about visual storytelling — what to shoot, how to structure it and how to cut it.",
+    e1_r1: "CERTIFICATE TO BE ADDED",
+    e1_r2: "DOCUMENTARY STILL TO BE ADDED",
+    e1_note: "To be precise about what this award is: it is in the documentary track, about visual storytelling and creative expression — not a programming or data analysis award.",
+    e2_date: "UNIVERSITY",
+    e2_title: "Campus Engagement",
+    e2_sub: "Organisation · Coordination · Communication",
+    e2_desc: "The first time the work depended on other people as much as on me. Four experiences, each with a different role and a different kind of responsibility.",
+    e2_i1_t: "Volunteer Service Department", e2_i1_r: "EDITORIAL LAYOUT",
+    e2_i1_d: "Typesetting and formatting of the department's WeChat Official Account posts in Xiumi, supporting the communication of volunteer-related activities.",
+    e2_i2_t: "College Talent Competition", e2_i2_r: "OVERALL EVENT LEAD",
+    e2_i2_d: "Planning and coordination beforehand, running each segment on site, and coordinating the people involved in the event.",
+    e2_i3_t: "Music Festival", e2_i3_r: "ARTIST TEAM LIAISON",
+    e2_i3_d: "The single point of contact with the artist team — passing information between both sides and supporting the related on-site execution work.",
+    e2_i4_t: "Three Rural Areas · Teaching Project", e2_i4_r: "ON-SITE PHOTOGRAPHY",
+    e2_i4_d: "Photographed the teaching activities on site and supplied the images used in the campaign post. The post itself was completed by the team.",
+    e2_note: "The roles above are what I actually held. On the music festival I was the liaison inside the organising team — not artist management, and not the overall lead of the festival.",
+    e3_date: "2026",
+    e3_title: "Business Practice",
+    e3_sub: "ELY Bags · Website Building · Video Editing",
+    e3_desc: "The step from campus work to a real commercial project, where the result had to be used by people outside the team — and still is.",
+    e3_i1_t: "Company Website", e3_i1_r: "COMPLETED INDEPENDENTLY",
+    e3_i1_d: "Page structure, page building, content organisation and launch — all completed on my own. The site is live and used by the company to receive inquiries from overseas buyers.",
+    e3_i2_t: "Factory Promotional Video", e3_i2_r: "EDITING",
+    e3_i2_d: "Responsible for the editing of the company's factory promotional video, covering shot selection, pacing and the presentation of brand information.",
+    e3_link: "elybags.com",
+    e3_note: "The website and the video are shown in detail under Projects 04 and 03. This section covers the experience; the projects carry the work.",
+    skills_label: "04 — SKILLS & MINDSET",
+    skills_title: "Skills & <em>mindset.</em>",
+    skills_intro: "Digital creation, business practice, project execution and collaboration — what I can do, and how I work.",
+    sk_a_title: "Skills",
+    sk_a_sub: "TOOLS & ABILITIES IN PRACTICE",
+    sk_b_title: "Mindset",
+    sk_b_sub: "HOW I APPROACH THE WORK",
+    s0_i0: "Website building with WordPress, GitHub & Cloudflare",
+    s0_i1: "Page design & content management",
+    s0_i2: "Plugin setup, API connection & custom skill building",
+    s0_i3: "AI-assisted website development",
+    s1_i0: "Graphic design with Canva",
+    s1_i1: "Video editing",
+    s1_i2: "Corporate promotional content",
+    s1_i3: "WeChat Official Account layout with Xiumi",
+    s1_i4: "Overseas social accounts — TikTok, Instagram, YouTube",
+    s2_i0: "B2B foreign trade fundamentals",
+    s2_i1: "OEM / ODM business understanding",
+    s2_i2: "Alibaba International Station — basic operation",
+    s2_i3: "Project follow-through & event coordination",
+    s3_i0: "AI tools for assisted work — ChatGPT, Gemini, Muse, Grok, DeepSeek, Doubao",
+    s3_i1: "CET-4 & CET-6 passed",
+    skills_note: "These are the tools and abilities I have actually used in my own projects. AI tools are used for research, drafting and troubleshooting; the content, decisions and final delivery are my own.",
+    m0_title: "Learn by Doing",
+    m0_sub: "在实践中学习",
+    m0_desc: "When a tool or a task is unfamiliar, I learn it by trying it, then apply it to a real project.",
+    m1_title: "Take Ownership",
+    m1_sub: "主动承担与推进",
+    m1_desc: "I take on concrete tasks and follow them from early preparation through to delivery, until the work is actually done.",
+    m2_title: "Connect & Collaborate",
+    m2_sub: "沟通与协作",
+    m2_desc: "I communicate with different roles, align what each side needs, and keep tasks moving — inside a team and with external partners.",
+    m3_title: "Think Across Disciplines",
+    m3_sub: "跨领域思考",
+    m3_desc: "I bring my finance background together with digital tools and creative expression — to read a problem from more than one angle and find a workable way forward.",
+    note_label: "05 — A PERSONAL NOTE",
+    note_title: "A personal <em>note.</em>",
+    note_intro: "A short introduction, a way to look around, and a note of thanks.",
+    nm_title: "Meet Me",
+    nm_sub: "A SHORT INTRODUCTION IN ENGLISH",
+    nm_desc: "A short video introduction in English — who I am, what I study, and what I am looking for.",
+    nm_video_pending: "VIDEO TO BE ADDED",
+    nm_video_hint: "The English self-introduction video will be placed here.",
+    nm_caption: "ENGLISH SELF-INTRODUCTION",
+    ex_title: "Explore My World",
+    ex_sub: "FOUR SIDES OF ME",
+    ex_desc: "Pick a keyword to see a different side of me — and the projects behind it.",
+    ex_related: "RELATED PROJECTS",
+    ex0_desc: "Visual design, video production and content creation. This is the side of me that turns an idea into something people can actually see — posters, layouts and edits.",
+    ex1_desc: "My academic background is in finance, and it shapes how I read a business: structure, numbers, and what a client actually needs. The ELY Bags work is where this met a real company.",
+    ex2_desc: "Building websites, configuring tools and shaping digital experiences. From a live company website to the pages of this portfolio, I like making things work on a screen.",
+    ex3_desc: "Organising events, coordinating between teams and keeping people aligned. From a campus talent competition to an artist liaison role at a music festival, this is the side that makes things happen on the day.",
+    lt_title: "A Little Message",
+    lt_sub: "THANK YOU FOR READING",
+    lt_cta_open: "OPEN THE LETTER",
+    lt_cta_close: "FOLD IT BACK",
+    lt_p1: "Thank you for taking the time to look through my work. A portfolio only shows a small part of a person, so I appreciate the attention you have given it.",
+    lt_p2: "If anything here raised a question, or if you would like to talk about an opportunity, I would be glad to hear from you.",
+    lt_sign: "— Liora",
+    aria_letter: "Open or close the thank-you letter",
     contact_label: "06 — GET IN TOUCH",
     contact_title: "Let's create<br>something <em>meaningful.</em>",
     contact_desc: "Open to opportunities, collaborations and new challenges.",
     footer_mid: "MARKETING & CREATIVE PORTFOLIO",
     footer_right: "MADE WITH INTENTION.",
-    modal_view: "VIEW PROJECT"
+    modal_view: "VIEW PROJECT",
+    modal_footer_note: "Made with curiosity & intention.",
+    modal_count_label: "PROJECT",
+    modal_cover_caption: "SELECTED WORKS · LIORA",
+    modal_section_pending: "Selected works and project materials will be added here.",
+    slot_image_pending: "IMAGE TO BE ADDED",
+    slot_video_pending: "VIDEO TO BE ADDED",
+    meta_project: "Project",
+    meta_role: "My role",
+    meta_team: "Team",
+    dock_title: "CONTACT",
+    dock_email: "EMAIL",
+    dock_wechat: "WECHAT",
+    dock_phone: "PHONE",
+    dock_qr_pending: "QR TO BE ADDED",
+    dock_pending: "TO BE ADDED",
+    aria_menu: "Open navigation",
+    aria_close: "Close project",
+    aria_dock: "Contact",
+    aria_dock_toggle: "Toggle contact panel"
   },
   zh: {
     title: "LIORA. — 个人作品集",
@@ -1661,13 +3176,13 @@ const translations = {
     nav_skills: "技能",
     nav_contact: "联系我 ↗",
     lang_btn: "EN / 中文",
-   hero_kicker: "LIORA 的个人创作档案",
-   hero_title: "始于好奇，<br><em>落于创造。</em>",
-   hero_subtitle: "数字内容 · 视觉表达 · 品牌传播",
-   hero_desc: "我是 Liora，一名金融专业本科生。喜欢观察、构思，也喜欢亲手把想法变成具体的作品。从品牌网站搭建、企业视频剪辑，到视觉设计与活动执行，我始终对创意如何落地充满兴趣。",
-   hero_btn_work: "看看我的作品",
-   hero_btn_about: "关于我",
-   hero_caption: "IDEAS, MOMENTS & EVERYTHING IN BETWEEN",
+    hero_kicker: "LIORA 的个人创作档案",
+    hero_title: "始于好奇，<br><em>落于创造。</em>",
+    hero_subtitle: "数字内容 · 视觉表达 · 品牌传播",
+    hero_desc: "我是 Liora，一名金融专业本科生。喜欢观察、构思，也喜欢亲手把想法变成具体的作品。从品牌网站搭建、企业视频剪辑，到视觉设计与活动执行，我始终对创意如何落地充满兴趣。",
+    hero_btn_work: "看看我的作品",
+    hero_btn_about: "关于我",
+    hero_caption: "想法、瞬间，以及其间的一切。",
     about_label: "01 — 关于作品背后的人",
     about_quote: "保持好奇，<br><em>也认真创造。</em>",
     about_p1: "金融专业的学习让我习惯从逻辑、结构与商业视角理解问题。但比起停留在想法本身，我也一直对如何呈现和传递一个想法充满兴趣。",
@@ -1685,49 +3200,141 @@ const translations = {
     works_label: "02 — 精选作品",
     works_title: "我创作的<br><em>一些作品。</em>",
     works_intro: "汇集了视觉设计尝试、数字项目实践与内容传播经历。",
-    works_count: "精选项目 — 01 / 06",
+    works_count: "精选项目 — 06 / 06",
     w0_ph: "视觉<br>语言。", w0_ph_sub: "平面设计", w0_cat: "视觉设计 · CANVA", w0_title: "视觉设计习作",
-    w1_ph: "有温度的<br>故事。", w1_ph_sub: "新媒体内容", w1_cat: "内容排版 · 秀米", w1_title: "新媒体推文与排版",
-    w2_ph: "镜头之外<br>的故事。", w2_ph_sub: "视频制作", w2_cat: "视频剪辑 · ELY BAGS", w2_title: "品牌故事短片",
-    w3_ph: "塑造<br>品牌感。", w3_ph_sub: "数字品牌呈现", w3_cat: "网页搭建 · ELY BAGS", w3_title: "数字品牌官网体验",
-    w4_ph: "有温度的<br>空间。", w4_ph_sub: "概念企划", w4_cat: "营销策划 · 自主企划", w4_title: "商业空间概念提案",
-    w5_ph: "数据沉淀<br>为洞察。", w5_ph_sub: "市场调研", w5_cat: "市场研究 · 自主企划", w5_title: "细分市场洞察报告",
+    w1_ph: "有温度的<br>故事。", w1_ph_sub: "排版与摄影", w1_cat: "内容 · 排版与摄影", w1_title: "图文编辑与内容",
+    w2_ph: "镜头之外<br>的故事。", w2_ph_sub: "视频剪辑", w2_cat: "视频剪辑 · 多类型", w2_title: "剪辑与节奏",
+    w3_ph: "一个真实<br>上线的网站。", w3_ph_sub: "数字项目", w3_cat: "数字项目 · ELY BAGS", w3_title: "数字项目落地",
+    w4_ph: "台前<br>与幕后。", w4_ph_sub: "活动组织", w4_cat: "活动组织 · 校园", w4_title: "两场活动，两种角色",
+    w5_ph: "日常<br>工具。", w5_ph_sub: "办公与数据", w5_cat: "办公工具应用", w5_title: "办公工具与信息处理",
     exp_label: "03 — 经历与背景",
     exp_title: "我成长的<br><em>轨迹。</em>",
-    exp_intro: "不同的经历，串联起持续学习与探索的过程。",
-    e0_date: "2026 · 数字内容与品牌展示",
-    e0_title: "ELY Bags",
-    e0_sub: "网站搭建 · 视频剪辑 · 品牌展示",
-    e0_desc: "独立完成企业网站搭建与数字品牌内容呈现，参与剪辑品牌宣传视频，并梳理整合页面图文与视觉素材。",
-    e1_date: "校园组织经历",
-    e1_title: "志愿服务部",
-    e1_sub: "新媒体内容 · 秀米排版",
-    e1_desc: "使用秀米制作与排版微信公众号推文，协助志愿服务相关活动的宣传与信息传递。",
-    e2_date: "学术背景",
-    e2_title: "金融与金融科技",
-    e2_sub: "本科阶段学习",
-    e2_desc: "培养了分析思考能力、数据处理基础以及对商业与金融环境的理解。",
-    skills_label: "04 — 我的技能",
+    exp_intro: "四个阶段，从金融专业的学生，到能够独立搭建、协调与交付。Projects 展示具体作品，这里呈现的是我怎么走到这一步。",
+    e0_date: "2024.09 — 2028.06",
+    e0_title: "学术背景",
+    e0_sub: "西北大学 · 金融学 · 本科",
+    e0_desc: "这里形成了我看问题的方式——先理结构，再找依据，最后做判断。这个习惯后来被我带进了排版、策划和项目执行。",
+    e0_f1_k: "学校", e0_f1_v: "西北大学",
+    e0_f2_k: "专业", e0_f2_v: "金融学 · 本科",
+    e0_f3_k: "就读时间", e0_f3_v: "2024.09 — 2028.06",
+    e0_f4_k: "专业排名", e0_f4_v: "前 20%",
+    e0_f5_k: "奖学金", e0_f5_v: "2025–2026 学年校级三等奖学金",
+    e0_f6_k: "语言能力", e0_f6_v: "CET-4、CET-6 均已通过",
+    e1_date: "2025.06",
+    e1_title: "数字与创意探索",
+    e1_sub: "计算机设计大赛 · 纪录片赛道",
+    e1_desc: "2025 年 6 月参加计算机设计大赛，以纪录片作品获得省级三等奖。这是一次影像叙事的实践——拍什么、怎么组织结构、怎么剪。",
+    e1_r1: "获奖证书待添加",
+    e1_r2: "纪录片画面待添加",
+    e1_note: "需要说明这个奖项的性质：它属于纪录片赛道，体现的是影像叙事与创意表达，不是编程或数据分析方向的奖项。",
+    e2_date: "在校期间",
+    e2_title: "校园参与",
+    e2_sub: "组织协调 · 团队协作 · 沟通",
+    e2_desc: "第一次让事情的结果取决于别人和我的配合。四段经历，四种不同的角色和责任。",
+    e2_i1_t: "校志工部", e2_i1_r: "图文排版",
+    e2_i1_d: "使用秀米完成部门微信公众号推送的图文排版，协助志愿服务相关活动的信息传递。",
+    e2_i2_t: "学院才艺大赛", e2_i2_r: "活动总负责人",
+    e2_i2_d: "负责活动前期的整体筹备与组织协调、活动过程中的环节统筹与现场执行，并协调参与活动的相关人员。",
+    e2_i3_t: "音乐节", e2_i3_r: "艺人团队唯一对接人",
+    e2_i3_d: "作为与艺人团队沟通的唯一窗口，在双方之间准确传递信息，并配合活动现场的相关执行工作。",
+    e2_i4_t: "三下乡支教", e2_i4_r: "现场摄影",
+    e2_i4_d: "负责支教活动的现场摄影，并为宣传推送提供图片素材。推送内容本身由团队共同完成。",
+    e2_note: "以上是我实际担任的角色。音乐节这一项是主办团队内部的对接角色，不是艺人经纪，也不是音乐节总负责人。",
+    e3_date: "2026",
+    e3_title: "商业实践",
+    e3_sub: "ELY Bags · 网站搭建 · 视频剪辑",
+    e3_desc: "从校园项目走向真实商业项目的一步——成果要交给团队之外的人使用，而且至今仍在被使用。",
+    e3_i1_t: "企业官网", e3_i1_r: "独立完成",
+    e3_i1_d: "页面结构规划、页面搭建、内容整理与上线，均由我独立完成。网站已上线，公司在用它接收海外买家的询盘。",
+    e3_i2_t: "工厂宣传视频", e3_i2_r: "负责剪辑",
+    e3_i2_d: "负责企业工厂宣传视频的剪辑工作，包括镜头筛选、节奏把控与品牌信息的呈现。",
+    e3_link: "elybags.com",
+    e3_note: "官网与视频的具体成果在 Projects 04 与 03 中完整展示。这一部分讲经历，作品本身放在 Projects 里。",
+    skills_label: "04 — 技能与思维方式",
     skills_title: "技能与<br><em>思维方式。</em>",
-    skills_intro: "将创意落地执行与商业思维结合在一起。",
-    s0_title: "视觉设计", s0_desc: "Canva 制图<br>海报设计<br>版面视觉搭配",
-    s1_title: "内容创作", s1_desc: "秀米排版<br>新媒体内容撰写<br>图文层级梳理",
-    s2_title: "数字媒体", s2_desc: "视频剪辑<br>网页搭建<br>数字展示呈现",
-    s3_title: "商业与数据", s3_desc: "Microsoft Office<br>数据整理归纳<br>分析与结构化思维",
-    app_label: "05 — 做事方式",
-    app_title: "如何思考，<br><em>如何推进。</em>",
-    a0_title: "先理解受众。",
-    a0_desc: "好的表达始于弄清我们在和谁沟通、对方真正关心什么。",
-    a1_title: "带着目的创作。",
-    a1_desc: "把零散的信息与想法转化为清晰、自然、有感染力的视觉内容。",
-    a2_title: "认真负责交付。",
-    a2_desc: "关注细节、保持顺畅沟通，对交到自己手上的每一项任务负责。",
+    skills_intro: "既能做数字内容创作，也具备商业实践、项目执行与团队协作能力——我能做什么，以及我怎么做事。",
+    sk_a_title: "专业技能",
+    sk_a_sub: "实际使用过的工具与能力",
+    sk_b_title: "思维方式",
+    sk_b_sub: "我做事的方式",
+    s0_i0: "使用 WordPress、GitHub、Cloudflare 搭建网站",
+    s0_i1: "页面设计与内容管理",
+    s0_i2: "插件配置、API 连接与自定义 Skill 搭建",
+    s0_i3: "AI 辅助网页建设",
+    s1_i0: "Canva 平面设计",
+    s1_i1: "视频剪辑",
+    s1_i2: "企业宣传内容制作",
+    s1_i3: "微信公众号秀米排版",
+    s1_i4: "海外社媒账号基础建设 — TikTok、Instagram、YouTube",
+    s2_i0: "B2B 外贸基础认知",
+    s2_i1: "OEM / ODM 业务理解",
+    s2_i2: "Alibaba International Station 基础操作",
+    s2_i3: "项目推进与活动协调",
+    s3_i0: "AI 工具辅助应用 — ChatGPT、Gemini、Muse、Grok、DeepSeek、豆包",
+    s3_i1: "CET-4、CET-6 均已通过",
+    skills_note: "以上是我在实际项目中真正使用过的工具与能力。AI 工具用于资料检索、起草与排查问题，内容判断、决策与最终交付由我自己完成。",
+    m0_title: "Learn by Doing",
+    m0_sub: "在实践中学习",
+    m0_desc: "面对陌生工具和任务，主动学习、尝试，并把它应用到实际项目里。",
+    m1_title: "Take Ownership",
+    m1_sub: "主动承担与推进",
+    m1_desc: "承担具体任务，从前期准备到执行交付持续跟进，推动事情真正落地。",
+    m2_title: "Connect & Collaborate",
+    m2_sub: "沟通与协作",
+    m2_desc: "与不同角色沟通信息、协调需求，在团队合作和外部对接中推动任务顺利进行。",
+    m3_title: "Think Across Disciplines",
+    m3_sub: "跨领域思考",
+    m3_desc: "把金融专业背景、数字工具和创意表达结合起来，从不同角度理解问题，并找到可执行的解决方式。",
+    note_label: "05 — 个人寄语",
+    note_title: "一点个人<br><em>寄语。</em>",
+    note_intro: "一段自我介绍、一种了解我的方式，以及一句感谢。",
+    nm_title: "Meet Me",
+    nm_sub: "英文自我介绍",
+    nm_desc: "一段英文自我介绍视频——我是谁、学什么、想找什么样的机会。",
+    nm_video_pending: "视频待添加",
+    nm_video_hint: "英文自我介绍视频将放在这里。",
+    nm_caption: "英文自我介绍",
+    ex_title: "Explore My World",
+    ex_sub: "我的四个侧面",
+    ex_desc: "点击一个关键词，看看我的不同侧面，以及它背后的作品。",
+    ex_related: "相关作品",
+    ex0_desc: "视觉设计、视频制作与内容创作。这是我把想法变成别人看得见的东西的那一面——海报、排版与剪辑。",
+    ex1_desc: "我的专业背景是金融，它影响我理解商业的方式：结构、数字，以及客户真正需要什么。ELY Bags 的项目，是这部分第一次遇到一家真实的公司。",
+    ex2_desc: "网站搭建、工具配置与数字体验。从一个真实上线的企业官网，到这个作品集本身，我喜欢让东西在屏幕上真正跑起来。",
+    ex3_desc: "活动组织、团队之间协调与信息对齐。从学院才艺大赛到音乐节的艺人对接，这是让事情在现场真正发生的那一面。",
+    lt_title: "A Little Message",
+    lt_sub: "感谢你读到这里",
+    lt_cta_open: "打开这封信",
+    lt_cta_close: "把信折回去",
+    lt_p1: "感谢你花时间看完这些作品。作品集只是一个人的一小部分，所以很珍惜你给到它的注意力。",
+    lt_p2: "如果这里有任何内容让你产生疑问，或者你想聊聊某个机会，我很乐意听到你的消息。",
+    lt_sign: "— Liora",
+    aria_letter: "打开或收起感谢信",
     contact_label: "06 — 联系我",
     contact_title: "一起创造<br><em>有意义的事。</em>",
     contact_desc: "欢迎交流实习机会、创意合作与新的挑战。",
     footer_mid: "市场营销与创意作品集",
     footer_right: "用心制作。",
-    modal_view: "查看项目"
+    modal_view: "查看项目",
+    modal_footer_note: "带着好奇与用心完成。",
+    modal_count_label: "项目",
+    modal_cover_caption: "精选作品 · LIORA",
+    modal_section_pending: "作品展示与项目资料将在后续添加。",
+    slot_image_pending: "图片待添加",
+    slot_video_pending: "视频待添加",
+    meta_project: "项目",
+    meta_role: "个人职责",
+    meta_team: "团队工作",
+    dock_title: "联系方式",
+    dock_email: "邮箱",
+    dock_wechat: "微信",
+    dock_phone: "电话",
+    dock_qr_pending: "二维码待添加",
+    dock_pending: "待填写",
+    aria_menu: "打开导航",
+    aria_close: "关闭项目",
+    aria_dock: "联系方式",
+    aria_dock_toggle: "展开或收起联系方式"
   }
 };
 
@@ -1749,89 +3356,107 @@ const projects = [
   },
   {
     en: {
-      category: "CONTENT · XIUMI",
-      title: "Social Media Stories",
-      description: "WeChat Official Account content created during my experience in the University Volunteer Service Department. Focused on article formatting, information hierarchy and reader experience.",
-      tags: ["Xiumi","WeChat","Content Creation"]
+      category: "CONTENT · LAYOUT & PHOTOGRAPHY",
+      title: "Editorial & Content",
+      description: "Two projects showing two sides of content work: editorial layout for a WeChat Official Account, and on-site photography for a teaching-support campaign. Together they cover typesetting, information hierarchy and visual documentation.",
+      tags: ["Xiumi","WeChat","Photography","Content Creation"]
     },
     zh: {
-      category: "内容排版 · 秀米",
-      title: "新媒体推文与排版",
-      description: "在高校志愿服务部门期间制作的微信公众号推文内容，重点关注文章节奏、信息层级划分与移动端阅读体验。",
-      tags: ["秀米","微信公众号","内容创作"]
+      category: "内容 · 排版与摄影",
+      title: "图文编辑与内容",
+      description: "两个子项目呈现内容工作的两面：微信公众号的图文排版，以及三下乡支教活动的现场摄影。涵盖排版能力、信息层级梳理与视觉素材采集。",
+      tags: ["秀米","微信公众号","现场摄影","内容创作"]
     },
     image: "assets/xiumi.jpg"
   },
   {
     en: {
-      category: "VIDEO · ELY BAGS",
-      title: "Brand Storytelling",
-      description: "A corporate promotional video edited for ELY Bags. This project allowed me to explore visual storytelling, editing rhythm and the presentation of brand information.",
-      tags: ["Video Editing","Brand Content","ELY Bags"]
+      category: "VIDEO EDITING · MULTI-FORMAT",
+      title: "Editing & Rhythm",
+      description: "A selection of video works spanning corporate promotion, event coverage, personal travel and beat-synced edits. Each piece was cut by me, with a focus on narrative rhythm, shot continuity and matching the format to the platform.",
+      tags: ["Video Editing","Beat Sync","Storytelling","16:9 & 9:16"]
     },
     zh: {
-      category: "视频剪辑 · ELY BAGS",
-      title: "品牌故事短片",
-      description: "为 ELY Bags 剪辑的企业宣传视频，在实践中探索画面叙事、剪辑节奏把控以及品牌信息的自然呈现。",
-      tags: ["视频剪辑","品牌内容","ELY Bags"]
+      category: "视频剪辑 · 多类型",
+      title: "剪辑与节奏",
+      description: "涵盖企业宣传、活动记录、个人游玩与卡点剪辑的视频作品合集，均由我独立完成剪辑，重点放在叙事节奏、镜头衔接，以及根据不同平台调整画幅与时长。",
+      tags: ["视频剪辑","卡点","叙事节奏","横屏与竖屏"]
     },
-    image: "assets/video-cover.jpg",
-    video: "assets/ely-video.mp4"
+    image: "assets/video-cover.jpg"
   },
   {
     en: {
-      category: "WEB DESIGN · ELY BAGS",
-      title: "Digital Brand Experience",
-      description: "An independently developed website for ELY Bags. Involved page structure, visual presentation, content organization and website implementation.",
-      tags: ["Website Building","Branding","Digital Content"]
+      category: "DIGITAL PROJECT · ELY BAGS",
+      title: "Digital Experience",
+      description: "A complete commercial website built independently for ELY Bags — from page structure and page building to product presentation, content organisation and launch. What came out is not a set of mock-ups but a live site that overseas buyers actually use.",
+      tags: ["Website Structure","Page Development","Product Presentation","Project Ownership"]
     },
     zh: {
-      category: "网页搭建 · ELY BAGS",
-      title: "数字品牌官网体验",
-      description: "独立搭建的 ELY Bags 品牌展示网站，涵盖页面结构规划、视觉呈现、文案与素材整理以及网页落地实现。",
-      tags: ["网站搭建","品牌展示","数字内容"]
+      category: "数字项目 · ELY BAGS",
+      title: "数字项目落地",
+      description: "为 ELY Bags 独立搭建的完整商业网站，从页面结构、页面搭建到产品展示、内容整理与上线。成品不是一组效果图，而是一个海外买家真实在用的线上网站。",
+      tags: ["网站结构","页面搭建","产品展示","独立完成"]
     },
     image: "assets/website.jpg",
-    link: ""
+    link: "https://elybags.com/"
   },
   {
     en: {
-      category: "MARKETING · SELF-INITIATED",
-      title: "A Space to Grow",
-      description: "An independent conceptual campaign for a premium commercial office property in Shanghai. This project explores audience positioning, promotional design and social media communication. This is a self-initiated concept, not an actual client campaign.",
-      tags: ["Campaign Concept","Poster","Social Media"]
+      category: "EVENT MANAGEMENT · CAMPUS",
+      title: "Two Events, Two Roles",
+      description: "Two campus events, two different roles: overall lead of a college talent competition, and artist team liaison on a music festival. Both were about coordination, taking responsibility and getting things done on site.",
+      tags: ["Event Planning","Team Coordination","On-site Execution","Artist Liaison"]
     },
     zh: {
-      category: "营销策划 · 自主企划",
-      title: "商业空间概念提案",
-      description: "针对上海高品质商业办公空间发起的自主概念企划，探索目标人群定位、宣传视觉与社交媒体传播思路（个人概念方案，非实际商业投放）。",
-      tags: ["概念策划","海报设计","社交媒体"]
+      category: "活动组织 · 校园",
+      title: "两场活动，两种角色",
+      description: "两场校园活动，两种不同的角色：学院才艺大赛的活动总负责人，以及音乐节的艺人团队对接人。两者都关乎协调、承担责任与把事情在现场真正落地。",
+      tags: ["活动筹备","团队协调","现场执行","艺人对接"]
     },
-    image: "assets/campaign.jpg"
+    image: "assets/event.jpg"
   },
   {
     en: {
-      category: "RESEARCH · SELF-INITIATED",
-      title: "Market Insights",
-      description: "An independent market observation project exploring commercial real estate trends. The project combines public information, data visualization and concise business communication.",
-      tags: ["Market Research","Data Visualization","Business"]
+      category: "OFFICE & PRODUCTIVITY",
+      title: "Office & Productivity Tools",
+      description: "The everyday tools behind my study and work: PowerPoint for presenting, Excel for organising data, Word for documents. Shown through real examples rather than skill ratings.",
+      tags: ["PowerPoint","Excel","Word","Information Handling"]
     },
     zh: {
-      category: "市场研究 · 自主企划",
-      title: "细分市场洞察报告",
-      description: "围绕商业地产趋势开展的自主市场观察项目，结合公开资料、数据图表呈现与简洁的商业表达。",
-      tags: ["市场调研","数据可视化","商业分析"]
+      category: "办公工具应用",
+      title: "办公工具与信息处理",
+      description: "学习和工作中每天在用的工具：PowerPoint 做展示，Excel 整理数据，Word 处理文档。用真实作品来说明，而不是熟练度百分比。",
+      tags: ["PowerPoint","Excel","Word","信息处理"]
     },
-    image: "assets/insights.jpg"
+    image: "assets/office.jpg"
   }
 ];
 
-let currentLang = localStorage.getItem("liora_lang") || "en";
+/* 悬浮联系方式：改这里就够了 */
+const CONTACT_INFO = {
+  email: "zhangjinyou11525@gmail.com",
+  phone: "18691787709",           // 手机号
+  wechatQr: "assets/wechat-qr.jpg"  // 微信二维码图片路径
+};
+
+/* localStorage 在隐私模式、沙箱 iframe 或禁用 Cookie 的环境下可能直接抛错。
+   一旦抛错，applyLang 会在第一行中断，导致后面所有 JS 渲染的内容（探索区、
+   悬浮栏电话、语言切换）全部不执行。这里做安全包装，存不了就只在本次会话内生效。 */
+const safeStore = {
+  get(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  },
+  set(key, value) {
+    try { window.localStorage.setItem(key, value); } catch (e) { /* 忽略：仅影响语言记忆 */ }
+  }
+};
+
+let currentLang = safeStore.get("liora_lang") || "en";
 let activeProjectIndex = null;
 
 function applyLang(lang) {
   currentLang = translations[lang] ? lang : "en";
-  localStorage.setItem("liora_lang", currentLang);
+  safeStore.set("liora_lang", currentLang);
   document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
 
   const dict = translations[currentLang];
@@ -1850,8 +3475,21 @@ function applyLang(lang) {
     if (dict[key] !== undefined) el.innerHTML = dict[key];
   });
 
-  if (activeProjectIndex !== null && document.getElementById("projectModal").classList.contains("active")) {
+  document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+    const key = el.getAttribute("data-i18n-aria");
+    if (dict[key] !== undefined) el.setAttribute("aria-label", dict[key]);
+  });
+
+  renderContactDock();
+  renderExplore();
+  renderLetterCta();
+
+  const modal = document.getElementById("projectModal");
+  if (activeProjectIndex !== null && modal.classList.contains("active")) {
+    const scroller = document.getElementById("modalContent");
+    const keepTop = scroller ? scroller.scrollTop : 0;
     renderModalText(activeProjectIndex);
+    if (scroller) scroller.scrollTop = keepTop;
   }
 }
 
@@ -1859,90 +3497,432 @@ function toggleLang() {
   applyLang(currentLang === "en" ? "zh" : "en");
 }
 
-/* PROJECT COLLECTION STRUCTURE */
+/* PROJECT COLLECTION STRUCTURE
+
+   每个分类：
+     title   分类标题
+     kicker  能力标签 / 序号（可选，如 01 · Structure）
+     meta    项目信息（可选），[key, value]，key 取 project / role / team
+     desc    分类描述
+     points  展示点（可选），[小标题, 说明]
+     note    补充注记（可选），用于说明范围或边界
+     link    分类内链接（可选），{ label, url }
+     slots   图片格子，ratio 比例；file 填图片路径后自动显示图片
+     videos  视频格子，ratio 比例；file 填视频路径后自动显示播放器
+
+   以后放图/放视频：把 file 填上即可，例如 { ratio: "4/3", file: "assets/p1-1.jpg" }   */
 
 const projectCollections = [
+  /* 01 — 视觉设计 */
   {
     en: [
-      "Idol Birthday Posters",
-      "Talent Competition Posters",
-      "Fan Support Designs",
-      "Furniture Brand Promotion"
+      {
+        title: "Furniture Brand Promotion",
+        desc: "Promotional visuals for a furniture manufacturer, built around product presentation and a clean commercial look. The aim is for the product to read clearly at a glance, with restrained colour and generous spacing.",
+        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+      },
+      {
+        title: "Campus Event & Official Account Covers",
+        desc: "Posters for the university talent competition, plus cover designs for the school's WeChat Official Account. Both have to carry a lot of event information in a small frame, so the work centres on hierarchy, readability on a phone and a consistent visual system.",
+        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+      },
+      {
+        title: "Idol Birthday & Fan Support Designs",
+        desc: "Birthday posters for an idol, and hand-held support banners designed and sold to fans. This is where I could work more freely with typography and colour mood, while designing for real print sizes and the way fans actually carry and share them.",
+        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+      },
+      {
+        title: "JLL · Marketing Concept Visual",
+        desc: "A self-initiated promotional visual prepared for a JLL marketing interview, based on publicly available information about the company's recent business. Still in progress — one slot reserved.",
+        slots: [{ ratio: "4/3", file: "" }]
+      }
     ],
     zh: [
-      "偶像生日海报",
-      "才艺大赛海报",
-      "个人定制手幅与宣传海报",
-      "家具厂宣传海报"
+      {
+        title: "家具品牌宣传视觉",
+        desc: "为家具厂制作的宣传视觉，围绕产品呈现与干净的商业观感展开。目标是让产品在第一眼就能被看清，用克制的配色和留白突出主体。",
+        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+      },
+      {
+        title: "校园活动与公众号封面",
+        desc: "学院才艺大赛的宣传海报，以及学校公众号的封面设计。两者都要在有限画面里承载较多活动信息，因此重点放在信息层级、手机端可读性与统一的视觉风格上。",
+        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+      },
+      {
+        title: "偶像生日海报与应援手幅",
+        desc: "偶像生日海报，以及设计并售卖给粉丝的应援手幅。这一组在字体与色彩情绪上更自由，同时也要考虑实际的印刷尺寸，以及粉丝手持、分享时的呈现效果。",
+        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+      },
+      {
+        title: "JLL 营销宣传图",
+        desc: "为 JLL marketing 岗位面试准备的自主宣传图，基于公开资料梳理其近期业务方向。目前仍在制作中，先预留一个位置。",
+        slots: [{ ratio: "4/3", file: "" }]
+      }
     ]
   },
+
+  /* 02 — 图文编辑与内容 */
   {
     en: [
-      "WeChat Official Account",
-      "Editorial Design",
-      "Social Media Content"
+      {
+        kicker: "Editorial Layout",
+        title: "WeChat Official Account Layout",
+        meta: [
+          ["project", "\"Zhiyuan Xida\" WeChat Official Account posts · University Volunteer Service Department"],
+          ["role", "Xiumi layout & typesetting"]
+        ],
+        desc: "Layout and typesetting for the department's WeChat Official Account posts. The work is about turning raw text and photos into an article that reads well on a phone: section rhythm, heading hierarchy, image placement and consistent styling.",
+        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+      },
+      {
+        kicker: "Photography & Visual Documentation",
+        title: "Three Rural Areas · Teaching Project",
+        meta: [
+          ["project", "Teaching-support promotional post"],
+          ["role", "On-site photography, image material"],
+          ["team", "Post content produced collaboratively"]
+        ],
+        desc: "I photographed the teaching-support activities on site and supplied the images used in the final post. Rather than filling this with screenshots of the finished article, the focus is on the original photographs — the part I produced myself.",
+        slots: [{ ratio: "16/9", file: "" }]
+      }
     ],
     zh: [
-      "微信公众号推送",
-      "秀米图文排版",
-      "新媒体内容制作"
+      {
+        kicker: "图文编辑与排版",
+        title: "微信公众号图文排版",
+        meta: [
+          ["project", "校志工部《志愿西大》微信公众号推送"],
+          ["role", "秀米图文排版"]
+        ],
+        desc: "负责部门微信公众号推送的图文排版。核心是把原始文字和照片整理成在手机上读起来舒服的文章：段落节奏、标题层级、图片位置与统一的样式规范。",
+        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+      },
+      {
+        kicker: "现场记录与视觉素材采集",
+        title: "三下乡支教宣传推送",
+        meta: [
+          ["project", "三下乡支教宣传推送"],
+          ["role", "现场摄影、图片素材提供"],
+          ["team", "共同完成推送内容制作"]
+        ],
+        desc: "我在支教活动现场负责拍摄，并为最终推送提供图片素材。这里不放成篇的推送截图，重点放在我自己拍摄的原始照片上——这才是我独立完成的部分。",
+        slots: [{ ratio: "16/9", file: "" }]
+      }
     ]
   },
+
+  /* 03 — 视频剪辑 */
   {
     en: [
-      "Idol Video Edits",
-      "DJI · A Hundred Yuan in Xi'an",
-      "Corporate Promotional Video",
-      "Personal Video Works"
+      {
+        title: "Corporate Promotional Video",
+        desc: "A corporate promotional video cut for ELY Bags. I handled the edit itself: selecting shots, building a narrative line from factory footage to finished product, pacing the cut and placing on-screen text.",
+        videos: [{ ratio: "16/9", file: "" }]
+      },
+      {
+        title: "DJI Event · A Hundred Yuan in Xi'an",
+        desc: "An event video for a DJI campaign. Event footage can't be planned in advance, so the edit is about finding a thread in the material and keeping the pace tight enough for social platforms.",
+        videos: [{ ratio: "16/9", file: "" }]
+      },
+      {
+        title: "Personal Travel Video",
+        desc: "A travel video I shot and cut for myself. No brief and no client — just a chance to practise mood, music sync and transitions on my own footage.",
+        videos: [{ ratio: "16/9", file: "" }]
+      },
+      {
+        title: "Idol Beat-Sync Edits",
+        desc: "Beat-synced edits cut to the rhythm of the music. Two vertical pieces, the format short-video platforms use. This set is almost entirely about timing: every cut lands on the beat.",
+        videos: [{ ratio: "9/16", file: "" }, { ratio: "9/16", file: "" }]
+      }
     ],
     zh: [
-      "偶像卡点视频",
-      "大疆活动 · 百元寻西安",
-      "企业工厂宣传视频",
-      "个人视频剪辑"
+      {
+        title: "企业宣传视频",
+        desc: "为 ELY Bags 剪辑的企业宣传视频。我负责剪辑本身：筛选镜头、把工厂画面到成品的线索串成叙事、把握整体节奏，并安排字幕与文字信息。",
+        videos: [{ ratio: "16/9", file: "" }]
+      },
+      {
+        title: "大疆活动 · 百元寻西安",
+        desc: "大疆活动的视频。现场素材无法提前设计，剪辑的重点是在素材里找到一条线索，并把节奏压到适合社交平台传播的密度。",
+        videos: [{ ratio: "16/9", file: "" }]
+      },
+      {
+        title: "个人游玩视频",
+        desc: "自己拍摄并剪辑的游玩视频。没有需求也没有客户，纯粹用来练手：在自己的素材上尝试情绪、音乐卡点和转场。",
+        videos: [{ ratio: "16/9", file: "" }]
+      },
+      {
+        title: "偶像卡点视频",
+        desc: "跟着音乐节奏剪的卡点视频，两条竖屏作品，对应短视频平台的常用画幅。这组几乎全靠时间点：每一刀都要落在节拍上。",
+        videos: [{ ratio: "9/16", file: "" }, { ratio: "9/16", file: "" }]
+      }
     ]
   },
+
+  /* 04 — Digital Experience｜数字项目落地 */
   {
     en: [
-      "Website Design & Development",
-      "Product Detail Pages",
-      "Brand & Business Content",
-      "SEO & Website Management",
-      "Live Website"
+      {
+        kicker: "01 · Structure",
+        title: "Website Structure",
+        desc: "Before building anything, I worked out what the site had to do and how the pages connect. The audience is overseas B2B buyers, so the structure is organised around what a buyer needs to check before sending an inquiry.",
+        points: [
+          ["Overall page structure", "Home, About, OEM & ODM Service, Why Choose Us, eight product category pages and Contact — each page carries one clear job."],
+          ["Navigation", "A single top navigation covers the main sections, so a visitor can reach any product category or the contact page from anywhere on the site."],
+          ["Page roles", "Home carries the first impression, category pages handle browsing, service pages answer capability questions, and Contact turns interest into an inquiry."]
+        ],
+        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+      },
+      {
+        kicker: "02 · Development",
+        title: "Page Development",
+        desc: "The pages actually built, from the first screen a visitor sees down to the level of a single product category.",
+        points: [
+          ["Homepage", "Hero, company snapshot, key figures, service overview, product categories, client testimonials and a closing call to action."],
+          ["Product category pages", "Cosmetic bags, wallets, shopping bags, waist bags, cooler bags, backpacks, shoulder bags and travel bags — each with its own selling points and quote entry."],
+          ["Service & company pages", "OEM & ODM Service, Why Choose Us, About and Contact, including the inquiry form and the factory location."]
+        ],
+        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+      },
+      {
+        kicker: "03 · Presentation",
+        title: "Product Presentation",
+        desc: "How products and information are presented so a buyer can understand the offer without reading everything on the page.",
+        points: [
+          ["Images and information", "Product photos are paired with short selling points rather than long paragraphs, so the key message lands in the first scroll."],
+          ["Detail page effect", "Category pages follow the same rhythm — headline, selling points, applications — which keeps the reading experience predictable."],
+          ["Visual consistency", "One type scale, one colour palette and one spacing system across the whole site, so every page reads as the same brand."]
+        ],
+        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+      },
+      {
+        kicker: "04 · Ownership",
+        title: "Project Ownership",
+        meta: [
+          ["project", "ELY Bags official website"],
+          ["role", "Page structure, page building, content organisation and launch — completed independently"]
+        ],
+        desc: "This is a real commercial site, not a mock-up. It is live, indexed and used by the company to receive inquiries from overseas buyers. The link below goes straight to it.",
+        link: { label: "elybags.com", url: "https://elybags.com/" },
+        slots: [{ ratio: "16/9", file: "" }]
+      }
     ],
     zh: [
-      "官网设计与搭建",
-      "产品详情页",
-      "品牌与企业内容",
-      "SEO 与网站管理",
-      "官网线上展示"
+      {
+        kicker: "01 · 结构",
+        title: "网站结构",
+        desc: "在动手搭建之前，先理清这个网站要解决什么问题、页面之间怎么连接。受众是海外 B2B 采购方，所以结构是围绕「买家在下询盘之前需要确认什么」来组织的。",
+        points: [
+          ["整体页面结构", "首页、关于我们、OEM & ODM 服务、为什么选择我们、八个产品分类页与联系我们——每个页面只承担一件事。"],
+          ["导航关系", "顶部主导航覆盖主要板块，访客在站内任何位置都能到达任一产品分类或联系页面。"],
+          ["页面功能", "首页负责第一印象，分类页负责产品浏览，服务页回答能力问题，联系页把意向转成询盘。"]
+        ],
+        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+      },
+      {
+        kicker: "02 · 搭建",
+        title: "页面搭建",
+        desc: "实际完成的页面，从访客看到的第一屏，到单个产品分类这一层。",
+        points: [
+          ["官网首页", "主视觉、公司概况、关键数据、服务概览、产品分类、客户评价与结尾的行动引导。"],
+          ["产品展示页面", "化妆包、钱包、购物袋、腰包、保温包、双肩包、单肩包、旅行包——每个分类都有自己的卖点与询价入口。"],
+          ["服务与企业页面", "OEM & ODM 服务、为什么选择我们、关于我们与联系我们，包含询盘表单与工厂位置。"]
+        ],
+        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+      },
+      {
+        kicker: "03 · 呈现",
+        title: "产品展示",
+        desc: "产品与信息如何呈现，让买家不必读完整页就能理解你提供什么。",
+        points: [
+          ["产品图片与信息呈现", "产品图配的是短卖点而不是长段落，关键信息在第一屏就能被看到。"],
+          ["详情页展示效果", "各分类页遵循同一套节奏——标题、卖点、适用场景——让阅读体验保持可预期。"],
+          ["整体视觉一致性", "全站统一一套字号层级、配色与间距规范，每个页面看起来都属于同一个品牌。"]
+        ],
+        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+      },
+      {
+        kicker: "04 · 独立完成",
+        title: "项目独立完成",
+        meta: [
+          ["project", "ELY Bags 品牌官网"],
+          ["role", "页面结构规划、页面搭建、内容整理与上线——独立完成"]
+        ],
+        desc: "这是一个真实运行的商业网站，不是效果图。它已经上线并被搜索引擎收录，公司也在用它接收海外买家的询盘。下方链接可直接访问。",
+        link: { label: "elybags.com", url: "https://elybags.com/" },
+        slots: [{ ratio: "16/9", file: "" }]
+      }
     ]
   },
+
+  /* 05 — Event Management｜活动组织与执行 */
   {
     en: [
-      "University Talent Competition",
-      "Music Festival",
-      "Event Coordination"
+      {
+        kicker: "01 · Event Lead",
+        title: "College Talent Competition",
+        meta: [
+          ["project", "College Talent Competition"],
+          ["role", "Overall event lead"]
+        ],
+        desc: "I was responsible for the event as a whole, from the first planning meeting to the last item on stage. The role meant keeping a lot of moving parts pointing in the same direction.",
+        points: [
+          ["Before the event", "Overall planning and coordination — schedule, programme, venue arrangement and task breakdown."],
+          ["During the event", "Running each segment on site, keeping the programme on time and handling whatever came up in the moment."],
+          ["Team coordination", "Coordinating everyone involved — performers, hosts, volunteers and supporting staff — so information reached the right person."],
+          ["Outcome", "The final on-site result and the event records that came out of it."]
+        ],
+        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+      },
+      {
+        kicker: "02 · Artist Liaison",
+        title: "Music Festival",
+        meta: [
+          ["project", "Music Festival"],
+          ["role", "Artist team liaison"]
+        ],
+        desc: "On the music festival I was the contact person for the artist team — the communication window between the performers' side and the organising side.",
+        points: [
+          ["Artist team liaison", "Direct contact with the artist team on schedules, requirements and confirmations."],
+          ["Information coordination", "Passing information between both sides accurately, and making sure changes reached everyone affected."],
+          ["On-site support", "Supporting the related on-site execution work during the event."]
+        ],
+        note: "To be precise about the scope: this was a liaison role inside the organising team — not artist management, and not the overall lead of the festival.",
+        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+      }
     ],
     zh: [
-      "学院才艺大赛",
-      "音乐节",
-      "活动组织与协调"
+      {
+        kicker: "01 · 活动总负责",
+        title: "学院才艺大赛",
+        meta: [
+          ["project", "学院才艺大赛"],
+          ["role", "活动总负责人"]
+        ],
+        desc: "从第一次筹备会到舞台上最后一个节目，整场活动由我负责。这个角色要做的，是让很多同时在动的环节始终朝同一个方向走。",
+        points: [
+          ["活动前期", "整体筹备与组织协调——流程安排、节目单、场地与任务拆解。"],
+          ["活动过程中", "各环节统筹与现场执行，把控进度，处理现场临时出现的问题。"],
+          ["团队协作", "协调参与活动的相关人员——参演同学、主持人、志愿者与协助人员，让信息传到对的人手上。"],
+          ["活动成果", "最终现场效果与活动记录。"]
+        ],
+        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+      },
+      {
+        kicker: "02 · 艺人对接",
+        title: "音乐节",
+        meta: [
+          ["project", "音乐节"],
+          ["role", "艺人团队对接人"]
+        ],
+        desc: "在音乐节中，我担任艺人团队的对接人——也就是表演方与主办方之间的沟通窗口。",
+        points: [
+          ["对接艺人团队", "就档期、需求与确认事项与艺人团队直接沟通。"],
+          ["信息协调", "准确地在双方之间传递信息，确保变动及时同步到所有相关的人。"],
+          ["现场执行", "配合活动现场的相关执行工作。"]
+        ],
+        note: "关于范围的说明：这是主办团队内部的对接角色，不是艺人经纪，也不是音乐节总负责人。",
+        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+      }
     ]
   },
+
+  /* 06 — Office & Productivity Tools｜办公工具应用 */
   {
     en: [
-      "Personal Website",
-      "Python & Data Visualization",
-      "Jupyter Notebook"
+      {
+        kicker: "01 · Microsoft PowerPoint",
+        title: "Presentation Design",
+        desc: "Slides I actually made for courses, presentations and project reports.",
+        points: [
+          ["Slide production", "Building slides from an outline, with consistent layouts, type scale and spacing."],
+          ["Information structure", "Turning scattered material into a logical sequence, so the audience can follow the argument."],
+          ["Layout and visuals", "Arranging text, images and charts so the main point of each slide is obvious at a glance."]
+        ],
+        slots: [{ ratio: "16/9", file: "" }, { ratio: "16/9", file: "" }, { ratio: "16/9", file: "" }]
+      },
+      {
+        kicker: "02 · Microsoft Excel",
+        title: "Spreadsheet & Data Organization",
+        desc: "The spreadsheets I use to keep data clean and usable — mostly for coursework, lists and straightforward analysis.",
+        points: [
+          ["Tables and data cleaning", "Structuring raw data into tables with consistent fields, so it can be filtered and reused."],
+          ["Functions and formulas", "Common functions for lookup, conditional totals and basic calculations."],
+          ["Sorting, filtering and charts", "Sorting and filtering to find what matters, and basic charts to show the result."]
+        ],
+        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+      },
+      {
+        kicker: "03 · Microsoft Word",
+        title: "Document Editing",
+        desc: "Documents I have written and formatted, from coursework to reports and other written material.",
+        points: [
+          ["Editing and formatting", "Styles, headings, numbering, tables and page setup."],
+          ["Reports and written material", "Organising reports, assignments and other written documents."],
+          ["Page standardisation", "Keeping fonts, spacing and margins consistent across a whole document."]
+        ],
+        note: "These are tools I use regularly in study and work. What is shown here reflects my actual level — no skill ratings or proficiency labels.",
+        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+      }
     ],
     zh: [
-      "个人网站设计与开发",
-      "Python 数据可视化",
-      "Jupyter Notebook 实践"
+      {
+        kicker: "01 · Microsoft PowerPoint",
+        title: "演示文稿制作",
+        desc: "在课程、展示与项目汇报中实际制作的幻灯片。",
+        points: [
+          ["PPT 页面制作", "从大纲出发搭建页面，保持版式、字号层级与间距的一致。"],
+          ["信息整理与逻辑呈现", "把零散材料整理成有逻辑的顺序，让听众能跟上你想说的重点。"],
+          ["图文排版与视觉表达", "安排文字、图片与图表的位置，让每一页的主信息一眼可见。"]
+        ],
+        slots: [{ ratio: "16/9", file: "" }, { ratio: "16/9", file: "" }, { ratio: "16/9", file: "" }]
+      },
+      {
+        kicker: "02 · Microsoft Excel",
+        title: "表格与数据整理",
+        desc: "我用来把数据整理干净、变得可用的表格——主要用于课程作业、名单与基础分析。",
+        points: [
+          ["表格制作与数据整理", "把原始数据规范成字段一致的表格，便于后续筛选与复用。"],
+          ["常用函数与公式", "查找、条件汇总与基础计算等常用函数。"],
+          ["数据筛选、分类和基础图表", "通过排序与筛选找到关键信息，并用基础图表把结果显示出来。"]
+        ],
+        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+      },
+      {
+        kicker: "03 · Microsoft Word",
+        title: "文档编辑与排版",
+        desc: "我撰写并排版过的文档，从课程作业到报告与其他文字材料。",
+        points: [
+          ["文档编辑与格式排版", "样式、标题层级、编号、表格与页面设置。"],
+          ["报告、作业及文字材料整理", "整理报告、作业与其他文字类文档。"],
+          ["页面格式规范化", "让整份文档的字体、间距与页边距保持统一。"]
+        ],
+        note: "这些是我在学习和工作中日常使用的工具。这里展示的是实际水平，不标注熟练度或等级。",
+        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+      }
     ]
   }
 ];
+
+
+/* SLOT RENDERING */
+
+function renderSlot(slot, kind, dict) {
+
+  const isVideo = kind === "video";
+  const ratio = slot.ratio || (isVideo ? "16/9" : "4/3");
+  const cls = isVideo ? "modal-slot is-video" : "modal-slot";
+  const pending = isVideo ? dict.slot_video_pending : dict.slot_image_pending;
+
+  if (slot.file) {
+    const media = isVideo
+      ? `<video src="${slot.file}" controls playsinline preload="metadata"></video>`
+      : `<img src="${slot.file}" alt="" loading="lazy">`;
+    return `<div class="${cls}" style="aspect-ratio:${ratio}">${media}</div>`;
+  }
+
+  return `<div class="${cls} is-empty" style="aspect-ratio:${ratio}"><span>${pending}</span></div>`;
+}
 
 
 /* RENDER PROJECT DETAILS */
@@ -1951,15 +3931,17 @@ function renderModalText(index) {
 
   const p = projects[index];
   const localized = p[currentLang] || p.en;
+  const dict = translations[currentLang];
 
-  const categories =
+  const sections =
     projectCollections[index][currentLang] ||
     projectCollections[index].en;
 
   const count = String(index + 1).padStart(2, "0");
+  const total = String(projects.length).padStart(2, "0");
 
   document.getElementById("modalCount").textContent =
-    `PROJECT ${count} / 06`;
+    `${dict.modal_count_label} ${count} / ${total}`;
 
   document.getElementById("modalCategory").textContent =
     localized.category;
@@ -1970,76 +3952,95 @@ function renderModalText(index) {
   document.getElementById("modalDescription").textContent =
     localized.description;
 
+  document.getElementById("modalCoverCaption").textContent =
+    dict.modal_cover_caption;
+
 
   /* CATEGORY NAVIGATION */
 
   const nav = document.getElementById("modalSectionNav");
 
-  nav.innerHTML = categories.map((name, i) => `
-    <a href=" ">
-      ${String(i + 1).padStart(2, "0")} · ${name}
-    </a >
+  nav.innerHTML = sections.map((s, i) => `
+    <a href="#modal-section-${i}" data-target="modal-section-${i}">
+      ${String(i + 1).padStart(2, "0")} · ${s.title}
+    </a>
   `).join("");
 
 
   /* CATEGORY CONTENT */
 
-  const sections = document.getElementById("modalSections");
+  const metaLabels = {
+    project: dict.meta_project,
+    role: dict.meta_role,
+    team: dict.meta_team
+  };
 
-  sections.innerHTML = categories.map((name, i) => `
+  const container = document.getElementById("modalSections");
+  const totalSec = String(sections.length).padStart(2, "0");
 
-    <section class="modal-work-section"
-             id="modal-section-${i}">
+  container.innerHTML = sections.map((s, i) => {
 
-      <div class="modal-section-number">
-        ${String(i + 1).padStart(2, "0")} / ${String(categories.length).padStart(2, "0")}
-      </div>
+    const n = String(i + 1).padStart(2, "0");
 
-      <h3 class="modal-section-title">
-        ${name}
-      </h3>
+    const kicker = s.kicker
+      ? `<p class="modal-section-kicker">${s.kicker}</p>`
+      : "";
 
-      <p class="modal-section-desc">
-        ${currentLang === "zh"
-          ? "作品展示与项目资料将在后续添加。"
-          : "Selected works and project materials will be added here."}
-      </p >
+    const meta = s.meta
+      ? `<dl class="modal-meta">${s.meta.map(([k, v]) =>
+          `<div><dt>${metaLabels[k] || k}</dt><dd>${v}</dd></div>`
+        ).join("")}</dl>`
+      : "";
 
-      <div class="modal-gallery">
+    const desc =
+      `<p class="modal-section-desc">${s.desc || dict.modal_section_pending}</p>`;
 
-        <div class="modal-gallery-item">
-          <div class="modal-gallery-placeholder">
-            <span>01</span>
-            <small>
-              ${currentLang === "zh"
-                ? "图片 / 视频素材待添加"
-                : "IMAGE / VIDEO TO BE ADDED"}
-            </small>
-          </div>
-          <div class="modal-gallery-caption">
-            ${currentLang === "zh" ? "作品展示" : "SELECTED WORK"}
-          </div>
-        </div>
+    const points = s.points ? `
+      <ul class="modal-points">
+        ${s.points.map(([label, text], k) => `
+          <li>
+            <span class="pt-num">${String(k + 1).padStart(2, "0")}</span>
+            <div><strong>${label}</strong><p>${text}</p></div>
+          </li>`).join("")}
+      </ul>` : "";
 
-        <div class="modal-gallery-item">
-          <div class="modal-gallery-placeholder">
-            <span>02</span>
-            <small>
-              ${currentLang === "zh"
-                ? "图片 / 视频素材待添加"
-                : "IMAGE / VIDEO TO BE ADDED"}
-            </small>
-          </div>
-          <div class="modal-gallery-caption">
-            ${currentLang === "zh" ? "创作细节" : "DETAILS"}
-          </div>
-        </div>
+    const note = s.note
+      ? `<p class="modal-section-note">${s.note}</p>`
+      : "";
 
-      </div>
+    const sectionLink = s.link ? `
+      <a class="modal-section-link" href="${s.link.url}"
+         target="_blank" rel="noopener noreferrer">
+        <span>${s.link.label}</span> ↗
+      </a>` : "";
 
-    </section>
+    const slots = s.slots || [];
+    const gallery = slots.length ? `
+      <div class="modal-gallery${slots.length === 1 ? " cols-1" : ""}">
+        ${slots.map(slot => renderSlot(slot, "image", dict)).join("")}
+      </div>` : "";
 
-  `).join("");
+    const videos = s.videos || [];
+    const videoRow = videos.length ? `
+      <div class="modal-video-row${videos.length > 1 ? " cols-2" : ""}">
+        ${videos.map(v => renderSlot(v, "video", dict)).join("")}
+      </div>` : "";
+
+    return `
+    <section class="modal-work-section" id="modal-section-${i}">
+      <div class="modal-section-number">${n} / ${totalSec}</div>
+      <h3 class="modal-section-title">${s.title}</h3>
+      ${kicker}
+      ${meta}
+      ${desc}
+      ${points}
+      ${note}
+      ${sectionLink}
+      ${gallery}
+      ${videoRow}
+    </section>`;
+
+  }).join("");
 
 
   /* TAGS */
@@ -2060,30 +4061,20 @@ function openProject(index) {
   renderModalText(index);
 
   const img = document.getElementById("modalImage");
-  const video = document.getElementById("modalVideo");
-  const videoWrap = document.getElementById("modalVideoWrap");
   const link = document.getElementById("modalLink");
 
-  /* COVER IMAGE */
-
-  img.style.display = p.image ? "block" : "none";
-  img.src = p.image || "";
+  /* COVER IMAGE — 先挂 onerror，再赋 src，避免竞态 */
 
   img.onerror = () => {
     img.style.display = "none";
   };
 
-  /* VIDEO */
-
-  video.pause();
-  video.removeAttribute("src");
-  video.load();
-
-  videoWrap.style.display = p.video ? "block" : "none";
-
-  if (p.video) {
-    video.src = p.video;
-    video.load();
+  if (p.image) {
+    img.src = p.image;
+    img.style.display = "block";
+  } else {
+    img.removeAttribute("src");
+    img.style.display = "none";
   }
 
   /* EXTERNAL LINK */
@@ -2098,6 +4089,11 @@ function openProject(index) {
 
   document.body.style.overflow = "hidden";
 
+  /* 每次打开都回到顶部 */
+
+  const scroller = document.getElementById("modalContent");
+  if (scroller) scroller.scrollTop = 0;
+
 }
 
 
@@ -2110,11 +4106,10 @@ function closeModal() {
   document.getElementById("projectModal")
     .classList.remove("active");
 
-  const video = document.getElementById("modalVideo");
+  /* 关闭时停掉分类里正在播放的视频 */
 
-  video.pause();
-  video.removeAttribute("src");
-  video.load();
+  document.querySelectorAll("#modalSections video")
+    .forEach(v => { v.pause(); });
 
   document.body.style.overflow = "";
 
@@ -2131,6 +4126,17 @@ function closeOutside(event) {
 
 }
 
+/* 分类导航：阻止默认跳转，在弹窗内部平滑滚动 */
+
+document.getElementById("modalSectionNav").addEventListener("click", e => {
+  const a = e.target.closest("a[data-target]");
+  if (!a) return;
+  e.preventDefault();
+  const target = document.getElementById(a.getAttribute("data-target"));
+  if (!target) return;
+  target.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") closeModal();
 });
@@ -2146,6 +4152,8 @@ document.querySelectorAll(".nav-links a").forEach(link => {
 });
 
 // Scroll reveal
+// threshold 用 0 + 底部负 margin：元素一旦进入视口就显示，
+// 避免「元素比视口高、可见比例永远达不到阈值」导致整块永远不显示。
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -2153,14 +4161,207 @@ const observer = new IntersectionObserver(entries => {
       observer.unobserve(entry.target);
     }
   });
-}, { threshold: 0.12 });
+}, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
 
 document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
-// Initialize language
-applyLang(currentLang);
+// 兜底：浏览器不支持 IntersectionObserver 时直接全部显示
+if (!("IntersectionObserver" in window)) {
+  document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
+}
+
+// Floating contact dock
+function renderContactDock() {
+  const dict = translations[currentLang];
+  const emailEl = document.getElementById("dockEmail");
+  const emailText = document.getElementById("dockEmailText");
+  const phoneEl = document.getElementById("dockPhone");
+  const phoneText = document.getElementById("dockPhoneText");
+  if (!emailEl || !phoneEl) return;
+
+  if (CONTACT_INFO.email) {
+    emailText.textContent = CONTACT_INFO.email;
+    emailEl.href = "mailto:" + CONTACT_INFO.email;
+    emailEl.classList.remove("is-disabled");
+  } else {
+    emailText.textContent = dict.dock_pending;
+    emailEl.removeAttribute("href");
+    emailEl.classList.add("is-disabled");
+  }
+
+  if (CONTACT_INFO.phone) {
+    phoneText.textContent = CONTACT_INFO.phone;
+    phoneEl.href = "tel:" + CONTACT_INFO.phone.replace(/[\s\-()]/g, "");
+    phoneEl.classList.remove("is-disabled");
+  } else {
+    phoneText.textContent = dict.dock_pending;
+    phoneEl.removeAttribute("href");
+    phoneEl.classList.add("is-disabled");
+  }
+}
+
+function initContactDock() {
+  const dock = document.getElementById("contactDock");
+  const toggle = document.getElementById("dockToggle");
+  if (!dock || !toggle) return;
+
+  const qrImg = document.getElementById("dockQr");
+  const qrFallback = document.getElementById("dockQrFallback");
+
+  if (qrImg && CONTACT_INFO.wechatQr) {
+    qrImg.onerror = () => {
+      qrImg.style.display = "none";
+      if (qrFallback) qrFallback.style.display = "grid";
+    };
+    qrImg.src = CONTACT_INFO.wechatQr;
+  }
+
+  // 窄屏默认收起，避免遮挡正文
+  if (window.matchMedia("(max-width:650px)").matches) {
+    dock.classList.add("collapsed");
+    toggle.setAttribute("aria-expanded", "false");
+  }
+
+  toggle.addEventListener("click", () => {
+    const collapsed = dock.classList.toggle("collapsed");
+    toggle.setAttribute("aria-expanded", String(!collapsed));
+  });
+}
+
+/* 05 — MEET ME：英文自我介绍视频
+   把视频放进 assets/，然后在下面填路径，例如 "assets/intro.mp4"。
+   留空则显示占位设计。 */
+
+const NOTE_VIDEO = "";
+
+function initNoteVideo() {
+  const video = document.getElementById("noteVideo");
+  const placeholder = document.getElementById("notePlaceholder");
+  if (!video || !placeholder) return;
+
+  if (NOTE_VIDEO) {
+    video.src = NOTE_VIDEO;
+    video.style.display = "block";
+    placeholder.style.display = "none";
+  } else {
+    video.removeAttribute("src");
+    video.style.display = "none";
+    placeholder.style.display = "flex";
+  }
+}
+
+
+/* 05 — EXPLORE MY WORLD
+   word / sub 中英常驻；desc 走 i18n（ex{i}_desc）；
+   projects 为关联项目序号（0 起，对应 projects 数组） */
+
+const EXPLORE = [
+  { word: "Creativity", sub: "视觉与内容创作", projects: [0, 1, 2] },
+  { word: "Business", sub: "商业理解与实践", projects: [3, 5] },
+  { word: "Digital", sub: "网站与数字体验", projects: [3, 2] },
+  { word: "People", sub: "活动组织与协作", projects: [4, 1] }
+];
+
+let activeExplore = 0;
+
+function renderExplore() {
+  const list = document.getElementById("exploreList");
+  const panel = document.getElementById("explorePanel");
+  if (!list || !panel) return;
+
+  const dict = translations[currentLang];
+  const pad = n => String(n).padStart(2, "0");
+
+  list.innerHTML = EXPLORE.map((item, i) => `
+    <button type="button"
+            class="explore-key${i === activeExplore ? " is-active" : ""}"
+            data-index="${i}"
+            aria-pressed="${i === activeExplore}">
+      <span class="explore-key-num">${pad(i + 1)}</span>
+      <span class="explore-key-word">${item.word}</span>
+      <span class="explore-key-sub">${item.sub}</span>
+    </button>
+  `).join("");
+
+  panel.innerHTML = EXPLORE.map((item, i) => {
+
+    const links = item.projects.map(pi => {
+      const p = projects[pi];
+      const loc = p[currentLang] || p.en;
+      return `
+      <button type="button" class="explore-link" onclick="openProject(${pi})">
+        <span class="explore-link-num">${pad(pi + 1)}</span>
+        <span class="explore-link-title">${loc.title}</span>
+        <span class="explore-link-arrow">↗</span>
+      </button>`;
+    }).join("");
+
+    return `
+    <div class="explore-pane${i === activeExplore ? " is-active" : ""}">
+      <div class="explore-pane-num">${pad(i + 1)} / ${pad(EXPLORE.length)}</div>
+      <h4 class="explore-pane-word">${item.word}</h4>
+      <div class="explore-pane-sub">${item.sub}</div>
+      <p class="explore-pane-desc">${dict["ex" + i + "_desc"]}</p>
+      <div class="explore-related-label">${dict.ex_related}</div>
+      <div class="explore-links">${links}</div>
+    </div>`;
+  }).join("");
+}
+
+document.getElementById("exploreList").addEventListener("click", e => {
+  const btn = e.target.closest(".explore-key");
+  if (!btn) return;
+
+  const i = Number(btn.dataset.index);
+  if (i === activeExplore) return;
+  activeExplore = i;
+
+  document.querySelectorAll("#exploreList .explore-key").forEach((b, k) => {
+    b.classList.toggle("is-active", k === i);
+    b.setAttribute("aria-pressed", String(k === i));
+  });
+
+  document.querySelectorAll("#explorePanel .explore-pane").forEach((p, k) => {
+    p.classList.toggle("is-active", k === i);
+  });
+});
+
+
+/* 05 — A LITTLE MESSAGE */
+
+let letterOpen = false;
+
+function renderLetterCta() {
+  const cta = document.getElementById("letterCta");
+  if (!cta) return;
+  const dict = translations[currentLang];
+  cta.textContent = letterOpen ? dict.lt_cta_close : dict.lt_cta_open;
+}
+
+document.getElementById("letterToggle").addEventListener("click", () => {
+  const letter = document.getElementById("letter");
+  const toggle = document.getElementById("letterToggle");
+
+  letterOpen = !letterOpen;
+  letter.classList.toggle("is-open", letterOpen);
+  toggle.setAttribute("aria-expanded", String(letterOpen));
+  renderLetterCta();
+});
+
+
+// Initialize
+// 每一项单独 try/catch：任何一步出错都不影响其他区块渲染
+function safeRun(fn, name) {
+  try { fn(); } catch (e) { console.error("[init] " + name + " failed:", e); }
+}
+
+safeRun(() => applyLang(currentLang), "applyLang");
+safeRun(initContactDock, "initContactDock");
+safeRun(initNoteVideo, "initNoteVideo");
+// 探索区再单独渲染一次，确保即使 applyLang 中途出错，02 区块也有内容
+safeRun(renderExplore, "renderExplore");
+safeRun(renderLetterCta, "renderLetterCta");
 </script>
 
 </body>
 </html>
- 
