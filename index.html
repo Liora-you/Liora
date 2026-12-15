@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIORA. — Creative Portfolio</title>
+<meta name="description" content="Liora's Marketing & Creative Portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #f7f5f3;
+  --paper: #fcfbfa;
+  --pink: #d7bfc4;
+  --pink-light: #e9dcde;
+  --grey: #e9e5e5;
+  --taupe: #b8b0b2;
+  --ink: #343235;
+  --muted: #858083;
+  --line: #e6e0df;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'DM Sans', Arial, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button { font-family: inherit; cursor: pointer; }
+
+::selection { background: var(--pink); color: var(--ink); }
+
+/* NAVIGATION */
+
+nav {
+  height: 76px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(247,245,243,.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(52,50,53,.07);
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.logo span { color: #bd929d; }
+
+.nav-links {
+  display: flex;
+  gap: 34px;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 10px;
+  letter-spacing: 1.4px;
+  color: var(--muted);
+  transition: .3s;
+}
+
+.nav-links a:hover { color: var(--ink); }
+
+.nav-contact {
+  padding: 10px 20px;
+  border: 1px solid var(--ink);
+  font-size: 10px !important;
+  letter-spacing: 1.5px;
+  color: var(--ink) !important;
+}
+
+.menu-btn {
+  display: none;
+  border: none;
+  background: none;
+  font-size: 23px;
+  color: var(--ink);
+}
+
+/* GLOBAL */
+
+section { padding: 120px 9%; }
+
+.section-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #b28e98;
+  text-transform: uppercase;
+  margin-bottom: 17px;
+  font-weight: 600;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(36px, 5vw, 59px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.section-title em {
+  color: #b58f99;
+  font-weight: 400;
+}
+
+.section-intro {
+  color: var(--muted);
+  max-width: 480px;
+  font-size: 13px;
+  margin-top: 17px;
+  line-height: 2;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  padding: 14px 23px;
+  background: var(--ink);
+  color: white;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  transition: .3s;
+  border: 1px solid var(--ink);
+}
+
+.btn:hover {
+  background: transparent;
+  color: var(--ink);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--ink);
+}
+
+.btn-outline:hover {
+  background: var(--ink);
+  color: white;
+}
+
+/* HERO */
+
+#home {
+  min-height: 100vh;
+  padding: 155px 9% 80px;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 55px;
+  position: relative;
+}
+
+.hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 10px;
+  letter-spacing: 2.4px;
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+
+.hero-kicker:before {
+  content: "";
+  height: 1px;
+  width: 32px;
+  background: var(--pink);
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(65px, 9vw, 116px);
+  font-weight: 400;
+  line-height: .99;
+  letter-spacing: -4px;
+}
+
+.hero-title em {
+  display: block;
+  color: #bd98a1;
+  font-weight: 400;
+}
+
+.hero-subtitle {
+  margin-top: 30px;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+}
+
+.hero-desc {
+  max-width: 390px;
+  margin-top: 19px;
+  font-size: 13px;
+  color: #777174;
+  line-height: 2.1;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 13px;
+  margin-top: 35px;
+  flex-wrap: wrap;
+}
+
+.hero-visual {
+  height: 510px;
+  position: relative;
+  background: #e6dadd;
+  overflow: hidden;
+}
+
+.hero-visual:before {
+  content: "";
+  position: absolute;
+  width: 75%;
+  height: 78%;
+  background: #d2b9bf;
+  top: 11%;
+  left: 12%;
+  transform: rotate(-5deg);
+}
+
+.hero-visual:after {
+  content: "C R E A T I V I T Y";
+  position: absolute;
+  bottom: 42px;
+  right: 24px;
+  writing-mode: vertical-rl;
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: rgba(52,50,53,.55);
+}
+
+.hero-visual img {
+  position: absolute;
+  z-index: 2;
+  width: 83%;
+  height: 86%;
+  top: 7%;
+  left: 8.5%;
+  object-fit: cover;
+}
+
+.hero-caption {
+  position: absolute;
+  z-index: 3;
+  bottom: 23px;
+  left: 23px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: white;
+  text-shadow: 0 1px 8px #333;
+}
+
+.hero-index {
+  position: absolute;
+  right: 9%;
+  bottom: 37px;
+  font-family: var(--serif);
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* ABOUT */
+
+#about {
+  background: var(--paper);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 100px;
+  align-items: center;
+}
+
+.about-quote {
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.5vw, 43px);
+  line-height: 1.5;
+  font-weight: 400;
+  margin-bottom: 25px;
+}
+
+.about-quote em { color: #bd929d; }
+
+.about-text {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 2.1;
+  margin-bottom: 20px;
+}
+
+.about-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.fact {
+  border-top: 1px solid var(--line);
+  padding-top: 13px;
+}
+
+.fact small {
+  display: block;
+  color: #b28e98;
+  letter-spacing: 1.5px;
+  font-size: 9px;
+  margin-bottom: 5px;
+}
+
+.fact strong {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.about-visual {
+  background: #eee8e8;
+  min-height: 430px;
+  padding: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.about-visual-inner {
+  background: #d9c5ca;
+  width: 80%;
+  height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.about-visual-inner .big-letter {
+  font-family: var(--serif);
+  font-size: 130px;
+  color: #f7f5f3;
+  line-height: 1;
+}
+
+.about-visual-inner p {
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: #5d5155;
+}
+
+.about-stamp {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  font-family: var(--serif);
+  font-style: italic;
+  color: #81777a;
+  font-size: 13px;
+}
+
+/* WORKS */
+
+#works { background: var(--bg); }
+
+.works-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 55px;
+  gap: 25px;
+}
+
+.works-count {
+  font-family: var(--serif);
+  font-size: 15px;
+  color: var(--muted);
+  padding-bottom: 7px;
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px 30px;
+}
+
+.work-card { cursor: pointer; }
+
+.work-image {
+  width: 100%;
+  aspect-ratio: 1.3 / 1;
+  background: #e8e0e1;
+  position: relative;
+  overflow: hidden;
+}
+
+.work-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .65s cubic-bezier(.2,.7,.2,1);
+}
+
+.work-card:hover .work-image img {
+  transform: scale(1.045);
+}
+
+.work-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  background: linear-gradient(135deg,#e9dcde,#d4c6ca);
+  color: #554c50;
+  padding: 20px;
+}
+
+.work-placeholder span {
+  font-family: var(--serif);
+  font-size: 42px;
+  line-height: 1.3;
+}
+
+.work-placeholder small {
+  font-size: 9px;
+  letter-spacing: 3px;
+  margin-top: 10px;
+}
+
+.work-number {
+  position: absolute;
+  top: 15px;
+  left: 16px;
+  z-index: 3;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: white;
+  mix-blend-mode: difference;
+}
+
+.work-arrow {
+  position: absolute;
+  right: 17px;
+  bottom: 17px;
+  background: rgba(252,251,250,.9);
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  transition: .3s;
+}
+
+.work-card:hover .work-arrow {
+  background: var(--ink);
+  color: white;
+  transform: rotate(45deg);
+}
+
+.work-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  padding-top: 17px;
+}
+
+.work-category {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #b28e98;
+  margin-bottom: 5px;
+}
+
+.work-title {
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 400;
+}
+
+.work-type {
+  font-size: 10px;
+  color: var(--muted);
+  padding-top: 5px;
+}
+
+/* EXPERIENCE */
+
+#experience { background: var(--paper); }
+
+.timeline {
+  margin-top: 55px;
+  border-left: 1px solid #d8c5ca;
+  margin-left: 8px;
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 55px 40px;
+}
+
+.timeline-item:before {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #c5a3ab;
+  left: -5px;
+  top: 8px;
+}
+
+.timeline-date {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #b28e98;
+}
+
+.timeline-title {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 400;
+  margin-top: 7px;
+}
+
+.timeline-sub {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 5px 0 12px;
+}
+
+.timeline-desc {
+  font-size: 12px;
+  line-height: 2;
+  color: #777174;
+  max-width: 620px;
+}
+
+/* SKILLS */
+
+#skills { background: #eee9e9; }
+
+.skills-header { margin-bottom: 50px; }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  border-top: 1px solid #d7ccce;
+  border-left: 1px solid #d7ccce;
+}
+
+.skill-box {
+  padding: 30px 23px;
+  border-right: 1px solid #d7ccce;
+  border-bottom: 1px solid #d7ccce;
+  min-height: 190px;
+  transition: .3s;
+}
+
+.skill-box:hover { background: rgba(255,255,255,.45); }
+
+.skill-num {
+  font-family: var(--serif);
+  color: #b28e98;
+  font-size: 25px;
+}
+
+.skill-box h3 {
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 400;
+  margin: 13px 0;
+}
+
+.skill-box p {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 2;
+}
+
+/* APPROACH */
+
+#approach { background: var(--bg); }
+
+.approach-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 25px;
+  margin-top: 50px;
+}
+
+.approach-card {
+  border-top: 1px solid var(--pink);
+  padding-top: 25px;
+}
+
+.approach-card .num {
+  font-family: var(--serif);
+  font-size: 36px;
+  color: #c2a1a9;
+}
+
+.approach-card h3 {
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 400;
+  margin: 15px 0;
+}
+
+.approach-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2;
+}
+
+/* CONTACT */
+
+#contact {
+  background: #e8dcde;
+  text-align: center;
+  padding: 115px 9%;
+}
+
+.contact-title {
+  font-family: var(--serif);
+  font-size: clamp(42px,6vw,75px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.contact-title em { color: #a77e89; }
+
+.contact-desc {
+  font-size: 12px;
+  color: #777174;
+  margin: 25px auto 35px;
+}
+
+.contact-email {
+  display: inline-block;
+  border-bottom: 1px solid #8f737b;
+  padding-bottom: 5px;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+footer {
+  padding: 28px 9%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  background: var(--bg);
+}
+
+/* PROJECT MODAL */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(35,32,34,.7);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+.modal.active { display: flex; }
+
+.modal-content {
+  background: var(--paper);
+  width: min(760px,100%);
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 45px;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  right: 20px;
+  top: 15px;
+  background: none;
+  border: none;
+  font-size: 27px;
+  color: var(--ink);
+}
+
+.modal-content h2 {
+  font-family: var(--serif);
+  font-size: 39px;
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.modal-content p {
+  font-size: 13px;
+  line-height: 2;
+  color: var(--muted);
+  margin-top: 16px;
+}
+
+.modal-media {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  margin-top: 25px;
+  background: var(--grey);
+}
+
+.modal-video {
+  width: 100%;
+  margin-top: 25px;
+}
+
+.modal-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.modal-tags span {
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+/* ANIMATION */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+  nav { padding: 0 5%; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    width: 100%;
+    background: var(--bg);
+    padding: 25px;
+    flex-direction: column;
+    gap: 22px;
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-links.open { display: flex; }
+  .menu-btn { display: block; }
+  section { padding: 90px 7%; }
+  #home {
+    grid-template-columns: 1fr;
+    padding: 140px 7% 70px;
+    gap: 45px;
+  }
+  .hero-visual { height: 430px; }
+  .about-grid { grid-template-columns: 1fr; gap: 45px; }
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+  .approach-grid { grid-template-columns: 1fr; gap: 35px; }
+}
+
+@media(max-width:550px) {
+  .hero-title { font-size: 70px; }
+  .hero-visual { height: 340px; }
+  .work-grid { grid-template-columns: 1fr; gap: 35px; }
+  .works-heading { align-items: start; flex-direction: column; }
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+  .skill-box { padding: 20px 14px; min-height: 175px; }
+  .about-visual { min-height: 340px; padding: 20px; }
+  .about-visual-inner { height: 290px; }
+  .about-facts { gap: 17px; }
+  .modal-content { padding: 35px 22px; }
+  footer { flex-direction: column; gap: 8px; text-align: center; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#home" class="logo">LIORA<span>.</span></a>
+  <div class="nav-links" id="navLinks">
+    <a href="#home">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#works">WORK</a>
+    <a href="#experience">EXPERIENCE</a>
+    <a href="#skills">SKILLS</a>
+    <a href="#contact" class="nav-contact">LET'S TALK ↗</a>
+  </div>
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <div class="hero-content reveal">
+    <div class="hero-kicker">MARKETING & CREATIVE PORTFOLIO</div>
+    <h1 class="hero-title">Ideas into <em>Impact.</em></h1>
+    <div class="hero-subtitle">CREATIVITY WITH A STRATEGIC MIND.</div>
+    <p class="hero-desc">
+      I'm Liora, a Finance student with a passion for marketing,
+      visual storytelling and digital communication.
+      I enjoy transforming ideas into meaningful content
+      and creative experiences.
+    </p>
+    <div class="hero-actions">
+      <a href="#works" class="btn">EXPLORE MY WORK <span>↗</span></a>
+      <a href="#about" class="btn btn-outline">ABOUT ME</a>
+    </div>
+  </div>
+
+  <div class="hero-visual reveal">
+    <!-- Replace with your own editorial image -->
+    <img src="assets/hero.jpg" alt="Liora creative portfolio"
+      onerror="this.style.display='none'">
+    <div class="hero-caption">A VISUAL JOURNEY — 2026</div>
+  </div>
+  <div class="hero-index">01 / 07</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="reveal">
+      <div class="section-label">01 — A LITTLE ABOUT ME</div>
+      <h2 class="about-quote">
+        Business-minded.<br>
+        <em>Creatively driven.</em>
+      </h2>
+      <p class="about-text">
+        With an academic background in Finance and Financial
+        Technology, I approach projects with analytical thinking
+        and a strong sense of structure.
+      </p>
+      <p class="about-text">
+        Beyond academics, I enjoy exploring visual design,
+        digital content creation and brand communication.
+        From building websites to editing promotional videos,
+        I love turning ideas into something people can see,
+        understand and connect with.
+      </p>
+
+      <div class="about-facts">
+        <div class="fact">
+          <small>EDUCATION</small>
+          <strong>Finance Undergraduate</strong>
+        </div>
+        <div class="fact">
+          <small>ACADEMIC FOCUS</small>
+          <strong>Finance & FinTech</strong>
+        </div>
+        <div class="fact">
+          <small>INTERESTS</small>
+          <strong>Branding & Digital Media</strong>
+        </div>
+        <div class="fact">
+          <small>LOCATION</small>
+          <strong>Shanghai, China</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-visual reveal">
+      <div class="about-visual-inner">
+        <div class="big-letter">L.</div>
+        <p>CREATIVE MIND · OPEN PERSPECTIVE</p>
+      </div>
+      <div class="about-stamp">A little more than a resume.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SELECTED WORKS -->
+<section id="works">
+  <div class="works-heading reveal">
+    <div>
+      <div class="section-label">02 — SELECTED WORKS</div>
+      <h2 class="section-title">Things I've <em>created.</em></h2>
+      <p class="section-intro">
+        A collection of visual experiments, digital projects
+        and communication experiences.
+      </p>
+    </div>
+    <div class="works-count">SELECTED PROJECTS — 01 / 06</div>
+  </div>
+
+  <div class="work-grid">
+
+    <!-- PROJECT 01 -->
+    <article class="work-card reveal" onclick="openProject(0)">
+      <div class="work-image">
+        <div class="work-placeholder">
+          <span>Visual<br>Language.</span>
+          <small>GRAPHIC DESIGN</small>
+        </div>
+        <img src="assets/poster.jpg" alt="Poster design"
+          onerror="this.style.display='none'">
+        <span class="work-number">01 / 06</span>
+        <span class="work-arrow">↗</span>
+      </div>
+      <div class="work-info">
+        <div>
+          <div class="work-category">VISUAL DESIGN · CANVA</div>
+          <h3 class="work-title">A Study in Visuals</h3>
+        </div>
+        <div class="work-type">2026</div>
+      </div>
+    </article>
+
+    <!-- PROJECT 02 -->
+    <article class="work-card reveal" onclick="openProject(1)">
+      <div class="work-image">
+        <div class="work-placeholder">
+          <span>Stories<br>That Connect.</span>
+          <small>SOCIAL MEDIA</small>
+        </div>
+        <img src="assets/xiumi.jpg" alt="Xiumi article"
+          onerror="this.style.display='none'">
+        <span class="work-number">02 / 06</span>
+        <span class="work-arrow">↗</span>
+      </div>
+      <div class="work-info">
+        <div>
+          <div class="work-category">CONTENT · XIUMI</div>
+          <h3 class="work-title">Social Media Stories</h3>
+        </div>
+        <div class="work-type">2025–2026</div>
+      </div>
+    </article>
+
+    <!-- PROJECT 03 -->
+    <article class="work-card reveal" onclick="openProject(2)">
+      <div class="work-image">
+        <div class="work-placeholder">
+          <span>Beyond<br>the Frame.</span>
+          <small>VIDEO PRODUCTION</small>
+        </div>
+        <img src="assets/video-cover.jpg" alt="Video production"
+          onerror="this.style.display='none'">
+        <span class="work-number">03 / 06</span>
+        <span class="work-arrow">↗</span>
+      </div>
+      <div class="work-info">
+        <div>
+          <div class="work-category">VIDEO · ELY BAGS</div>
+          <h3 class="work-title">Brand Storytelling</h3>
+        </div>
+        <div class="work-type">2026</div>
+      </div>
+    </article>
+
+    <!-- PROJECT 04 -->
+    <article class="work-card reveal" onclick="openProject(3)">
+      <div class="work-image">
+        <div class="work-placeholder">
+          <span>Building<br>an Identity.</span>
+          <small>DIGITAL BRANDING</small>
+        </div>
+        <img src="assets/website.jpg" alt="Website design"
+          onerror="this.style.display='none'">
+        <span class="work-number">04 / 06</span>
+        <span class="work-arrow">↗</span>
+      </div>
+      <div class="work-info">
+        <div>
+          <div class="work-category">WEB DESIGN · ELY BAGS</div>
+          <h3 class="work-title">Digital Brand Experience</h3>
+        </div>
+        <div class="work-type">2026</div>
+      </div>
+    </article>
+
+    <!-- PROJECT 05 -->
+    <article class="work-card reveal" onclick="openProject(4)">
+      <div class="work-image">
+        <div class="work-placeholder">
+          <span>Spaces<br>with Purpose.</span>
+          <small>CONCEPT CAMPAIGN</small>
+        </div>
+        <img src="assets/campaign.jpg" alt="Campaign concept"
+          onerror="this.style.display='none'">
+        <span class="work-number">05 / 06</span>
+        <span class="work-arrow">↗</span>
+      </div>
+      <div class="work-info">
+        <div>
+          <div class="work-category">MARKETING · SELF-INITIATED</div>
+          <h3 class="work-title">A Space to Grow</h3>
+        </div>
+        <div class="work-type">2026</div>
+      </div>
+    </article>
+
+    <!-- PROJECT 06 -->
+    <article class="work-card reveal" onclick="openProject(5)">
+      <div class="work-image">
+        <div class="work-placeholder">
+          <span>Data into<br>Insights.</span>
+          <small>MARKET RESEARCH</small>
+        </div>
+        <img src="assets/insights.jpg" alt="Market insights"
+          onerror="this.style.display='none'">
+        <span class="work-number">06 / 06</span>
+        <span class="work-arrow">↗</span>
+      </div>
+      <div class="work-info">
+        <div>
+          <div class="work-category">RESEARCH · SELF-INITIATED</div>
+          <h3 class="work-title">Market Insights</h3>
+        </div>
+        <div class="work-type">2026</div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label reveal">03 — EXPERIENCE & BACKGROUND</div>
+  <h2 class="section-title reveal">Where I've <em>grown.</em></h2>
+  <p class="section-intro reveal">
+    Different experiences, one continuous process of learning.
+  </p>
+
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">2026 · DIGITAL CONTENT & BRANDING</div>
+      <h3 class="timeline-title">ELY Bags</h3>
+      <div class="timeline-sub">Website Building · Video Editing · Brand Presentation</div>
+      <p class="timeline-desc">
+        Independently developed a company website and participated
+        in digital brand presentation. Edited a corporate promotional
+        video and organized visual and written content for the website.
+      </p>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">UNIVERSITY EXPERIENCE</div>
+      <h3 class="timeline-title">Volunteer Service Department</h3>
+      <div class="timeline-sub">Social Media Content · Xiumi</div>
+      <p class="timeline-desc">
+        Created and formatted WeChat Official Account content using
+        Xiumi, supporting the communication and presentation of
+        volunteer-related activities.
+      </p>
+    </div>
+
+    <div class="timeline-item reveal">
+      <div class="timeline-date">ACADEMIC BACKGROUND</div>
+      <h3 class="timeline-title">Finance & Financial Technology</h3>
+      <div class="timeline-sub">Undergraduate Studies</div>
+      <p class="timeline-desc">
+        Developed analytical thinking, data processing skills and
+        an understanding of business and financial environments.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="skills-header reveal">
+    <div class="section-label">04 — WHAT I BRING</div>
+    <h2 class="section-title">Skills & <em>perspectives.</em></h2>
+    <p class="section-intro">
+      A combination of creative execution and business-oriented thinking.
+    </p>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-box reveal">
+      <div class="skill-num">01</div>
+      <h3>Visual Design</h3>
+      <p>Canva<br>Poster Design<br>Visual Layout</p>
+    </div>
+    <div class="skill-box reveal">
+      <div class="skill-num">02</div>
+      <h3>Content Creation</h3>
+      <p>Xiumi<br>Social Media Content<br>Editorial Formatting</p>
+    </div>
+    <div class="skill-box reveal">
+      <div class="skill-num">03</div>
+      <h3>Digital Media</h3>
+      <p>Video Editing<br>Website Building<br>Digital Presentation</p>
+    </div>
+    <div class="skill-box reveal">
+      <div class="skill-num">04</div>
+      <h3>Business & Data</h3>
+      <p>Microsoft Office<br>Data Organization<br>Analytical Thinking</p>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section id="approach">
+  <div class="section-label reveal">05 — MY APPROACH</div>
+  <h2 class="section-title reveal">How I think.<br><em>How I work.</em></h2>
+
+  <div class="approach-grid">
+    <div class="approach-card reveal">
+      <div class="num">01</div>
+      <h3>Understand the Audience.</h3>
+      <p>
+        Good communication starts with understanding
+        who we are speaking to and what they truly need.
+      </p>
+    </div>
+    <div class="approach-card reveal">
+      <div class="num">02</div>
+      <h3>Create with Purpose.</h3>
+      <p>
+        Transform information and ideas into clear,
+        engaging and meaningful visual content.
+      </p>
+    </div>
+    <div class="approach-card reveal">
+      <div class="num">03</div>
+      <h3>Deliver with Responsibility.</h3>
+      <p>
+        Pay attention to details, communicate effectively
+        and take ownership of every task.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">06 — GET IN TOUCH</div>
+  <h2 class="contact-title">
+    Let's create<br>
+    something <em>meaningful.</em>
+  </h2>
+  <p class="contact-desc">
+    Open to opportunities, collaborations and new challenges.
+  </p>
+  <!-- Replace with your actual email -->
+  <a class="contact-email" href="mailto:YOUR_EMAIL@example.com">
+    YOUR_EMAIL@example.com ↗
+  </a>
+</section>
+
+<footer>
+  <div>LIORA. © 2026</div>
+  <div>MARKETING & CREATIVE PORTFOLIO</div>
+  <div>MADE WITH INTENTION.</div>
+</footer>
+
+<!-- PROJECT DETAIL MODAL -->
+<div class="modal" id="projectModal" onclick="closeOutside(event)">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div class="section-label" id="modalCategory"></div>
+    <h2 id="modalTitle"></h2>
+    <p id="modalDescription"></p>
+    <img id="modalImage" class="modal-media" alt="Project preview"
+      style="display:none">
+    <video id="modalVideo" class="modal-video" controls
+      style="display:none"></video>
+    <div class="modal-tags" id="modalTags"></div>
+    <a id="modalLink" class="btn" target="_blank"
+      rel="noopener noreferrer" style="display:none;margin-top:25px">
+      VIEW PROJECT ↗
+    </a>
+  </div>
+</div>
+
+<script>
+const projects = [
+  {
+    category: "VISUAL DESIGN · CANVA",
+    title: "A Study in Visuals",
+    description: "A collection of poster designs exploring visual hierarchy, typography, color and communication. Created with Canva, with attention to clarity and visual consistency.",
+    image: "assets/poster.jpg",
+    tags: ["Canva","Graphic Design","Visual Communication"]
+  },
+  {
+    category: "CONTENT · XIUMI",
+    title: "Social Media Stories",
+    description: "WeChat Official Account content created during my experience in the University Volunteer Service Department. Focused on article formatting, information hierarchy and reader experience.",
+    image: "assets/xiumi.jpg",
+    tags: ["Xiumi","WeChat","Content Creation"]
+  },
+  {
+    category: "VIDEO · ELY BAGS",
+    title: "Brand Storytelling",
+    description: "A corporate promotional video edited for ELY Bags. This project allowed me to explore visual storytelling, editing rhythm and the presentation of brand information.",
+    image: "assets/video-cover.jpg",
+    video: "assets/ely-video.mp4",
+    tags: ["Video Editing","Brand Content","ELY Bags"]
+  },
+  {
+    category: "WEB DESIGN · ELY BAGS",
+    title: "Digital Brand Experience",
+    description: "An independently developed website for ELY Bags. Involved page structure, visual presentation, content organization and website implementation.",
+    image: "assets/website.jpg",
+    link: "",
+    tags: ["Website Building","Branding","Digital Content"]
+  },
+  {
+    category: "MARKETING · SELF-INITIATED",
+    title: "A Space to Grow",
+    description: "An independent conceptual campaign for a premium commercial office property in Shanghai. This project explores audience positioning, promotional design and social media communication. This is a self-initiated concept, not an actual client campaign.",
+    image: "assets/campaign.jpg",
+    tags: ["Campaign Concept","Poster","Social Media"]
+  },
+  {
+    category: "RESEARCH · SELF-INITIATED",
+    title: "Market Insights",
+    description: "An independent market observation project exploring commercial real estate trends. The project combines public information, data visualization and concise business communication.",
+    image: "assets/insights.jpg",
+    tags: ["Market Research","Data Visualization","Business"]
+  }
+];
+
+function openProject(index) {
+  const p = projects[index];
+  document.getElementById("modalCategory").textContent = p.category;
+  document.getElementById("modalTitle").textContent = p.title;
+  document.getElementById("modalDescription").textContent = p.description;
+
+  const img = document.getElementById("modalImage");
+  const video = document.getElementById("modalVideo");
+  const link = document.getElementById("modalLink");
+
+  img.style.display = p.image ? "block" : "none";
+  img.src = p.image || "";
+  img.onerror = () => img.style.display = "none";
+
+  video.style.display = p.video ? "block" : "none";
+  video.pause();
+  video.removeAttribute("src");
+  video.innerHTML = "";
+  if (p.video) {
+    video.src = p.video;
+    video.load();
+  }
+
+  link.style.display = p.link ? "inline-flex" : "none";
+  link.href = p.link || "#";
+
+  document.getElementById("modalTags").innerHTML =
+    p.tags.map(tag => `<span>${tag}</span>`).join("");
+
+  document.getElementById("projectModal").classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+
+function closeModal() {
+  document.getElementById("projectModal").classList.remove("active");
+  document.getElementById("modalVideo").pause();
+  document.body.style.overflow = "";
+}
+
+function closeOutside(event) {
+  if (event.target.id === "projectModal") closeModal();
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeModal();
+});
+
+document.getElementById("menuBtn").addEventListener("click", () => {
+  document.getElementById("navLinks").classList.toggle("open");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navLinks").classList.remove("open");
+  });
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
