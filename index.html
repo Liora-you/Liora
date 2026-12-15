@@ -20,8 +20,8 @@
   --ink: #343235;
   --muted: #858083;
   --line: #e6e0df;
-  --serif: 'Playfair Display', Georgia, serif;
-  --sans: 'DM Sans', Arial, sans-serif;
+  --serif: 'Playfair Display', 'Noto Serif SC', Georgia, serif;
+  --sans: 'DM Sans', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -70,18 +70,33 @@ nav {
 
 .nav-links {
   display: flex;
-  gap: 34px;
+  gap: 30px;
   align-items: center;
 }
 
 .nav-links a {
-  font-size: 10px;
-  letter-spacing: 1.4px;
+  font-size: 11px;
+  letter-spacing: 1.2px;
   color: var(--muted);
   transition: .3s;
 }
 
 .nav-links a:hover { color: var(--ink); }
+
+.lang-toggle {
+  padding: 7px 13px;
+  border: 1px solid #d5c8cb;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 11px;
+  letter-spacing: 1px;
+  transition: .25s;
+}
+
+.lang-toggle:hover {
+  border-color: var(--ink);
+  background: var(--pink-light);
+}
 
 .nav-contact {
   padding: 10px 20px;
@@ -198,10 +213,10 @@ section { padding: 120px 9%; }
 
 .hero-title {
   font-family: var(--serif);
-  font-size: clamp(65px, 9vw, 116px);
+  font-size: clamp(56px, 8.2vw, 108px);
   font-weight: 400;
-  line-height: .99;
-  letter-spacing: -4px;
+  line-height: 1.02;
+  letter-spacing: -2px;
 }
 
 .hero-title em {
@@ -307,7 +322,7 @@ section { padding: 120px 9%; }
 .about-quote {
   font-family: var(--serif);
   font-size: clamp(28px, 3.5vw, 43px);
-  line-height: 1.5;
+  line-height: 1.45;
   font-weight: 400;
   margin-bottom: 25px;
 }
@@ -451,8 +466,8 @@ section { padding: 120px 9%; }
 
 .work-placeholder span {
   font-family: var(--serif);
-  font-size: 42px;
-  line-height: 1.3;
+  font-size: 40px;
+  line-height: 1.25;
 }
 
 .work-placeholder small {
@@ -810,7 +825,7 @@ footer {
 }
 
 @media(max-width:550px) {
-  .hero-title { font-size: 70px; }
+  .hero-title { font-size: 56px; }
   .hero-visual { height: 340px; }
   .work-grid { grid-template-columns: 1fr; gap: 35px; }
   .works-heading { align-items: start; flex-direction: column; }
@@ -831,39 +846,39 @@ footer {
 <nav>
   <a href="#home" class="logo">LIORA<span>.</span></a>
   <div class="nav-links" id="navLinks">
-    <a href="#home">HOME</a>
-    <a href="#about">ABOUT</a>
-    <a href="#works">WORK</a>
-    <a href="#experience">EXPERIENCE</a>
-    <a href="#skills">SKILLS</a>
-    <a href="#contact" class="nav-contact">LET'S TALK ↗</a>
+    <a href="#home" data-i18n="nav_home">HOME</a>
+    <a href="#about" data-i18n="nav_about">ABOUT</a>
+    <a href="#works" data-i18n="nav_work">WORK</a>
+    <a href="#experience" data-i18n="nav_exp">EXPERIENCE</a>
+    <a href="#skills" data-i18n="nav_skills">SKILLS</a>
+    <button type="button" class="lang-toggle" id="langToggle" onclick="toggleLang()">中文 / EN</button>
+    <a href="#contact" class="nav-contact" data-i18n="nav_contact">LET'S TALK ↗</a>
   </div>
-  <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+  <button type="button" class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
 </nav>
 
 <!-- HOME -->
 <section id="home">
   <div class="hero-content reveal">
-    <div class="hero-kicker">MARKETING & CREATIVE PORTFOLIO</div>
-    <h1 class="hero-title">Ideas into <em>Impact.</em></h1>
-    <div class="hero-subtitle">CREATIVITY WITH A STRATEGIC MIND.</div>
-    <p class="hero-desc">
+    <div class="hero-kicker" data-i18n="hero_kicker">MARKETING & CREATIVE PORTFOLIO</div>
+    <h1 class="hero-title" data-i18n-html="hero_title">Ideas into <em>Impact.</em></h1>
+    <div class="hero-subtitle" data-i18n="hero_subtitle">CREATIVITY WITH A STRATEGIC MIND.</div>
+    <p class="hero-desc" data-i18n="hero_desc">
       I'm Liora, a Finance student with a passion for marketing,
       visual storytelling and digital communication.
       I enjoy transforming ideas into meaningful content
       and creative experiences.
     </p>
     <div class="hero-actions">
-      <a href="#works" class="btn">EXPLORE MY WORK <span>↗</span></a>
-      <a href="#about" class="btn btn-outline">ABOUT ME</a>
+      <a href="#works" class="btn"><span data-i18n="hero_btn_work">EXPLORE MY WORK</span> <span>↗</span></a>
+      <a href="#about" class="btn btn-outline" data-i18n="hero_btn_about">ABOUT ME</a>
     </div>
   </div>
 
   <div class="hero-visual reveal">
-    <!-- Replace with your own editorial image -->
     <img src="assets/hero.jpg" alt="Liora creative portfolio"
       onerror="this.style.display='none'">
-    <div class="hero-caption">A VISUAL JOURNEY — 2026</div>
+    <div class="hero-caption" data-i18n="hero_caption">A VISUAL JOURNEY — 2026</div>
   </div>
   <div class="hero-index">01 / 07</div>
 </section>
@@ -872,17 +887,17 @@ footer {
 <section id="about">
   <div class="about-grid">
     <div class="reveal">
-      <div class="section-label">01 — A LITTLE ABOUT ME</div>
-      <h2 class="about-quote">
+      <div class="section-label" data-i18n="about_label">01 — A LITTLE ABOUT ME</div>
+      <h2 class="about-quote" data-i18n-html="about_quote">
         Business-minded.<br>
         <em>Creatively driven.</em>
       </h2>
-      <p class="about-text">
+      <p class="about-text" data-i18n="about_p1">
         With an academic background in Finance and Financial
         Technology, I approach projects with analytical thinking
         and a strong sense of structure.
       </p>
-      <p class="about-text">
+      <p class="about-text" data-i18n="about_p2">
         Beyond academics, I enjoy exploring visual design,
         digital content creation and brand communication.
         From building websites to editing promotional videos,
@@ -892,20 +907,20 @@ footer {
 
       <div class="about-facts">
         <div class="fact">
-          <small>EDUCATION</small>
-          <strong>Finance Undergraduate</strong>
+          <small data-i18n="fact_edu_label">EDUCATION</small>
+          <strong data-i18n="fact_edu_val">Finance Undergraduate</strong>
         </div>
         <div class="fact">
-          <small>ACADEMIC FOCUS</small>
-          <strong>Finance & FinTech</strong>
+          <small data-i18n="fact_focus_label">ACADEMIC FOCUS</small>
+          <strong data-i18n="fact_focus_val">Finance & FinTech</strong>
         </div>
         <div class="fact">
-          <small>INTERESTS</small>
-          <strong>Branding & Digital Media</strong>
+          <small data-i18n="fact_int_label">INTERESTS</small>
+          <strong data-i18n="fact_int_val">Branding & Digital Media</strong>
         </div>
         <div class="fact">
-          <small>LOCATION</small>
-          <strong>Shanghai, China</strong>
+          <small data-i18n="fact_loc_label">LOCATION</small>
+          <strong data-i18n="fact_loc_val">Shanghai, China</strong>
         </div>
       </div>
     </div>
@@ -913,9 +928,9 @@ footer {
     <div class="about-visual reveal">
       <div class="about-visual-inner">
         <div class="big-letter">L.</div>
-        <p>CREATIVE MIND · OPEN PERSPECTIVE</p>
+        <p data-i18n="about_badge">CREATIVE MIND · OPEN PERSPECTIVE</p>
       </div>
-      <div class="about-stamp">A little more than a resume.</div>
+      <div class="about-stamp" data-i18n="about_stamp">A little more than a resume.</div>
     </div>
   </div>
 </section>
@@ -924,14 +939,14 @@ footer {
 <section id="works">
   <div class="works-heading reveal">
     <div>
-      <div class="section-label">02 — SELECTED WORKS</div>
-      <h2 class="section-title">Things I've <em>created.</em></h2>
-      <p class="section-intro">
+      <div class="section-label" data-i18n="works_label">02 — SELECTED WORKS</div>
+      <h2 class="section-title" data-i18n-html="works_title">Things I've <em>created.</em></h2>
+      <p class="section-intro" data-i18n="works_intro">
         A collection of visual experiments, digital projects
         and communication experiences.
       </p>
     </div>
-    <div class="works-count">SELECTED PROJECTS — 01 / 06</div>
+    <div class="works-count" data-i18n="works_count">SELECTED PROJECTS — 01 / 06</div>
   </div>
 
   <div class="work-grid">
@@ -940,8 +955,8 @@ footer {
     <article class="work-card reveal" onclick="openProject(0)">
       <div class="work-image">
         <div class="work-placeholder">
-          <span>Visual<br>Language.</span>
-          <small>GRAPHIC DESIGN</small>
+          <span data-i18n-html="w0_ph">Visual<br>Language.</span>
+          <small data-i18n="w0_ph_sub">GRAPHIC DESIGN</small>
         </div>
         <img src="assets/poster.jpg" alt="Poster design"
           onerror="this.style.display='none'">
@@ -950,8 +965,8 @@ footer {
       </div>
       <div class="work-info">
         <div>
-          <div class="work-category">VISUAL DESIGN · CANVA</div>
-          <h3 class="work-title">A Study in Visuals</h3>
+          <div class="work-category" data-i18n="w0_cat">VISUAL DESIGN · CANVA</div>
+          <h3 class="work-title" data-i18n="w0_title">A Study in Visuals</h3>
         </div>
         <div class="work-type">2026</div>
       </div>
@@ -961,8 +976,8 @@ footer {
     <article class="work-card reveal" onclick="openProject(1)">
       <div class="work-image">
         <div class="work-placeholder">
-          <span>Stories<br>That Connect.</span>
-          <small>SOCIAL MEDIA</small>
+          <span data-i18n-html="w1_ph">Stories<br>That Connect.</span>
+          <small data-i18n="w1_ph_sub">SOCIAL MEDIA</small>
         </div>
         <img src="assets/xiumi.jpg" alt="Xiumi article"
           onerror="this.style.display='none'">
@@ -971,8 +986,8 @@ footer {
       </div>
       <div class="work-info">
         <div>
-          <div class="work-category">CONTENT · XIUMI</div>
-          <h3 class="work-title">Social Media Stories</h3>
+          <div class="work-category" data-i18n="w1_cat">CONTENT · XIUMI</div>
+          <h3 class="work-title" data-i18n="w1_title">Social Media Stories</h3>
         </div>
         <div class="work-type">2025–2026</div>
       </div>
@@ -982,8 +997,8 @@ footer {
     <article class="work-card reveal" onclick="openProject(2)">
       <div class="work-image">
         <div class="work-placeholder">
-          <span>Beyond<br>the Frame.</span>
-          <small>VIDEO PRODUCTION</small>
+          <span data-i18n-html="w2_ph">Beyond<br>the Frame.</span>
+          <small data-i18n="w2_ph_sub">VIDEO PRODUCTION</small>
         </div>
         <img src="assets/video-cover.jpg" alt="Video production"
           onerror="this.style.display='none'">
@@ -992,8 +1007,8 @@ footer {
       </div>
       <div class="work-info">
         <div>
-          <div class="work-category">VIDEO · ELY BAGS</div>
-          <h3 class="work-title">Brand Storytelling</h3>
+          <div class="work-category" data-i18n="w2_cat">VIDEO · ELY BAGS</div>
+          <h3 class="work-title" data-i18n="w2_title">Brand Storytelling</h3>
         </div>
         <div class="work-type">2026</div>
       </div>
@@ -1003,8 +1018,8 @@ footer {
     <article class="work-card reveal" onclick="openProject(3)">
       <div class="work-image">
         <div class="work-placeholder">
-          <span>Building<br>an Identity.</span>
-          <small>DIGITAL BRANDING</small>
+          <span data-i18n-html="w3_ph">Building<br>an Identity.</span>
+          <small data-i18n="w3_ph_sub">DIGITAL BRANDING</small>
         </div>
         <img src="assets/website.jpg" alt="Website design"
           onerror="this.style.display='none'">
@@ -1013,8 +1028,8 @@ footer {
       </div>
       <div class="work-info">
         <div>
-          <div class="work-category">WEB DESIGN · ELY BAGS</div>
-          <h3 class="work-title">Digital Brand Experience</h3>
+          <div class="work-category" data-i18n="w3_cat">WEB DESIGN · ELY BAGS</div>
+          <h3 class="work-title" data-i18n="w3_title">Digital Brand Experience</h3>
         </div>
         <div class="work-type">2026</div>
       </div>
@@ -1024,8 +1039,8 @@ footer {
     <article class="work-card reveal" onclick="openProject(4)">
       <div class="work-image">
         <div class="work-placeholder">
-          <span>Spaces<br>with Purpose.</span>
-          <small>CONCEPT CAMPAIGN</small>
+          <span data-i18n-html="w4_ph">Spaces<br>with Purpose.</span>
+          <small data-i18n="w4_ph_sub">CONCEPT CAMPAIGN</small>
         </div>
         <img src="assets/campaign.jpg" alt="Campaign concept"
           onerror="this.style.display='none'">
@@ -1034,8 +1049,8 @@ footer {
       </div>
       <div class="work-info">
         <div>
-          <div class="work-category">MARKETING · SELF-INITIATED</div>
-          <h3 class="work-title">A Space to Grow</h3>
+          <div class="work-category" data-i18n="w4_cat">MARKETING · SELF-INITIATED</div>
+          <h3 class="work-title" data-i18n="w4_title">A Space to Grow</h3>
         </div>
         <div class="work-type">2026</div>
       </div>
@@ -1045,8 +1060,8 @@ footer {
     <article class="work-card reveal" onclick="openProject(5)">
       <div class="work-image">
         <div class="work-placeholder">
-          <span>Data into<br>Insights.</span>
-          <small>MARKET RESEARCH</small>
+          <span data-i18n-html="w5_ph">Data into<br>Insights.</span>
+          <small data-i18n="w5_ph_sub">MARKET RESEARCH</small>
         </div>
         <img src="assets/insights.jpg" alt="Market insights"
           onerror="this.style.display='none'">
@@ -1055,8 +1070,8 @@ footer {
       </div>
       <div class="work-info">
         <div>
-          <div class="work-category">RESEARCH · SELF-INITIATED</div>
-          <h3 class="work-title">Market Insights</h3>
+          <div class="work-category" data-i18n="w5_cat">RESEARCH · SELF-INITIATED</div>
+          <h3 class="work-title" data-i18n="w5_title">Market Insights</h3>
         </div>
         <div class="work-type">2026</div>
       </div>
@@ -1067,19 +1082,19 @@ footer {
 
 <!-- EXPERIENCE -->
 <section id="experience">
-  <div class="section-label reveal">03 — EXPERIENCE & BACKGROUND</div>
-  <h2 class="section-title reveal">Where I've <em>grown.</em></h2>
-  <p class="section-intro reveal">
+  <div class="section-label reveal" data-i18n="exp_label">03 — EXPERIENCE & BACKGROUND</div>
+  <h2 class="section-title reveal" data-i18n-html="exp_title">Where I've <em>grown.</em></h2>
+  <p class="section-intro reveal" data-i18n="exp_intro">
     Different experiences, one continuous process of learning.
   </p>
 
   <div class="timeline">
 
     <div class="timeline-item reveal">
-      <div class="timeline-date">2026 · DIGITAL CONTENT & BRANDING</div>
-      <h3 class="timeline-title">ELY Bags</h3>
-      <div class="timeline-sub">Website Building · Video Editing · Brand Presentation</div>
-      <p class="timeline-desc">
+      <div class="timeline-date" data-i18n="e0_date">2026 · DIGITAL CONTENT & BRANDING</div>
+      <h3 class="timeline-title" data-i18n="e0_title">ELY Bags</h3>
+      <div class="timeline-sub" data-i18n="e0_sub">Website Building · Video Editing · Brand Presentation</div>
+      <p class="timeline-desc" data-i18n="e0_desc">
         Independently developed a company website and participated
         in digital brand presentation. Edited a corporate promotional
         video and organized visual and written content for the website.
@@ -1087,10 +1102,10 @@ footer {
     </div>
 
     <div class="timeline-item reveal">
-      <div class="timeline-date">UNIVERSITY EXPERIENCE</div>
-      <h3 class="timeline-title">Volunteer Service Department</h3>
-      <div class="timeline-sub">Social Media Content · Xiumi</div>
-      <p class="timeline-desc">
+      <div class="timeline-date" data-i18n="e1_date">UNIVERSITY EXPERIENCE</div>
+      <h3 class="timeline-title" data-i18n="e1_title">Volunteer Service Department</h3>
+      <div class="timeline-sub" data-i18n="e1_sub">Social Media Content · Xiumi</div>
+      <p class="timeline-desc" data-i18n="e1_desc">
         Created and formatted WeChat Official Account content using
         Xiumi, supporting the communication and presentation of
         volunteer-related activities.
@@ -1098,10 +1113,10 @@ footer {
     </div>
 
     <div class="timeline-item reveal">
-      <div class="timeline-date">ACADEMIC BACKGROUND</div>
-      <h3 class="timeline-title">Finance & Financial Technology</h3>
-      <div class="timeline-sub">Undergraduate Studies</div>
-      <p class="timeline-desc">
+      <div class="timeline-date" data-i18n="e2_date">ACADEMIC BACKGROUND</div>
+      <h3 class="timeline-title" data-i18n="e2_title">Finance & Financial Technology</h3>
+      <div class="timeline-sub" data-i18n="e2_sub">Undergraduate Studies</div>
+      <p class="timeline-desc" data-i18n="e2_desc">
         Developed analytical thinking, data processing skills and
         an understanding of business and financial environments.
       </p>
@@ -1113,9 +1128,9 @@ footer {
 <!-- SKILLS -->
 <section id="skills">
   <div class="skills-header reveal">
-    <div class="section-label">04 — WHAT I BRING</div>
-    <h2 class="section-title">Skills & <em>perspectives.</em></h2>
-    <p class="section-intro">
+    <div class="section-label" data-i18n="skills_label">04 — WHAT I BRING</div>
+    <h2 class="section-title" data-i18n-html="skills_title">Skills & <em>perspectives.</em></h2>
+    <p class="section-intro" data-i18n="skills_intro">
       A combination of creative execution and business-oriented thinking.
     </p>
   </div>
@@ -1123,53 +1138,53 @@ footer {
   <div class="skills-grid">
     <div class="skill-box reveal">
       <div class="skill-num">01</div>
-      <h3>Visual Design</h3>
-      <p>Canva<br>Poster Design<br>Visual Layout</p>
+      <h3 data-i18n="s0_title">Visual Design</h3>
+      <p data-i18n-html="s0_desc">Canva<br>Poster Design<br>Visual Layout</p>
     </div>
     <div class="skill-box reveal">
       <div class="skill-num">02</div>
-      <h3>Content Creation</h3>
-      <p>Xiumi<br>Social Media Content<br>Editorial Formatting</p>
+      <h3 data-i18n="s1_title">Content Creation</h3>
+      <p data-i18n-html="s1_desc">Xiumi<br>Social Media Content<br>Editorial Formatting</p>
     </div>
     <div class="skill-box reveal">
       <div class="skill-num">03</div>
-      <h3>Digital Media</h3>
-      <p>Video Editing<br>Website Building<br>Digital Presentation</p>
+      <h3 data-i18n="s2_title">Digital Media</h3>
+      <p data-i18n-html="s2_desc">Video Editing<br>Website Building<br>Digital Presentation</p>
     </div>
     <div class="skill-box reveal">
       <div class="skill-num">04</div>
-      <h3>Business & Data</h3>
-      <p>Microsoft Office<br>Data Organization<br>Analytical Thinking</p>
+      <h3 data-i18n="s3_title">Business & Data</h3>
+      <p data-i18n-html="s3_desc">Microsoft Office<br>Data Organization<br>Analytical Thinking</p>
     </div>
   </div>
 </section>
 
 <!-- APPROACH -->
 <section id="approach">
-  <div class="section-label reveal">05 — MY APPROACH</div>
-  <h2 class="section-title reveal">How I think.<br><em>How I work.</em></h2>
+  <div class="section-label reveal" data-i18n="app_label">05 — MY APPROACH</div>
+  <h2 class="section-title reveal" data-i18n-html="app_title">How I think.<br><em>How I work.</em></h2>
 
   <div class="approach-grid">
     <div class="approach-card reveal">
       <div class="num">01</div>
-      <h3>Understand the Audience.</h3>
-      <p>
+      <h3 data-i18n="a0_title">Understand the Audience.</h3>
+      <p data-i18n="a0_desc">
         Good communication starts with understanding
         who we are speaking to and what they truly need.
       </p>
     </div>
     <div class="approach-card reveal">
       <div class="num">02</div>
-      <h3>Create with Purpose.</h3>
-      <p>
+      <h3 data-i18n="a1_title">Create with Purpose.</h3>
+      <p data-i18n="a1_desc">
         Transform information and ideas into clear,
         engaging and meaningful visual content.
       </p>
     </div>
     <div class="approach-card reveal">
       <div class="num">03</div>
-      <h3>Deliver with Responsibility.</h3>
-      <p>
+      <h3 data-i18n="a2_title">Deliver with Responsibility.</h3>
+      <p data-i18n="a2_desc">
         Pay attention to details, communicate effectively
         and take ownership of every task.
       </p>
@@ -1179,15 +1194,14 @@ footer {
 
 <!-- CONTACT -->
 <section id="contact">
-  <div class="section-label">06 — GET IN TOUCH</div>
-  <h2 class="contact-title">
+  <div class="section-label" data-i18n="contact_label">06 — GET IN TOUCH</div>
+  <h2 class="contact-title" data-i18n-html="contact_title">
     Let's create<br>
     something <em>meaningful.</em>
   </h2>
-  <p class="contact-desc">
+  <p class="contact-desc" data-i18n="contact_desc">
     Open to opportunities, collaborations and new challenges.
   </p>
-  <!-- Replace with your actual email -->
   <a class="contact-email" href="mailto:YOUR_EMAIL@example.com">
     YOUR_EMAIL@example.com ↗
   </a>
@@ -1195,14 +1209,14 @@ footer {
 
 <footer>
   <div>LIORA. © 2026</div>
-  <div>MARKETING & CREATIVE PORTFOLIO</div>
-  <div>MADE WITH INTENTION.</div>
+  <div data-i18n="footer_mid">MARKETING & CREATIVE PORTFOLIO</div>
+  <div data-i18n="footer_right">MADE WITH INTENTION.</div>
 </footer>
 
 <!-- PROJECT DETAIL MODAL -->
 <div class="modal" id="projectModal" onclick="closeOutside(event)">
   <div class="modal-content">
-    <button class="modal-close" onclick="closeModal()">×</button>
+    <button type="button" class="modal-close" onclick="closeModal()">×</button>
     <div class="section-label" id="modalCategory"></div>
     <h2 id="modalTitle"></h2>
     <p id="modalDescription"></p>
@@ -1213,64 +1227,311 @@ footer {
     <div class="modal-tags" id="modalTags"></div>
     <a id="modalLink" class="btn" target="_blank"
       rel="noopener noreferrer" style="display:none;margin-top:25px">
-      VIEW PROJECT ↗
+      <span data-i18n="modal_view">VIEW PROJECT</span> ↗
     </a>
   </div>
 </div>
 
 <script>
+const translations = {
+  en: {
+    title: "LIORA. — Creative Portfolio",
+    nav_home: "HOME",
+    nav_about: "ABOUT",
+    nav_work: "WORK",
+    nav_exp: "EXPERIENCE",
+    nav_skills: "SKILLS",
+    nav_contact: "LET'S TALK ↗",
+    lang_btn: "中文 / EN",
+    hero_kicker: "MARKETING & CREATIVE PORTFOLIO",
+    hero_title: "Ideas into <em>Impact.</em>",
+    hero_subtitle: "CREATIVITY WITH A STRATEGIC MIND.",
+    hero_desc: "I'm Liora, a Finance student with a passion for marketing, visual storytelling and digital communication. I enjoy transforming ideas into meaningful content and creative experiences.",
+    hero_btn_work: "EXPLORE MY WORK",
+    hero_btn_about: "ABOUT ME",
+    hero_caption: "A VISUAL JOURNEY — 2026",
+    about_label: "01 — A LITTLE ABOUT ME",
+    about_quote: "Business-minded.<br><em>Creatively driven.</em>",
+    about_p1: "With an academic background in Finance and Financial Technology, I approach projects with analytical thinking and a strong sense of structure.",
+    about_p2: "Beyond academics, I enjoy exploring visual design, digital content creation and brand communication. From building websites to editing promotional videos, I love turning ideas into something people can see, understand and connect with.",
+    fact_edu_label: "EDUCATION",
+    fact_edu_val: "Finance Undergraduate",
+    fact_focus_label: "ACADEMIC FOCUS",
+    fact_focus_val: "Finance & FinTech",
+    fact_int_label: "INTERESTS",
+    fact_int_val: "Branding & Digital Media",
+    fact_loc_label: "LOCATION",
+    fact_loc_val: "Shanghai, China",
+    about_badge: "CREATIVE MIND · OPEN PERSPECTIVE",
+    about_stamp: "A little more than a resume.",
+    works_label: "02 — SELECTED WORKS",
+    works_title: "Things I've <em>created.</em>",
+    works_intro: "A collection of visual experiments, digital projects and communication experiences.",
+    works_count: "SELECTED PROJECTS — 01 / 06",
+    w0_ph: "Visual<br>Language.", w0_ph_sub: "GRAPHIC DESIGN", w0_cat: "VISUAL DESIGN · CANVA", w0_title: "A Study in Visuals",
+    w1_ph: "Stories<br>That Connect.", w1_ph_sub: "SOCIAL MEDIA", w1_cat: "CONTENT · XIUMI", w1_title: "Social Media Stories",
+    w2_ph: "Beyond<br>the Frame.", w2_ph_sub: "VIDEO PRODUCTION", w2_cat: "VIDEO · ELY BAGS", w2_title: "Brand Storytelling",
+    w3_ph: "Building<br>an Identity.", w3_ph_sub: "DIGITAL BRANDING", w3_cat: "WEB DESIGN · ELY BAGS", w3_title: "Digital Brand Experience",
+    w4_ph: "Spaces<br>with Purpose.", w4_ph_sub: "CONCEPT CAMPAIGN", w4_cat: "MARKETING · SELF-INITIATED", w4_title: "A Space to Grow",
+    w5_ph: "Data into<br>Insights.", w5_ph_sub: "MARKET RESEARCH", w5_cat: "RESEARCH · SELF-INITIATED", w5_title: "Market Insights",
+    exp_label: "03 — EXPERIENCE & BACKGROUND",
+    exp_title: "Where I've <em>grown.</em>",
+    exp_intro: "Different experiences, one continuous process of learning.",
+    e0_date: "2026 · DIGITAL CONTENT & BRANDING",
+    e0_title: "ELY Bags",
+    e0_sub: "Website Building · Video Editing · Brand Presentation",
+    e0_desc: "Independently developed a company website and participated in digital brand presentation. Edited a corporate promotional video and organized visual and written content for the website.",
+    e1_date: "UNIVERSITY EXPERIENCE",
+    e1_title: "Volunteer Service Department",
+    e1_sub: "Social Media Content · Xiumi",
+    e1_desc: "Created and formatted WeChat Official Account content using Xiumi, supporting the communication and presentation of volunteer-related activities.",
+    e2_date: "ACADEMIC BACKGROUND",
+    e2_title: "Finance & Financial Technology",
+    e2_sub: "Undergraduate Studies",
+    e2_desc: "Developed analytical thinking, data processing skills and an understanding of business and financial environments.",
+    skills_label: "04 — WHAT I BRING",
+    skills_title: "Skills & <em>perspectives.</em>",
+    skills_intro: "A combination of creative execution and business-oriented thinking.",
+    s0_title: "Visual Design", s0_desc: "Canva<br>Poster Design<br>Visual Layout",
+    s1_title: "Content Creation", s1_desc: "Xiumi<br>Social Media Content<br>Editorial Formatting",
+    s2_title: "Digital Media", s2_desc: "Video Editing<br>Website Building<br>Digital Presentation",
+    s3_title: "Business & Data", s3_desc: "Microsoft Office<br>Data Organization<br>Analytical Thinking",
+    app_label: "05 — MY APPROACH",
+    app_title: "How I think.<br><em>How I work.</em>",
+    a0_title: "Understand the Audience.",
+    a0_desc: "Good communication starts with understanding who we are speaking to and what they truly need.",
+    a1_title: "Create with Purpose.",
+    a1_desc: "Transform information and ideas into clear, engaging and meaningful visual content.",
+    a2_title: "Deliver with Responsibility.",
+    a2_desc: "Pay attention to details, communicate effectively and take ownership of every task.",
+    contact_label: "06 — GET IN TOUCH",
+    contact_title: "Let's create<br>something <em>meaningful.</em>",
+    contact_desc: "Open to opportunities, collaborations and new challenges.",
+    footer_mid: "MARKETING & CREATIVE PORTFOLIO",
+    footer_right: "MADE WITH INTENTION.",
+    modal_view: "VIEW PROJECT"
+  },
+  zh: {
+    title: "LIORA. — 个人作品集",
+    nav_home: "首页",
+    nav_about: "关于我",
+    nav_work: "作品",
+    nav_exp: "经历",
+    nav_skills: "技能",
+    nav_contact: "联系我 ↗",
+    lang_btn: "EN / 中文",
+    hero_kicker: "市场营销与创意作品集",
+    hero_title: "创意转化为<br><em>真实影响力。</em>",
+    hero_subtitle: "兼具商业洞察的创意思维",
+    hero_desc: "我是 Liora，一名金融专业学生，热爱营销策划、视觉叙事与数字传播。喜欢把灵感变成有温度的内容与创意体验。",
+    hero_btn_work: "浏览作品",
+    hero_btn_about: "了解我",
+    hero_caption: "视觉旅程 — 2026",
+    about_label: "01 — 关于我",
+    about_quote: "拥有商业视角，<br><em>保持创作热情。</em>",
+    about_p1: "依托金融与金融科技的专业背景，我在处理项目时注重逻辑拆解与结构化思考。",
+    about_p2: "在专业学习之外，我喜欢探索视觉设计、数字内容创作与品牌表达。从搭建网页到剪辑宣传视频，我享受把想法变成别人看得见、听得懂、有共鸣的作品。",
+    fact_edu_label: "学历阶段",
+    fact_edu_val: "金融学本科在读",
+    fact_focus_label: "专业方向",
+    fact_focus_val: "金融与金融科技",
+    fact_int_label: "兴趣方向",
+    fact_int_val: "品牌传播与数字媒体",
+    fact_loc_label: "所在城市",
+    fact_loc_val: "中国 · 上海",
+    about_badge: "创意思维 · 开放视野",
+    about_stamp: "不止于一份简历。",
+    works_label: "02 — 精选作品",
+    works_title: "我创作的<br><em>一些作品。</em>",
+    works_intro: "汇集了视觉设计尝试、数字项目实践与内容传播经历。",
+    works_count: "精选项目 — 01 / 06",
+    w0_ph: "视觉<br>语言。", w0_ph_sub: "平面设计", w0_cat: "视觉设计 · CANVA", w0_title: "视觉设计习作",
+    w1_ph: "有温度的<br>故事。", w1_ph_sub: "新媒体内容", w1_cat: "内容排版 · 秀米", w1_title: "新媒体推文与排版",
+    w2_ph: "镜头之外<br>的故事。", w2_ph_sub: "视频制作", w2_cat: "视频剪辑 · ELY BAGS", w2_title: "品牌故事短片",
+    w3_ph: "塑造<br>品牌感。", w3_ph_sub: "数字品牌呈现", w3_cat: "网页搭建 · ELY BAGS", w3_title: "数字品牌官网体验",
+    w4_ph: "有温度的<br>空间。", w4_ph_sub: "概念企划", w4_cat: "营销策划 · 自主企划", w4_title: "商业空间概念提案",
+    w5_ph: "数据沉淀<br>为洞察。", w5_ph_sub: "市场调研", w5_cat: "市场研究 · 自主企划", w5_title: "细分市场洞察报告",
+    exp_label: "03 — 经历与背景",
+    exp_title: "我成长的<br><em>轨迹。</em>",
+    exp_intro: "不同的经历，串联起持续学习与探索的过程。",
+    e0_date: "2026 · 数字内容与品牌展示",
+    e0_title: "ELY Bags",
+    e0_sub: "网站搭建 · 视频剪辑 · 品牌展示",
+    e0_desc: "独立完成企业网站搭建与数字品牌内容呈现，参与剪辑品牌宣传视频，并梳理整合页面图文与视觉素材。",
+    e1_date: "校园组织经历",
+    e1_title: "志愿服务部",
+    e1_sub: "新媒体内容 · 秀米排版",
+    e1_desc: "使用秀米制作与排版微信公众号推文，协助志愿服务相关活动的宣传与信息传递。",
+    e2_date: "学术背景",
+    e2_title: "金融与金融科技",
+    e2_sub: "本科阶段学习",
+    e2_desc: "培养了分析思考能力、数据处理基础以及对商业与金融环境的理解。",
+    skills_label: "04 — 我的技能",
+    skills_title: "技能与<br><em>思维方式。</em>",
+    skills_intro: "将创意落地执行与商业思维结合在一起。",
+    s0_title: "视觉设计", s0_desc: "Canva 制图<br>海报设计<br>版面视觉搭配",
+    s1_title: "内容创作", s1_desc: "秀米排版<br>新媒体内容撰写<br>图文层级梳理",
+    s2_title: "数字媒体", s2_desc: "视频剪辑<br>网页搭建<br>数字展示呈现",
+    s3_title: "商业与数据", s3_desc: "Microsoft Office<br>数据整理归纳<br>分析与结构化思维",
+    app_label: "05 — 做事方式",
+    app_title: "如何思考，<br><em>如何推进。</em>",
+    a0_title: "先理解受众。",
+    a0_desc: "好的表达始于弄清我们在和谁沟通、对方真正关心什么。",
+    a1_title: "带着目的创作。",
+    a1_desc: "把零散的信息与想法转化为清晰、自然、有感染力的视觉内容。",
+    a2_title: "认真负责交付。",
+    a2_desc: "关注细节、保持顺畅沟通，对交到自己手上的每一项任务负责。",
+    contact_label: "06 — 联系我",
+    contact_title: "一起创造<br><em>有意义的事。</em>",
+    contact_desc: "欢迎交流实习机会、创意合作与新的挑战。",
+    footer_mid: "市场营销与创意作品集",
+    footer_right: "用心制作。",
+    modal_view: "查看项目"
+  }
+};
+
 const projects = [
   {
-    category: "VISUAL DESIGN · CANVA",
-    title: "A Study in Visuals",
-    description: "A collection of poster designs exploring visual hierarchy, typography, color and communication. Created with Canva, with attention to clarity and visual consistency.",
-    image: "assets/poster.jpg",
-    tags: ["Canva","Graphic Design","Visual Communication"]
+    en: {
+      category: "VISUAL DESIGN · CANVA",
+      title: "A Study in Visuals",
+      description: "A collection of poster designs exploring visual hierarchy, typography, color and communication. Created with Canva, with attention to clarity and visual consistency.",
+      tags: ["Canva","Graphic Design","Visual Communication"]
+    },
+    zh: {
+      category: "视觉设计 · CANVA",
+      title: "视觉设计习作",
+      description: "围绕视觉层级、字体搭配、色彩情绪与信息传达展开的海报设计合集，使用 Canva 完成，注重版面清晰度与整体一致性。",
+      tags: ["Canva","平面设计","视觉传达"]
+    },
+    image: "assets/poster.jpg"
   },
   {
-    category: "CONTENT · XIUMI",
-    title: "Social Media Stories",
-    description: "WeChat Official Account content created during my experience in the University Volunteer Service Department. Focused on article formatting, information hierarchy and reader experience.",
-    image: "assets/xiumi.jpg",
-    tags: ["Xiumi","WeChat","Content Creation"]
+    en: {
+      category: "CONTENT · XIUMI",
+      title: "Social Media Stories",
+      description: "WeChat Official Account content created during my experience in the University Volunteer Service Department. Focused on article formatting, information hierarchy and reader experience.",
+      tags: ["Xiumi","WeChat","Content Creation"]
+    },
+    zh: {
+      category: "内容排版 · 秀米",
+      title: "新媒体推文与排版",
+      description: "在高校志愿服务部门期间制作的微信公众号推文内容，重点关注文章节奏、信息层级划分与移动端阅读体验。",
+      tags: ["秀米","微信公众号","内容创作"]
+    },
+    image: "assets/xiumi.jpg"
   },
   {
-    category: "VIDEO · ELY BAGS",
-    title: "Brand Storytelling",
-    description: "A corporate promotional video edited for ELY Bags. This project allowed me to explore visual storytelling, editing rhythm and the presentation of brand information.",
+    en: {
+      category: "VIDEO · ELY BAGS",
+      title: "Brand Storytelling",
+      description: "A corporate promotional video edited for ELY Bags. This project allowed me to explore visual storytelling, editing rhythm and the presentation of brand information.",
+      tags: ["Video Editing","Brand Content","ELY Bags"]
+    },
+    zh: {
+      category: "视频剪辑 · ELY BAGS",
+      title: "品牌故事短片",
+      description: "为 ELY Bags 剪辑的企业宣传视频，在实践中探索画面叙事、剪辑节奏把控以及品牌信息的自然呈现。",
+      tags: ["视频剪辑","品牌内容","ELY Bags"]
+    },
     image: "assets/video-cover.jpg",
-    video: "assets/ely-video.mp4",
-    tags: ["Video Editing","Brand Content","ELY Bags"]
+    video: "assets/ely-video.mp4"
   },
   {
-    category: "WEB DESIGN · ELY BAGS",
-    title: "Digital Brand Experience",
-    description: "An independently developed website for ELY Bags. Involved page structure, visual presentation, content organization and website implementation.",
+    en: {
+      category: "WEB DESIGN · ELY BAGS",
+      title: "Digital Brand Experience",
+      description: "An independently developed website for ELY Bags. Involved page structure, visual presentation, content organization and website implementation.",
+      tags: ["Website Building","Branding","Digital Content"]
+    },
+    zh: {
+      category: "网页搭建 · ELY BAGS",
+      title: "数字品牌官网体验",
+      description: "独立搭建的 ELY Bags 品牌展示网站，涵盖页面结构规划、视觉呈现、文案与素材整理以及网页落地实现。",
+      tags: ["网站搭建","品牌展示","数字内容"]
+    },
     image: "assets/website.jpg",
-    link: "",
-    tags: ["Website Building","Branding","Digital Content"]
+    link: ""
   },
   {
-    category: "MARKETING · SELF-INITIATED",
-    title: "A Space to Grow",
-    description: "An independent conceptual campaign for a premium commercial office property in Shanghai. This project explores audience positioning, promotional design and social media communication. This is a self-initiated concept, not an actual client campaign.",
-    image: "assets/campaign.jpg",
-    tags: ["Campaign Concept","Poster","Social Media"]
+    en: {
+      category: "MARKETING · SELF-INITIATED",
+      title: "A Space to Grow",
+      description: "An independent conceptual campaign for a premium commercial office property in Shanghai. This project explores audience positioning, promotional design and social media communication. This is a self-initiated concept, not an actual client campaign.",
+      tags: ["Campaign Concept","Poster","Social Media"]
+    },
+    zh: {
+      category: "营销策划 · 自主企划",
+      title: "商业空间概念提案",
+      description: "针对上海高品质商业办公空间发起的自主概念企划，探索目标人群定位、宣传视觉与社交媒体传播思路（个人概念方案，非实际商业投放）。",
+      tags: ["概念策划","海报设计","社交媒体"]
+    },
+    image: "assets/campaign.jpg"
   },
   {
-    category: "RESEARCH · SELF-INITIATED",
-    title: "Market Insights",
-    description: "An independent market observation project exploring commercial real estate trends. The project combines public information, data visualization and concise business communication.",
-    image: "assets/insights.jpg",
-    tags: ["Market Research","Data Visualization","Business"]
+    en: {
+      category: "RESEARCH · SELF-INITIATED",
+      title: "Market Insights",
+      description: "An independent market observation project exploring commercial real estate trends. The project combines public information, data visualization and concise business communication.",
+      tags: ["Market Research","Data Visualization","Business"]
+    },
+    zh: {
+      category: "市场研究 · 自主企划",
+      title: "细分市场洞察报告",
+      description: "围绕商业地产趋势开展的自主市场观察项目，结合公开资料、数据图表呈现与简洁的商业表达。",
+      tags: ["市场调研","数据可视化","商业分析"]
+    },
+    image: "assets/insights.jpg"
   }
 ];
 
-function openProject(index) {
+let currentLang = localStorage.getItem("liora_lang") || "en";
+let activeProjectIndex = null;
+
+function applyLang(lang) {
+  currentLang = translations[lang] ? lang : "en";
+  localStorage.setItem("liora_lang", currentLang);
+  document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
+
+  const dict = translations[currentLang];
+  document.title = dict.title;
+
+  const toggleBtn = document.getElementById("langToggle");
+  if (toggleBtn) toggleBtn.textContent = dict.lang_btn;
+
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key] !== undefined) el.textContent = dict[key];
+  });
+
+  document.querySelectorAll("[data-i18n-html]").forEach(el => {
+    const key = el.getAttribute("data-i18n-html");
+    if (dict[key] !== undefined) el.innerHTML = dict[key];
+  });
+
+  if (activeProjectIndex !== null && document.getElementById("projectModal").classList.contains("active")) {
+    renderModalText(activeProjectIndex);
+  }
+}
+
+function toggleLang() {
+  applyLang(currentLang === "en" ? "zh" : "en");
+}
+
+function renderModalText(index) {
   const p = projects[index];
-  document.getElementById("modalCategory").textContent = p.category;
-  document.getElementById("modalTitle").textContent = p.title;
-  document.getElementById("modalDescription").textContent = p.description;
+  const localized = p[currentLang] || p.en;
+  document.getElementById("modalCategory").textContent = localized.category;
+  document.getElementById("modalTitle").textContent = localized.title;
+  document.getElementById("modalDescription").textContent = localized.description;
+  document.getElementById("modalTags").innerHTML =
+    localized.tags.map(tag => `<span>${tag}</span>`).join("");
+}
+
+function openProject(index) {
+  activeProjectIndex = index;
+  const p = projects[index];
+  renderModalText(index);
 
   const img = document.getElementById("modalImage");
   const video = document.getElementById("modalVideo");
@@ -1292,14 +1553,12 @@ function openProject(index) {
   link.style.display = p.link ? "inline-flex" : "none";
   link.href = p.link || "#";
 
-  document.getElementById("modalTags").innerHTML =
-    p.tags.map(tag => `<span>${tag}</span>`).join("");
-
   document.getElementById("projectModal").classList.add("active");
   document.body.style.overflow = "hidden";
 }
 
 function closeModal() {
+  activeProjectIndex = null;
   document.getElementById("projectModal").classList.remove("active");
   document.getElementById("modalVideo").pause();
   document.body.style.overflow = "";
@@ -1334,7 +1593,11 @@ const observer = new IntersectionObserver(entries => {
 }, { threshold: 0.12 });
 
 document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+// Initialize language
+applyLang(currentLang);
 </script>
 
 </body>
 </html>
+ 
