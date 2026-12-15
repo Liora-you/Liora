@@ -704,81 +704,352 @@ footer {
   background: var(--bg);
 }
 
-/* PROJECT MODAL */
+/* PROJECT MODAL — EDITORIAL CASE STUDY */
 
 .modal {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(35,32,34,.7);
-  backdrop-filter: blur(8px);
+  background: rgba(35,32,34,.76);
+  backdrop-filter: blur(10px);
   display: none;
   align-items: center;
   justify-content: center;
-  padding: 25px;
+  padding: 24px;
 }
 
-.modal.active { display: flex; }
+.modal.active {
+  display: flex;
+}
 
 .modal-content {
   background: var(--paper);
-  width: min(760px,100%);
-  max-height: 88vh;
+  width: min(1080px, 100%);
+  max-height: 92vh;
   overflow-y: auto;
-  padding: 45px;
   position: relative;
+  padding: 55px 7%;
+  border: 1px solid rgba(255,255,255,.5);
+  box-shadow: 0 25px 90px rgba(0,0,0,.18);
+  scroll-behavior: smooth;
+}
+
+/* TOP BAR */
+
+.modal-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 55px;
+}
+
+.modal-count {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
 }
 
 .modal-close {
-  position: absolute;
-  right: 20px;
-  top: 15px;
-  background: none;
-  border: none;
-  font-size: 27px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  background: transparent;
   color: var(--ink);
+  font-size: 23px;
+  font-weight: 300;
+  transition: .3s;
 }
 
-.modal-content h2 {
+.modal-close:hover {
+  background: var(--pink-light);
+  transform: rotate(90deg);
+}
+
+/* PROJECT INTRO */
+
+.modal-heading {
+  max-width: 760px;
+  margin-bottom: 38px;
+}
+
+.modal-category {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #b28e98;
+  text-transform: uppercase;
+  margin-bottom: 17px;
+}
+
+.modal-project-title {
   font-family: var(--serif);
-  font-size: 39px;
+  font-size: clamp(38px, 6vw, 68px);
   font-weight: 400;
-  margin: 12px 0;
+  line-height: 1.16;
+  margin-bottom: 20px;
 }
 
-.modal-content p {
+.modal-description {
   font-size: 13px;
-  line-height: 2;
+  line-height: 2.1;
   color: var(--muted);
-  margin-top: 16px;
+  max-width: 650px;
 }
 
-.modal-media {
+/* COVER */
+
+.modal-cover {
   width: 100%;
-  max-height: 420px;
-  object-fit: contain;
-  margin-top: 25px;
-  background: var(--grey);
+  aspect-ratio: 16 / 7;
+  background: linear-gradient(135deg,#eee4e5,#d9c5ca);
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 45px;
+}
+
+.modal-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-cover-caption {
+  position: absolute;
+  left: 22px;
+  bottom: 18px;
+  color: white;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-shadow: 0 1px 8px rgba(0,0,0,.5);
+}
+
+/* CATEGORY NAVIGATION */
+
+.modal-section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 19px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 55px;
+}
+
+.modal-section-nav a {
+  display: inline-block;
+  padding: 9px 15px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: .7px;
+  transition: .3s;
+}
+
+.modal-section-nav a:hover {
+  background: var(--pink-light);
+  color: var(--ink);
+  border-color: var(--pink);
+}
+
+/* CATEGORY SECTIONS */
+
+.modal-work-section {
+  padding: 0 0 60px;
+  margin-bottom: 50px;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 25px;
+}
+
+.modal-section-number {
+  font-family: var(--serif);
+  font-size: 13px;
+  color: #b28e98;
+  letter-spacing: 2px;
+}
+
+.modal-section-title {
+  font-family: var(--serif);
+  font-size: clamp(25px, 3.5vw, 38px);
+  font-weight: 400;
+  margin: 10px 0 15px;
+}
+
+.modal-section-desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 2;
+  max-width: 620px;
+  margin-bottom: 25px;
+}
+
+/* WORK GALLERY */
+
+.modal-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+.modal-gallery-item {
+  min-width: 0;
+  background: #eee8e8;
+}
+
+.modal-gallery-placeholder {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg,#eee4e5,#d8c6ca);
+  color: #75666b;
+  text-align: center;
+  padding: 20px;
+}
+
+.modal-gallery-placeholder span {
+  font-family: var(--serif);
+  font-size: 25px;
+}
+
+.modal-gallery-placeholder small {
+  font-size: 8px;
+  letter-spacing: 2px;
+  margin-top: 10px;
+  color: #8b7d81;
+}
+
+.modal-gallery-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.modal-gallery-caption {
+  padding: 12px 4px;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+/* VIDEO */
+
+.modal-video-wrap {
+  margin-top: 35px;
+  background: #eee8e8;
+  padding: 12px;
 }
 
 .modal-video {
+  display: block;
   width: 100%;
-  margin-top: 25px;
+  max-height: 520px;
+  background: #252225;
 }
+
+/* TAGS */
 
 .modal-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 22px;
+  margin-top: 25px;
 }
 
 .modal-tags span {
   border: 1px solid var(--line);
-  padding: 6px 12px;
+  padding: 7px 13px;
   font-size: 9px;
   color: var(--muted);
   letter-spacing: 1px;
+}
+
+/* PROJECT FOOTER */
+
+.modal-footer {
+  margin-top: 55px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.modal-footer-note {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-style: italic;
+  color: #a98b93;
+}
+
+.modal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  padding: 13px 20px;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  transition: .3s;
+}
+
+.modal-link:hover {
+  background: var(--ink);
+  color: white;
+}
+
+/* MOBILE */
+
+@media(max-width:650px) {
+  .modal {
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .modal-content {
+    max-height: 100vh;
+    width: 100%;
+    padding: 30px 23px;
+  }
+
+  .modal-topbar {
+    margin-bottom: 38px;
+  }
+
+  .modal-cover {
+    aspect-ratio: 4 / 3;
+  }
+
+  .modal-section-nav {
+    gap: 7px;
+    margin-bottom: 38px;
+  }
+
+  .modal-section-nav a {
+    padding: 8px 10px;
+    font-size: 9px;
+  }
+
+  .modal-gallery {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .modal-work-section {
+    padding-bottom: 40px;
+    margin-bottom: 35px;
+  }
+
+  .modal-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
 
 /* ANIMATION */
@@ -1214,24 +1485,94 @@ footer {
 </footer>
 
 <!-- PROJECT DETAIL MODAL -->
-<div class="modal" id="projectModal" onclick="closeOutside(event)">
+
+<div class="modal" id="projectModal"
+     onclick="closeOutside(event)">
+
   <div class="modal-content">
-    <button type="button" class="modal-close" onclick="closeModal()">×</button>
-    <div class="section-label" id="modalCategory"></div>
-    <h2 id="modalTitle"></h2>
-    <p id="modalDescription"></p>
-    <img id="modalImage" class="modal-media" alt="Project preview"
-      style="display:none">
-    <video id="modalVideo" class="modal-video" controls
-      style="display:none"></video>
-    <div class="modal-tags" id="modalTags"></div>
-    <a id="modalLink" class="btn" target="_blank"
-      rel="noopener noreferrer" style="display:none;margin-top:25px">
-      <span data-i18n="modal_view">VIEW PROJECT</span> ↗
-    </a>
+
+    <!-- TOP BAR -->
+    <div class="modal-topbar">
+      <div class="modal-count" id="modalCount">
+        PROJECT 01 / 06
+      </div>
+
+      <button type="button"
+              class="modal-close"
+              onclick="closeModal()"
+              aria-label="Close project">
+        ×
+      </button>
+    </div>
+
+    <!-- INTRO -->
+    <div class="modal-heading">
+
+      <div class="modal-category" id="modalCategory"></div>
+
+      <h2 class="modal-project-title" id="modalTitle"></h2>
+
+      <p class="modal-description" id="modalDescription"></p >
+
+    </div>
+
+    <!-- COVER -->
+    <div class="modal-cover">
+      < img id="modalImage" alt="Project cover"
+           style="display:none">
+
+      <div class="modal-cover-caption" id="modalCoverCaption">
+        SELECTED WORKS · LIORA
+      </div>
+    </div>
+
+    <!-- CATEGORY NAVIGATION -->
+    <div class="modal-section-nav" id="modalSectionNav">
+    </div>
+
+    <!-- PROJECT CONTENT -->
+    <div id="modalSections">
+    </div>
+
+    <!-- VIDEO -->
+    <div class="modal-video-wrap"
+         id="modalVideoWrap"
+         style="display:none">
+
+      <video id="modalVideo"
+             class="modal-video"
+             controls
+             playsinline>
+      </video>
+
+    </div>
+
+    <!-- TAGS -->
+    <div class="modal-tags" id="modalTags">
+    </div>
+
+    <!-- FOOTER -->
+    <div class="modal-footer">
+
+      <div class="modal-footer-note">
+        Made with curiosity & intention.
+      </div>
+
+      <a id="modalLink"
+         class="modal-link"
+         target="_blank"
+         rel="noopener noreferrer"
+         style="display:none">
+
+        <span data-i18n="modal_view">VIEW PROJECT</span>
+        ↗
+
+      </a >
+
+    </div>
+
   </div>
 </div>
-
 <script>
 const translations = {
   en: {
@@ -1255,13 +1596,13 @@ const translations = {
     about_p1: "Studying Finance has taught me to look at things through structure, logic and a business perspective. But I have always been drawn to the creative side of how ideas are presented, communicated and experienced.",
     about_p2: "I've explored this interest through building a company website, editing corporate videos, creating social media content and designing visuals. I also enjoy bringing people and ideas together through event coordination. Different projects have taught me different things, but one thing remains the same: I like making things happen.",
     fact_edu_label: "EDUCATION",
-    fact_edu_val: "Finance Undergraduate",
-    fact_focus_label: "ACADEMIC FOCUS",
-    fact_focus_val: "Finance & FinTech",
-    fact_int_label: "INTERESTS",
-    fact_int_val: "Branding & Digital Media",
-    fact_loc_label: "LOCATION",
-    fact_loc_val: "Shanghai, China",
+    fact_edu_val: "Northwest University",
+    fact_focus_label: "Major",
+    fact_focus_val: "Finance",
+    fact_int_label: "Contact",
+    fact_int_val: "zhangjinyou11525@gmail.com",
+    fact_loc_label: "Age",
+    fact_loc_val: "20",
     about_badge: "CREATIVE MIND · OPEN PERSPECTIVE",
     about_stamp: "A little more than a resume.",
     works_label: "02 — SELECTED WORKS",
@@ -1331,13 +1672,14 @@ const translations = {
     about_quote: "保持好奇，<br><em>也认真创造。</em>",
     about_p1: "金融专业的学习让我习惯从逻辑、结构与商业视角理解问题。但比起停留在想法本身，我也一直对如何呈现和传递一个想法充满兴趣。",
     about_p2: "我通过不同的项目探索这种兴趣：从搭建企业官网、剪辑工厂宣传视频，到制作社交媒体内容、设计视觉海报，以及参与校园活动的组织与执行。不同的尝试让我不断学习，也让我越来越享受把想法一步步变成现实的过程。",
-    fact_edu_val: "金融学本科在读",
-    fact_focus_label: "专业方向",
-    fact_focus_val: "金融与金融科技",
-    fact_int_label: "兴趣方向",
-    fact_int_val: "品牌传播与数字媒体",
-    fact_loc_label: "所在城市",
-    fact_loc_val: "中国 · 上海",
+    fact_edu_label: "教育背景",
+    fact_edu_val: "西北大学",
+    fact_focus_label: "专业",
+    fact_focus_val: "金融",
+    fact_int_label: "联系方式",
+    fact_int_val: "zhangjinyou11525@gmail.com",
+    fact_loc_label: "年龄",
+    fact_loc_val: "20",
     about_badge: "创意思维 · 开放视野",
     about_stamp: "不止于一份简历。",
     works_label: "02 — 精选作品",
@@ -1517,54 +1859,276 @@ function toggleLang() {
   applyLang(currentLang === "en" ? "zh" : "en");
 }
 
+/* PROJECT COLLECTION STRUCTURE */
+
+const projectCollections = [
+  {
+    en: [
+      "Idol Birthday Posters",
+      "Talent Competition Posters",
+      "Fan Support Designs",
+      "Furniture Brand Promotion"
+    ],
+    zh: [
+      "偶像生日海报",
+      "才艺大赛海报",
+      "个人定制手幅与宣传海报",
+      "家具厂宣传海报"
+    ]
+  },
+  {
+    en: [
+      "WeChat Official Account",
+      "Editorial Design",
+      "Social Media Content"
+    ],
+    zh: [
+      "微信公众号推送",
+      "秀米图文排版",
+      "新媒体内容制作"
+    ]
+  },
+  {
+    en: [
+      "Idol Video Edits",
+      "DJI · A Hundred Yuan in Xi'an",
+      "Corporate Promotional Video",
+      "Personal Video Works"
+    ],
+    zh: [
+      "偶像卡点视频",
+      "大疆活动 · 百元寻西安",
+      "企业工厂宣传视频",
+      "个人视频剪辑"
+    ]
+  },
+  {
+    en: [
+      "Website Design & Development",
+      "Product Detail Pages",
+      "Brand & Business Content",
+      "SEO & Website Management",
+      "Live Website"
+    ],
+    zh: [
+      "官网设计与搭建",
+      "产品详情页",
+      "品牌与企业内容",
+      "SEO 与网站管理",
+      "官网线上展示"
+    ]
+  },
+  {
+    en: [
+      "University Talent Competition",
+      "Music Festival",
+      "Event Coordination"
+    ],
+    zh: [
+      "学院才艺大赛",
+      "音乐节",
+      "活动组织与协调"
+    ]
+  },
+  {
+    en: [
+      "Personal Website",
+      "Python & Data Visualization",
+      "Jupyter Notebook"
+    ],
+    zh: [
+      "个人网站设计与开发",
+      "Python 数据可视化",
+      "Jupyter Notebook 实践"
+    ]
+  }
+];
+
+
+/* RENDER PROJECT DETAILS */
+
 function renderModalText(index) {
+
   const p = projects[index];
   const localized = p[currentLang] || p.en;
-  document.getElementById("modalCategory").textContent = localized.category;
-  document.getElementById("modalTitle").textContent = localized.title;
-  document.getElementById("modalDescription").textContent = localized.description;
+
+  const categories =
+    projectCollections[index][currentLang] ||
+    projectCollections[index].en;
+
+  const count = String(index + 1).padStart(2, "0");
+
+  document.getElementById("modalCount").textContent =
+    `PROJECT ${count} / 06`;
+
+  document.getElementById("modalCategory").textContent =
+    localized.category;
+
+  document.getElementById("modalTitle").textContent =
+    localized.title;
+
+  document.getElementById("modalDescription").textContent =
+    localized.description;
+
+
+  /* CATEGORY NAVIGATION */
+
+  const nav = document.getElementById("modalSectionNav");
+
+  nav.innerHTML = categories.map((name, i) => `
+    <a href=" ">
+      ${String(i + 1).padStart(2, "0")} · ${name}
+    </a >
+  `).join("");
+
+
+  /* CATEGORY CONTENT */
+
+  const sections = document.getElementById("modalSections");
+
+  sections.innerHTML = categories.map((name, i) => `
+
+    <section class="modal-work-section"
+             id="modal-section-${i}">
+
+      <div class="modal-section-number">
+        ${String(i + 1).padStart(2, "0")} / ${String(categories.length).padStart(2, "0")}
+      </div>
+
+      <h3 class="modal-section-title">
+        ${name}
+      </h3>
+
+      <p class="modal-section-desc">
+        ${currentLang === "zh"
+          ? "作品展示与项目资料将在后续添加。"
+          : "Selected works and project materials will be added here."}
+      </p >
+
+      <div class="modal-gallery">
+
+        <div class="modal-gallery-item">
+          <div class="modal-gallery-placeholder">
+            <span>01</span>
+            <small>
+              ${currentLang === "zh"
+                ? "图片 / 视频素材待添加"
+                : "IMAGE / VIDEO TO BE ADDED"}
+            </small>
+          </div>
+          <div class="modal-gallery-caption">
+            ${currentLang === "zh" ? "作品展示" : "SELECTED WORK"}
+          </div>
+        </div>
+
+        <div class="modal-gallery-item">
+          <div class="modal-gallery-placeholder">
+            <span>02</span>
+            <small>
+              ${currentLang === "zh"
+                ? "图片 / 视频素材待添加"
+                : "IMAGE / VIDEO TO BE ADDED"}
+            </small>
+          </div>
+          <div class="modal-gallery-caption">
+            ${currentLang === "zh" ? "创作细节" : "DETAILS"}
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+  `).join("");
+
+
+  /* TAGS */
+
   document.getElementById("modalTags").innerHTML =
     localized.tags.map(tag => `<span>${tag}</span>`).join("");
 }
 
+
+/* OPEN PROJECT */
+
 function openProject(index) {
+
   activeProjectIndex = index;
+
   const p = projects[index];
+
   renderModalText(index);
 
   const img = document.getElementById("modalImage");
   const video = document.getElementById("modalVideo");
+  const videoWrap = document.getElementById("modalVideoWrap");
   const link = document.getElementById("modalLink");
+
+  /* COVER IMAGE */
 
   img.style.display = p.image ? "block" : "none";
   img.src = p.image || "";
-  img.onerror = () => img.style.display = "none";
 
-  video.style.display = p.video ? "block" : "none";
+  img.onerror = () => {
+    img.style.display = "none";
+  };
+
+  /* VIDEO */
+
   video.pause();
   video.removeAttribute("src");
-  video.innerHTML = "";
+  video.load();
+
+  videoWrap.style.display = p.video ? "block" : "none";
+
   if (p.video) {
     video.src = p.video;
     video.load();
   }
 
+  /* EXTERNAL LINK */
+
   link.style.display = p.link ? "inline-flex" : "none";
   link.href = p.link || "#";
 
-  document.getElementById("projectModal").classList.add("active");
+  /* OPEN MODAL */
+
+  document.getElementById("projectModal")
+    .classList.add("active");
+
   document.body.style.overflow = "hidden";
+
 }
+
+
+/* CLOSE PROJECT */
 
 function closeModal() {
+
   activeProjectIndex = null;
-  document.getElementById("projectModal").classList.remove("active");
-  document.getElementById("modalVideo").pause();
+
+  document.getElementById("projectModal")
+    .classList.remove("active");
+
+  const video = document.getElementById("modalVideo");
+
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
+
   document.body.style.overflow = "";
+
 }
 
+
+/* CLICK OUTSIDE TO CLOSE */
+
 function closeOutside(event) {
-  if (event.target.id === "projectModal") closeModal();
+
+  if (event.target.id === "projectModal") {
+    closeModal();
+  }
+
 }
 
 document.addEventListener("keydown", e => {
