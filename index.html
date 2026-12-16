@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LIORA. — Creative Portfolio</title>
 <meta name="description" content="Liora's Marketing & Creative Portfolio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f7f5f2'/%3E%3Ctext x='50%25' y='68%25' font-family='Georgia,serif' font-size='46' fill='%23b99da3' text-anchor='middle'%3EL.%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
@@ -371,28 +372,27 @@ section { padding: 120px 9%; }
   position: relative;
 }
 
-.about-visual-inner {
-  background: #d9c5ca;
-  width: 80%;
-  height: 350px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  text-align: center;
+.resume-frame {
+  width: min(78%, 360px);
+  aspect-ratio: 1179 / 1622;
+  background: #fff;
+  box-shadow: 0 18px 50px rgba(70, 50, 55, .18);
+  overflow: hidden;
+  cursor: zoom-in;
+  transition: transform .45s ease, box-shadow .45s ease;
 }
 
-.about-visual-inner .big-letter {
-  font-family: var(--serif);
-  font-size: 130px;
-  color: #f7f5f3;
-  line-height: 1;
+.resume-frame:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 60px rgba(70, 50, 55, .24);
 }
 
-.about-visual-inner p {
-  font-size: 9px;
-  letter-spacing: 4px;
-  color: #5d5155;
+.resume-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
 }
 
 .about-stamp {
@@ -694,6 +694,12 @@ section { padding: 120px 9%; }
   gap: 15px;
   max-width: 680px;
   margin: 24px 0 0;
+  align-items: start;
+}
+
+.exp-reserve .exp-slot-wide {
+  aspect-ratio: 1179 / 613;
+  cursor: zoom-in;
 }
 
 .exp-reserve .exp-slot {
@@ -718,6 +724,20 @@ section { padding: 120px 9%; }
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* 学术背景证书（竖版，contain 完整显示） */
+
+.exp-cert {
+  max-width: 320px;
+  margin-top: 26px;
+}
+
+.exp-cert img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 28px rgba(52,50,53,.06);
 }
 
 /* 经历板块链接 */
@@ -1464,34 +1484,6 @@ footer {
   max-width: 650px;
 }
 
-/* COVER */
-
-.modal-cover {
-  width: 100%;
-  aspect-ratio: 16 / 7;
-  background: linear-gradient(135deg,#eee4e5,#d9c5ca);
-  position: relative;
-  overflow: hidden;
-  margin-bottom: 45px;
-}
-
-.modal-cover img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.modal-cover-caption {
-  position: absolute;
-  left: 22px;
-  bottom: 18px;
-  color: white;
-  font-size: 9px;
-  letter-spacing: 2px;
-  text-shadow: 0 1px 8px rgba(0,0,0,.5);
-}
-
 /* CATEGORY NAVIGATION */
 
 .modal-section-nav {
@@ -1687,9 +1679,19 @@ footer {
   margin-top: 4px;
 }
 
+/* 两格视频：竖屏（9/16）保持窄条，横屏（16/9）占满剩余宽度并整体放大。
+   这样横屏画面不会被锁死在 240px，竖屏也不会被拉得过宽变形。 */
 .modal-video-row.cols-2 {
-  grid-template-columns: repeat(2, minmax(0, 240px));
-  justify-content: start;
+  grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+  align-items: center;
+}
+
+.modal-video-row.cols-2 .modal-slot.is-portrait {
+  grid-column: 1;
+}
+
+.modal-video-row.cols-2 .modal-slot.is-landscape {
+  grid-column: 2;
 }
 
 .modal-slot {
@@ -1724,6 +1726,74 @@ footer {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.modal-slot img[data-zoom] { cursor: zoom-in; }
+
+/* 整页长图查看器：公众号截图的原始比例很长，点开后可在黑底中完整滚动查看 */
+.image-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: none;
+  overflow: auto;
+  padding: 56px 16px 32px;
+  background: rgba(18,16,18,.96);
+  -webkit-overflow-scrolling: touch;
+}
+.image-lightbox.is-open { display: block; }
+.image-lightbox img {
+  display: block;
+  width: auto;
+  max-width: min(100%, 880px);
+  height: auto;
+  margin: 0 auto;
+  box-shadow: 0 20px 60px rgba(0,0,0,.5);
+}
+.image-lightbox video {
+  display: block;
+  width: auto;
+  max-width: min(100%, 1080px);
+  max-height: calc(100vh - 90px);
+  margin: 0 auto;
+  background: #000;
+  box-shadow: 0 20px 60px rgba(0,0,0,.5);
+}
+/* 视频放大按钮：叠在预览视频右上角，点击在大查看器里播放 */
+.modal-slot.is-video { position: relative; }
+.video-zoom-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 4px;
+  background: rgba(0,0,0,.5);
+  color: #fff;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .2s;
+}
+.video-zoom-btn:hover { background: rgba(0,0,0,.8); }
+.lightbox-close {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  z-index: 301;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 50%;
+  background: rgba(0,0,0,.25);
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
 }
 
 .modal-slot video {
@@ -1993,10 +2063,6 @@ a.dock-item:hover .dock-icon {
     margin-bottom: 38px;
   }
 
-  .modal-cover {
-    aspect-ratio: 4 / 3;
-  }
-
   .modal-section-nav {
     gap: 7px;
     margin-bottom: 38px;
@@ -2013,7 +2079,7 @@ a.dock-item:hover .dock-icon {
   }
 
   .modal-video-row.cols-2 {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 110px) minmax(0, 1fr);
     gap: 10px;
   }
 
@@ -2116,13 +2182,13 @@ a.dock-item:hover .dock-icon {
   .mind-key { font-size: 21px; }
   .mind-desc { grid-column: 2; }
   .about-visual { min-height: 340px; padding: 20px; }
-  .about-visual-inner { height: 290px; }
+  .resume-frame { width: min(82%, 300px); }
   .about-facts { gap: 17px; }
   .exp-facts { grid-template-columns: 1fr; }
   .exp-facts div { grid-template-columns: 88px 1fr; }
   .exp-reserve { grid-template-columns: 1fr; }
   .note-block { margin-top: 65px; }
-  .meet-frame { aspect-ratio: 4 / 3; }
+  .meet-frame { aspect-ratio: 16 / 9; }
   .meet-play { width: 60px; height: 60px; }
   .explore-key { padding: 18px 0 16px; }
   .explore-key-word { font-size: 23px; }
@@ -2133,6 +2199,425 @@ a.dock-item:hover .dock-icon {
   .letter.is-open .letter-paper { padding: 30px 22px 28px; }
   .modal-content { padding: 35px 22px 60px; }
   footer { flex-direction: column; gap: 8px; text-align: center; }
+}
+
+/* ============================================================
+   THE LAST PAGE — interactive editorial ending
+   palette: Dusty Pink / Mist Grey / Milk White / Warm Ivory
+   ============================================================ */
+#last-page {
+  --lp-rose: #d9bfc4;
+  --lp-rose-soft: #e7d5d9;
+  --lp-rose-deep: #b99da3;
+  --lp-mist: #d9d4d3;
+  --lp-milk: #f3efed;
+  --lp-ivory: #f7f5f2;
+  --lp-graphite: #555154;
+  --lp-charcoal: #29272a;
+  position: relative;
+  padding: 0 9%;
+  background: var(--lp-ivory);
+  overflow: hidden;
+}
+
+/* the pink thread — one continuous path across all four chapters */
+.lp-thread {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.lp-thread path {
+  fill: none;
+  stroke: var(--lp-rose-deep);
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  opacity: .55;
+}
+
+.lp-chapter {
+  position: relative;
+  z-index: 1;
+  min-height: 70vh;
+  padding: 118px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.lp-chapter + .lp-chapter { border-top: 1px solid rgba(85,81,84,.12); }
+
+.lp-eyebrow {
+  font-size: 9.5px;
+  letter-spacing: 4.5px;
+  text-transform: uppercase;
+  color: var(--lp-rose-deep);
+  font-weight: 600;
+  margin-bottom: 26px;
+}
+.lp-eyebrow span { display: block; }
+.lp-folio {
+  font-size: 9px;
+  letter-spacing: 2.5px;
+  color: var(--lp-graphite);
+  opacity: .55;
+}
+.lp-display {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(40px, 6.2vw, 88px);
+  line-height: 1.14;
+  color: var(--lp-charcoal);
+  letter-spacing: -.01em;
+}
+.lp-display em { font-style: italic; color: var(--lp-rose-deep); }
+.lp-lede {
+  font-family: var(--serif);
+  font-size: clamp(17px, 2vw, 23px);
+  line-height: 1.75;
+  color: var(--lp-graphite);
+  max-width: 620px;
+}
+.lp-lede span { display: block; }
+.lp-body {
+  font-size: 13px;
+  line-height: 1.95;
+  color: var(--lp-graphite);
+  max-width: 470px;
+}
+.lp-body span { display: block; }
+
+/* staggered fade for the opening lines */
+.lp-stagger > * {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .95s ease, transform .95s cubic-bezier(.22,.61,.36,1);
+}
+#last-page.in-view .lp-stagger > * { opacity: 1; transform: none; }
+.lp-stagger > *:nth-child(1) { transition-delay: .05s; }
+.lp-stagger > *:nth-child(2) { transition-delay: .22s; }
+.lp-stagger > *:nth-child(3) { transition-delay: .40s; }
+.lp-stagger > *:nth-child(4) { transition-delay: .58s; }
+.lp-stagger > *:nth-child(5) { transition-delay: .74s; }
+
+/* text link with animated arrow (no pill button) */
+.lp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  align-self: flex-start;
+  margin-top: 46px;
+  padding: 0 0 9px;
+  border-bottom: 1px solid var(--lp-rose-deep);
+  background: none;
+  border-top: 0; border-left: 0; border-right: 0;
+  font-size: 10.5px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--lp-charcoal);
+  font-weight: 600;
+  transition: color .35s ease, border-color .35s ease;
+}
+.lp-link .lp-arrow {
+  display: inline-block;
+  transition: transform .35s cubic-bezier(.22,.61,.36,1);
+  font-size: 14px;
+  line-height: 1;
+}
+.lp-link:hover { color: var(--lp-rose-deep); border-color: var(--lp-rose); }
+.lp-link:hover .lp-arrow { transform: translateX(7px); }
+.lp-link:focus-visible { outline: 2px solid var(--lp-rose-deep); outline-offset: 6px; }
+
+/* ---------- chapter 2 : pick a door ---------- */
+.lp-doors-head { max-width: 640px; margin-bottom: 58px; }
+.lp-doors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  transition: opacity .5s ease;
+}
+.lp-doors-grid.is-dimmed .lp-door:not(.is-active) { opacity: .28; transform: scale(.985); }
+
+.lp-door {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 400px;
+  padding: 30px 28px 28px;
+  border: 1px solid rgba(85,81,84,.14);
+  background: var(--lp-milk);
+  text-align: left;
+  overflow: hidden;
+  opacity: 1;
+  transform: none;
+  transition: transform .5s cubic-bezier(.22,.61,.36,1), opacity .5s ease, box-shadow .5s ease, border-color .5s ease;
+}
+.lp-door::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid transparent;
+  transition: border-color .5s ease;
+}
+.lp-door:hover { transform: translateY(-5px); box-shadow: 0 22px 50px rgba(85,81,84,.10); }
+.lp-door:hover::after { border-color: var(--lp-rose); }
+.lp-door:focus-visible { outline: 2px solid var(--lp-rose-deep); outline-offset: 4px; }
+.lp-door.is-active { box-shadow: 0 26px 60px rgba(85,81,84,.14); border-color: var(--lp-rose-deep); }
+
+.lp-door-art {
+  position: relative;
+  height: 176px;
+  margin: -6px -4px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.lp-door-art svg { width: 100%; height: 100%; transition: transform .8s cubic-bezier(.22,.61,.36,1); }
+.lp-door:hover .lp-door-art svg { transform: scale(1.05); }
+.lp-door-num {
+  position: absolute;
+  top: 22px; right: 24px;
+  font-family: var(--serif);
+  font-size: 13px;
+  color: var(--lp-rose-deep);
+  letter-spacing: 1px;
+}
+.lp-door-title {
+  font-family: var(--serif);
+  font-size: 27px;
+  font-weight: 500;
+  color: var(--lp-charcoal);
+  line-height: 1.2;
+}
+.lp-door-sub {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--lp-rose-deep);
+  margin-top: 6px;
+}
+.lp-door-desc {
+  font-size: 11.5px;
+  line-height: 1.8;
+  color: var(--lp-graphite);
+  margin-top: 20px;
+  max-width: 250px;
+}
+.lp-door-more {
+  margin-top: auto;
+  padding-top: 24px;
+  font-size: 9px;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  color: var(--lp-rose-deep);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .4s ease, transform .4s ease;
+}
+.lp-door:hover .lp-door-more,
+.lp-door:focus-visible .lp-door-more,
+.lp-door.is-active .lp-door-more { opacity: 1; transform: none; }
+
+/* revealed content after choosing a door */
+.lp-detail {
+  display: none;
+  margin-top: 44px;
+  padding: 54px 56px;
+  background: var(--lp-milk);
+  border: 1px solid var(--lp-rose-soft);
+  border-left: 3px solid var(--lp-rose-deep);
+  animation: lpDetailIn .7s cubic-bezier(.22,.61,.36,1) both;
+}
+.lp-detail.is-open { display: block; }
+@keyframes lpDetailIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+.lp-detail h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(26px, 3.4vw, 42px);
+  line-height: 1.25;
+  color: var(--lp-charcoal);
+  margin-bottom: 20px;
+}
+.lp-detail .lp-body { max-width: 620px; margin-bottom: 6px; }
+.lp-detail-actions { display: flex; flex-wrap: wrap; gap: 30px; align-items: center; margin-top: 34px; }
+.lp-back {
+  background: none; border: 0; padding: 6px 0;
+  font-size: 9.5px; letter-spacing: 2.4px; text-transform: uppercase;
+  color: var(--lp-graphite); opacity: .7;
+  border-bottom: 1px solid transparent;
+  transition: opacity .3s ease, border-color .3s ease, color .3s ease;
+}
+.lp-back:hover { opacity: 1; color: var(--lp-charcoal); border-color: var(--lp-graphite); }
+
+/* ---------- chapter 3 : leave a note ---------- */
+.lp-note-wrap { display: grid; grid-template-columns: .85fr 1.15fr; gap: 70px; align-items: start; }
+.lp-note-intro .lp-body { margin-top: 6px; }
+.lp-paper {
+  position: relative;
+  background: #fffdfb;
+  border: 1px solid var(--lp-rose-soft);
+  padding: 46px 46px 40px;
+  box-shadow: 0 28px 70px rgba(85,81,84,.09);
+  background-image: repeating-linear-gradient(
+    transparent, transparent 33px,
+    rgba(185,157,163,.16) 33px, rgba(185,157,163,.16) 34px
+  );
+  background-position: 0 46px;
+}
+.lp-paper::before {
+  content: "";
+  position: absolute;
+  top: -1px; right: -1px;
+  width: 54px; height: 54px;
+  background: linear-gradient(225deg, var(--lp-ivory) 50%, transparent 50%);
+  border-left: 1px solid var(--lp-rose-soft);
+  border-bottom: 1px solid var(--lp-rose-soft);
+}
+.lp-field { position: relative; margin-bottom: 30px; }
+.lp-field label {
+  display: block;
+  font-size: 9px; letter-spacing: 2.6px; text-transform: uppercase;
+  color: var(--lp-graphite); margin-bottom: 10px; font-weight: 600;
+}
+.lp-field label .lp-opt { color: var(--lp-rose-deep); font-weight: 400; letter-spacing: 1px; text-transform: none; }
+.lp-field input, .lp-field textarea {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(85,81,84,.28);
+  padding: 8px 0 12px;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--lp-charcoal);
+  border-radius: 0;
+  transition: border-color .35s ease;
+}
+.lp-field textarea { min-height: 116px; resize: vertical; line-height: 1.8; }
+.lp-field input::placeholder, .lp-field textarea::placeholder { color: #b3abae; }
+.lp-field input:focus, .lp-field textarea:focus { outline: 0; border-color: var(--lp-rose-deep); }
+.lp-field.has-error input, .lp-field.has-error textarea { border-color: #b4606c; }
+.lp-field-error {
+  display: none;
+  font-size: 10.5px; color: #b4606c; margin-top: 8px; letter-spacing: .3px;
+}
+.lp-field.has-error .lp-field-error { display: block; }
+.lp-hp { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
+.lp-submit {
+  display: inline-flex; align-items: center; gap: 12px;
+  margin-top: 4px; padding: 13px 0;
+  border: 0; border-bottom: 1px solid var(--lp-rose-deep);
+  background: none;
+  font-size: 10.5px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--lp-charcoal); font-weight: 600;
+  transition: color .3s ease, gap .3s ease;
+}
+.lp-submit:hover { color: var(--lp-rose-deep); gap: 18px; }
+.lp-submit:disabled { opacity: .5; cursor: not-allowed; gap: 12px; }
+.lp-submit:focus-visible { outline: 2px solid var(--lp-rose-deep); outline-offset: 6px; }
+.lp-form-status {
+  display: none;
+  margin-top: 22px; padding-top: 20px;
+  border-top: 1px solid var(--lp-rose-soft);
+  font-size: 12.5px; line-height: 1.85; color: var(--lp-graphite);
+}
+.lp-form-status.is-shown { display: block; }
+.lp-form-status .lp-status-line { display: block; }
+.lp-form-status.is-error { color: #a7505c; }
+.lp-form-success {
+  display: none;
+  text-align: center;
+  padding: 70px 30px;
+}
+.lp-form-success.is-shown { display: block; animation: lpDetailIn .8s ease both; }
+.lp-form-success .lp-env-icon { margin: 0 auto 28px; display: block; }
+.lp-form-success .lp-body { max-width: 430px; margin: 0 auto; font-family: var(--serif); font-size: 17px; }
+.lp-skip { margin-top: 34px; }
+.lp-config-note {
+  margin-top: 26px; padding: 14px 18px;
+  border: 1px dashed var(--lp-rose); background: rgba(233,220,222,.25);
+  font-size: 11px; line-height: 1.8; color: var(--lp-graphite);
+}
+
+/* ---------- chapter 4 : the beginning ---------- */
+#lp-ending { text-align: center; align-items: center; min-height: 82vh; }
+#lp-ending .lp-display { max-width: 780px; }
+#lp-ending .lp-body { margin: 24px auto 0; text-align: center; font-family: var(--serif); font-size: 16px; }
+.lp-signature {
+  margin-top: 52px;
+  font-size: 10px; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--lp-charcoal);
+}
+.lp-ending-actions { display: flex; flex-wrap: wrap; gap: 34px; justify-content: center; align-items: center; margin-top: 26px; }
+.lp-copy {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: none; border: 0; padding: 6px 0;
+  font-size: 10px; letter-spacing: 2.4px; text-transform: uppercase;
+  color: var(--lp-graphite);
+  border-bottom: 1px solid transparent;
+  transition: color .3s ease, border-color .3s ease;
+}
+.lp-copy:hover { color: var(--lp-charcoal); border-color: var(--lp-graphite); }
+.lp-copy.copied { color: var(--lp-rose-deep); border-color: var(--lp-rose-deep); }
+.lp-copy-status {
+  display: inline-block; min-width: 190px;
+  font-size: 9.5px; letter-spacing: 2px; color: var(--lp-rose-deep);
+  opacity: 0; transition: opacity .3s ease;
+}
+.lp-copy-status.is-shown { opacity: 1; }
+.lp-endnote {
+  margin-top: 90px;
+  font-size: 9px; letter-spacing: 3.4px; text-transform: uppercase;
+  color: var(--lp-graphite); opacity: .6;
+}
+.lp-endnote span { display: block; }
+.lp-finale {
+  margin-top: 60px; padding-top: 30px;
+  border-top: 1px solid rgba(85,81,84,.14);
+  width: 100%;
+  display: flex; align-items: center; justify-content: center; gap: 18px;
+  font-family: var(--serif); font-style: italic;
+  font-size: 15px; color: var(--lp-rose-deep);
+}
+.lp-finale::before, .lp-finale::after {
+  content: ""; height: 1px; width: 46px; background: var(--lp-rose-soft);
+}
+
+@media(max-width:850px) {
+  .lp-note-wrap { grid-template-columns: 1fr; gap: 42px; }
+  .lp-paper { padding: 38px 30px 34px; }
+  .lp-detail { padding: 42px 34px; }
+}
+
+@media(max-width:650px) {
+  #last-page { padding: 0 7%; }
+  .lp-chapter { padding: 88px 0; min-height: 0; }
+  .lp-doors-grid { grid-template-columns: 1fr; gap: 18px; }
+  .lp-door { min-height: 0; padding: 24px; }
+  .lp-door-art { height: 140px; }
+  .lp-door-more { opacity: 1; transform: none; }
+  .lp-paper { padding: 30px 22px 28px; }
+  .lp-paper::before { width: 40px; height: 40px; }
+  .lp-detail { padding: 32px 24px; }
+  .lp-detail-actions { gap: 22px; }
+  .lp-ending-actions { flex-direction: column; gap: 18px; }
+  /* 移动端线条贴左侧边缘走，降低透明度但不消失，且不遮挡正文 */
+  .lp-thread { opacity: .45; }
+  .lp-thread path { stroke-width: .8; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  .lp-stagger > * { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .lp-detail.is-open, .lp-form-success.is-shown { animation: none !important; }
+  .lp-door, .lp-door-art svg, .lp-link .lp-arrow { transition: none !important; }
+  html { scroll-behavior: auto; }
 }
 </style>
 </head>
@@ -2149,7 +2634,7 @@ a.dock-item:hover .dock-icon {
     <a href="#experience" data-i18n="nav_exp">EXPERIENCE</a>
     <a href="#skills" data-i18n="nav_skills">SKILLS</a>
     <button type="button" class="lang-toggle" id="langToggle" onclick="toggleLang()">中文 / EN</button>
-    <a href="#contact" class="nav-contact" data-i18n="nav_contact">LET'S TALK ↗</a>
+    <a href="#lp-note" class="nav-contact" data-i18n="nav_contact">LET'S TALK ↗</a>
   </div>
   <button type="button" class="menu-btn" id="menuBtn" aria-label="Open navigation" data-i18n-aria="aria_menu">☰</button>
 </nav>
@@ -2175,7 +2660,6 @@ a.dock-item:hover .dock-icon {
   <div class="hero-visual reveal">
     <img src="assets/hero.jpg" alt="Liora creative portfolio"
       onerror="this.style.display='none'">
-    <div class="hero-caption" data-i18n="hero_caption">A VISUAL JOURNEY — 2026</div>
   </div>
 </section>
 
@@ -2222,9 +2706,8 @@ a.dock-item:hover .dock-icon {
     </div>
 
     <div class="about-visual reveal">
-      <div class="about-visual-inner">
-        <div class="big-letter">L.</div>
-        <p data-i18n="about_badge">CREATIVE MIND · OPEN PERSPECTIVE</p>
+      <div class="resume-frame">
+        <img src="assets/resume.jpg" alt="Resume" loading="lazy" data-zoom="assets/resume.jpg">
       </div>
       <div class="about-stamp" data-i18n="about_stamp">A little more than a resume.</div>
     </div>
@@ -2254,7 +2737,7 @@ a.dock-item:hover .dock-icon {
           <span data-i18n-html="w0_ph">Visual<br>Language.</span>
           <small data-i18n="w0_ph_sub">GRAPHIC DESIGN</small>
         </div>
-        <img src="assets/poster.jpg" alt="Poster design"
+        <img src="assets/poster.png" alt="Graphic design study cover"
           onerror="this.style.display='none'">
         <span class="work-number">01 / 06</span>
         <span class="work-arrow">↗</span>
@@ -2275,7 +2758,7 @@ a.dock-item:hover .dock-icon {
           <span data-i18n-html="w1_ph">Stories<br>That Connect.</span>
           <small data-i18n="w1_ph_sub">SOCIAL MEDIA</small>
         </div>
-        <img src="assets/xiumi.jpg" alt="Xiumi article"
+        <img src="assets/xiumi.png" alt="Editorial layout and photography cover"
           onerror="this.style.display='none'">
         <span class="work-number">02 / 06</span>
         <span class="work-arrow">↗</span>
@@ -2296,7 +2779,7 @@ a.dock-item:hover .dock-icon {
           <span data-i18n-html="w2_ph">Beyond<br>the Frame.</span>
           <small data-i18n="w2_ph_sub">VIDEO PRODUCTION</small>
         </div>
-        <img src="assets/video-cover.jpg" alt="Video production"
+        <img src="assets/video-cover.png" alt="Video editing cover"
           onerror="this.style.display='none'">
         <span class="work-number">03 / 06</span>
         <span class="work-arrow">↗</span>
@@ -2317,7 +2800,7 @@ a.dock-item:hover .dock-icon {
           <span data-i18n-html="w3_ph">Building<br>an Identity.</span>
           <small data-i18n="w3_ph_sub">DIGITAL BRANDING</small>
         </div>
-        <img src="assets/website.jpg" alt="Website design"
+        <img src="assets/website.png" alt="Website project cover"
           onerror="this.style.display='none'">
         <span class="work-number">04 / 06</span>
         <span class="work-arrow">↗</span>
@@ -2338,7 +2821,7 @@ a.dock-item:hover .dock-icon {
           <span data-i18n-html="w4_ph">Spaces<br>with Purpose.</span>
           <small data-i18n="w4_ph_sub">CONCEPT CAMPAIGN</small>
         </div>
-        <img src="assets/event.jpg" alt="Campus event"
+        <img src="assets/event.png" alt="Event planning and execution cover"
           onerror="this.style.display='none'">
         <span class="work-number">05 / 06</span>
         <span class="work-arrow">↗</span>
@@ -2359,7 +2842,7 @@ a.dock-item:hover .dock-icon {
           <span data-i18n-html="w5_ph">Data into<br>Insights.</span>
           <small data-i18n="w5_ph_sub">MARKET RESEARCH</small>
         </div>
-        <img src="assets/office.jpg" alt="Office tools"
+        <img src="assets/office.png" alt="Office productivity tools cover"
           onerror="this.style.display='none'">
         <span class="work-number">06 / 06</span>
         <span class="work-arrow">↗</span>
@@ -2415,6 +2898,10 @@ a.dock-item:hover .dock-icon {
           <dd data-i18n="e0_f6_v">CET-4 and CET-6 passed</dd>
         </div>
       </dl>
+
+      <div class="exp-cert">
+        <img src="assets/scholarship.jpg" alt="Scholarship certificate" loading="lazy">
+      </div>
     </div>
 
     <!-- 02 数字与创意探索 -->
@@ -2429,10 +2916,10 @@ a.dock-item:hover .dock-icon {
 
       <div class="exp-reserve">
         <div class="exp-slot">
-          <span data-i18n="e1_r1">CERTIFICATE TO BE ADDED</span>
+          <img src="assets/design-award.jpg" alt="Computer Design Competition certificate" loading="lazy">
         </div>
-        <div class="exp-slot">
-          <span data-i18n="e1_r2">DOCUMENTARY STILL TO BE ADDED</span>
+        <div class="exp-slot exp-slot-wide">
+          <img src="assets/documentary-still.jpg" alt="Documentary still" loading="lazy" data-zoom="assets/documentary-still.jpg">
         </div>
       </div>
 
@@ -2691,9 +3178,7 @@ a.dock-item:hover .dock-icon {
           <div class="mind-key-zh" data-i18n="m3_sub">跨领域思考</div>
         </div>
         <p class="mind-desc" data-i18n="m3_desc">
-          I bring my finance background together with digital tools and
-          creative expression — to read a problem from more than one angle
-          and find a workable way forward.
+          I read a problem from more than one angle and find a workable way forward.
         </p>
       </div>
 
@@ -2713,13 +3198,12 @@ a.dock-item:hover .dock-icon {
     <div class="block-head">
       <span class="block-letter">01</span>
       <h3 class="block-title" data-i18n="nm_title">Meet Me</h3>
-      <span class="block-sub" data-i18n="nm_sub">A SHORT INTRODUCTION IN ENGLISH</span>
+      <span class="block-sub" data-i18n="nm_sub">A SHORT SELF-INTRODUCTION</span>
       <span class="block-rule"></span>
     </div>
 
     <p class="note-desc" data-i18n="nm_desc">
-      A short video introduction in English — who I am, what I study,
-      and what I am looking for.
+      A short self-introduction video in English.
     </p>
 
     <div class="meet-frame">
@@ -2732,36 +3216,17 @@ a.dock-item:hover .dock-icon {
         </span>
         <span class="meet-pending" data-i18n="nm_video_pending">VIDEO TO BE ADDED</span>
         <span class="meet-hint" data-i18n="nm_video_hint">
-          The English self-introduction video will be placed here.
+          The self-introduction video will be placed here.
         </span>
       </div>
     </div>
-    <div class="meet-caption" data-i18n="nm_caption">ENGLISH SELF-INTRODUCTION</div>
+    <div class="meet-caption" data-i18n="nm_caption">SELF-INTRODUCTION VIDEO</div>
   </div>
 
-  <!-- 02 — EXPLORE MY WORLD -->
+  <!-- 02 — A LITTLE MESSAGE -->
   <div class="note-block reveal">
     <div class="block-head">
       <span class="block-letter">02</span>
-      <h3 class="block-title" data-i18n="ex_title">Explore My World</h3>
-      <span class="block-sub" data-i18n="ex_sub">FOUR SIDES OF ME</span>
-      <span class="block-rule"></span>
-    </div>
-
-    <p class="note-desc" data-i18n="ex_desc">
-      Pick a keyword to see a different side of me — and the projects behind it.
-    </p>
-
-    <div class="explore">
-      <div class="explore-list" id="exploreList"></div>
-      <div class="explore-panel" id="explorePanel"></div>
-    </div>
-  </div>
-
-  <!-- 03 — A LITTLE MESSAGE -->
-  <div class="note-block reveal">
-    <div class="block-head">
-      <span class="block-letter">03</span>
       <h3 class="block-title" data-i18n="lt_title">A Little Message</h3>
       <span class="block-sub" data-i18n="lt_sub">THANK YOU FOR READING</span>
       <span class="block-rule"></span>
@@ -2783,13 +3248,21 @@ a.dock-item:hover .dock-icon {
 
         <div class="letter-paper" id="letterPaper">
           <p data-i18n="lt_p1">
-            Thank you for taking the time to look through my work.
-            A portfolio only shows a small part of a person, so I
-            appreciate the attention you have given it.
+            I'm glad our paths have crossed here. Thank you for taking the time
+            to visit my website, and for your interest in my experiences and work.
           </p>
           <p data-i18n="lt_p2">
-            If anything here raised a question, or if you would like to
-            talk about an opportunity, I would be glad to hear from you.
+            This is a record of my learning, exploring and trying things along the way.
+            Every experience and every project has been a process of understanding
+            business, understanding the world, and getting to know myself better.
+          </p>
+          <p data-i18n="lt_p3">
+            If you have any questions about my experiences or work, please feel free
+            to contact me. Whether it's to talk further, share ideas, or explore
+            future opportunities to work together, I look forward to it.
+          </p>
+          <p data-i18n="lt_p4">
+            I hope to have the chance to meet you, and I look forward to the next chapter.
           </p>
           <p class="letter-sign" data-i18n="lt_sign">— Liora</p>
         </div>
@@ -2799,19 +3272,199 @@ a.dock-item:hover .dock-icon {
   </div>
 </section>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="section-label" data-i18n="contact_label">06 — GET IN TOUCH</div>
-  <h2 class="contact-title" data-i18n-html="contact_title">
-    Let's create<br>
-    something <em>meaningful.</em>
-  </h2>
-  <p class="contact-desc" data-i18n="contact_desc">
-    Open to opportunities, collaborations and new challenges.
-  </p>
-  <a class="contact-email" href="mailto:zhangjinyou11525@gmail.com">
-    zhangjinyou11525@gmail.com ↗
-  </a>
+<!-- ============================================================
+     THE LAST PAGE — interactive editorial ending
+     ============================================================ -->
+<section id="last-page" aria-label="The Last Page">
+
+  <!-- the pink thread: one path drawn across all chapters on scroll -->
+  <svg class="lp-thread" id="lpThread" preserveAspectRatio="none" aria-hidden="true">
+    <path id="lpThreadPath"></path>
+  </svg>
+
+  <!-- CHAPTER — PICK A DOOR (现在作为最后一页的第一幕) -->
+  <div class="lp-chapter" id="lp-doors">
+    <div class="lp-doors-head">
+      <div class="lp-eyebrow" data-i18n="lp02_kicker">A NEW PERSPECTIVE, A NEW CONNECTION.</div>
+      <h2 class="lp-display" style="font-size:clamp(34px,4.6vw,64px)" data-i18n="lp02_title">Where would you like to go?</h2>
+      <p class="lp-body" style="margin-top:20px">
+        <span data-i18n="lp02_sub1">Every visit starts with a different reason.</span>
+        <span data-i18n="lp02_sub2">Choose yours.</span>
+      </p>
+    </div>
+
+    <div class="lp-doors-grid" id="lpDoorsGrid">
+
+      <button type="button" class="lp-door" data-lp-door="0" aria-expanded="false">
+        <span class="lp-door-num">01</span>
+        <span class="lp-door-art" aria-hidden="true">
+          <!-- abstract architectural line art -->
+          <svg viewBox="0 0 240 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="52" y="30" width="136" height="128" stroke="#b99da3" stroke-width="1"/>
+            <path d="M52 30 L120 12 L188 30" stroke="#b99da3" stroke-width="1"/>
+            <path d="M96 158 V92 a24 24 0 0 1 48 0 V158" stroke="#d9bfc4" stroke-width="1.1"/>
+            <line x1="52" y1="62" x2="88" y2="62" stroke="#d9d4d3" stroke-width="1"/>
+            <line x1="152" y1="62" x2="188" y2="62" stroke="#d9d4d3" stroke-width="1"/>
+            <line x1="52" y1="94" x2="88" y2="94" stroke="#d9d4d3" stroke-width="1"/>
+            <line x1="152" y1="94" x2="188" y2="94" stroke="#d9d4d3" stroke-width="1"/>
+            <circle cx="120" cy="126" r="3" fill="#b99da3"/>
+          </svg>
+        </span>
+        <span class="lp-door-title" data-i18n="lp02_c1_title">BUSINESS</span>
+        <span class="lp-door-sub" data-i18n="lp02_c1_sub">New possibilities.</span>
+        <span class="lp-door-desc" data-i18n="lp02_c1_desc">For opportunities, collaborations and meaningful professional connections.</span>
+        <span class="lp-door-more"><span data-i18n="lp02_view">VIEW MORE</span><span aria-hidden="true">↗</span></span>
+      </button>
+
+      <button type="button" class="lp-door" data-lp-door="1" aria-expanded="false">
+        <span class="lp-door-num">02</span>
+        <span class="lp-door-art" aria-hidden="true">
+          <!-- abstract editorial geometry -->
+          <svg viewBox="0 0 240 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="34" y="24" width="172" height="132" stroke="#d9d4d3" stroke-width="1"/>
+            <circle cx="120" cy="90" r="46" stroke="#b99da3" stroke-width="1.1"/>
+            <circle cx="120" cy="90" r="28" stroke="#d9bfc4" stroke-width="1"/>
+            <path d="M34 128 C80 96 160 96 206 128" stroke="#b99da3" stroke-width="1"/>
+            <line x1="34" y1="46" x2="96" y2="46" stroke="#d9bfc4" stroke-width="3"/>
+            <line x1="34" y1="56" x2="78" y2="56" stroke="#d9d4d3" stroke-width="1"/>
+            <circle cx="176" cy="58" r="4" fill="#d9bfc4"/>
+            <circle cx="188" cy="70" r="2" fill="#d9d4d3"/>
+          </svg>
+        </span>
+        <span class="lp-door-title" data-i18n="lp02_c2_title">IDEAS</span>
+        <span class="lp-door-sub" data-i18n="lp02_c2_sub">A curious mind.</span>
+        <span class="lp-door-desc" data-i18n="lp02_c2_desc">For projects, creative work, and a genuine curiosity about how things are made.</span>
+        <span class="lp-door-more"><span data-i18n="lp02_view">VIEW MORE</span><span aria-hidden="true">↗</span></span>
+      </button>
+
+      <button type="button" class="lp-door" data-lp-door="2" aria-expanded="false">
+        <span class="lp-door-num">03</span>
+        <span class="lp-door-art" aria-hidden="true">
+          <!-- stationery / wax-seal line art -->
+          <svg viewBox="0 0 240 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="46" y="40" width="148" height="100" stroke="#b99da3" stroke-width="1"/>
+            <path d="M46 40 L120 92 L194 40" stroke="#d9bfc4" stroke-width="1"/>
+            <circle cx="120" cy="112" r="17" stroke="#b99da3" stroke-width="1"/>
+            <path d="M112 112 l6 6 l11 -13" stroke="#b99da3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="60" y1="60" x2="92" y2="60" stroke="#d9d4d3" stroke-width="1"/>
+            <line x1="60" y1="70" x2="84" y2="70" stroke="#d9d4d3" stroke-width="1"/>
+            <line x1="60" y1="122" x2="86" y2="122" stroke="#d9d4d3" stroke-width="1"/>
+          </svg>
+        </span>
+        <span class="lp-door-title" data-i18n="lp02_c3_title">JUST SAY HELLO</span>
+        <span class="lp-door-sub" data-i18n="lp02_c3_sub">Start with a little hello.</span>
+        <span class="lp-door-desc" data-i18n="lp02_c3_desc">For conversations, new perspectives, and unexpected connections.</span>
+        <span class="lp-door-more"><span data-i18n="lp02_view">VIEW MORE</span><span aria-hidden="true">↗</span></span>
+      </button>
+
+    </div>
+
+    <!-- chosen door content -->
+    <div class="lp-detail" id="lpDetail" aria-live="polite">
+      <div class="lp-eyebrow" id="lpDetailKicker"></div>
+      <h3 id="lpDetailTitle"></h3>
+      <p class="lp-body" id="lpDetailBody"></p>
+      <div class="lp-detail-actions">
+        <button type="button" class="lp-link" id="lpDetailAction">
+          <span id="lpDetailActionText"></span><span class="lp-arrow" aria-hidden="true">→</span>
+        </button>
+        <button type="button" class="lp-back" data-i18n="lp02_back" id="lpBack">BACK TO CHOICES</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 03 — LEAVE A LITTLE NOTE -->
+  <div class="lp-chapter" id="lp-note">
+    <div class="lp-note-wrap">
+      <div class="lp-note-intro">
+        <div class="lp-eyebrow" data-i18n="lp03_kicker">A LITTLE NOTE TO JINYOU.</div>
+        <h2 class="lp-display" style="font-size:clamp(38px,5vw,70px)" data-i18n="lp03_title">Dear Jinyou,</h2>
+        <p class="lp-body" style="margin-top:22px">
+          <span data-i18n="lp03_sub1">A thought, a question,</span>
+          <span data-i18n="lp03_sub2">or something you'd like to share.</span>
+        </p>
+        <button type="button" class="lp-link lp-skip" data-lp-goto="lp-ending">
+          <span data-i18n="lp03_skip">MAYBE LATER</span><span class="lp-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <div>
+        <form class="lp-paper" id="lpForm" novalidate>
+          <div class="lp-field" id="lpFieldName">
+            <label for="lpName"><span data-i18n="lp03_name">Name</span> <span class="lp-opt" data-i18n="lp03_optional">(optional)</span></label>
+            <input type="text" id="lpName" name="name" autocomplete="name" data-i18n-ph="lp03_name_ph" placeholder="Your name">
+          </div>
+          <div class="lp-field" id="lpFieldEmail">
+            <label for="lpEmail"><span data-i18n="lp03_email">Email</span> <span class="lp-opt" data-i18n="lp03_optional">(optional)</span></label>
+            <input type="email" id="lpEmail" name="email" autocomplete="email" data-i18n-ph="lp03_email_ph" placeholder="you@example.com">
+            <span class="lp-field-error" data-i18n="lp03_err_email">Please enter a valid email address.</span>
+          </div>
+          <div class="lp-field" id="lpFieldMessage">
+            <label for="lpMessage"><span data-i18n="lp03_message">Your message</span> <span class="lp-opt" data-i18n="lp03_required">*</span></label>
+            <textarea id="lpMessage" name="message" data-i18n-ph="lp03_message_ph" placeholder="Write something here…"></textarea>
+            <span class="lp-field-error" data-i18n="lp03_err_message">Please write a little something before sending.</span>
+          </div>
+          <!-- honeypot: hidden from real users, catches bots -->
+          <div class="lp-hp" aria-hidden="true">
+            <label for="lpWebsite">Website</label>
+            <input type="text" id="lpWebsite" name="_gotcha" tabindex="-1" autocomplete="off">
+          </div>
+          <button type="submit" class="lp-submit" id="lpSubmit">
+            <span data-i18n="lp03_send">SEND NOTE</span><span aria-hidden="true">↗</span>
+          </button>
+          <div class="lp-form-status" id="lpFormStatus" role="status" aria-live="polite"></div>
+          <div class="lp-config-note" id="lpConfigNote" data-i18n-html="lp03_config"></div>
+        </form>
+
+        <div class="lp-form-success" id="lpFormSuccess" role="status" aria-live="polite">
+          <svg class="lp-env-icon" width="54" height="42" viewBox="0 0 54 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="1" y="1" width="52" height="40" stroke="#b99da3" stroke-width="1"/>
+            <path d="M1 1 L27 23 L53 1" stroke="#b99da3" stroke-width="1"/>
+          </svg>
+          <p class="lp-body"><span data-i18n="lp03_ok1">Your words have found their way here.</span></p>
+          <p class="lp-body"><span data-i18n="lp03_ok2">Thank you for taking a moment to write.</span></p>
+          <p class="lp-body"><span data-i18n="lp03_ok3">Hope our paths cross again.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHAPTER 04 — THE BEGINNING -->
+  <div class="lp-chapter lp-stagger" id="lp-ending">
+    <div>
+      <div class="lp-eyebrow">
+        <span data-i18n="lp04_kicker">END OF THIS PAGE.</span>
+        <span data-i18n="lp04_kicker2">BEGINNING OF SOMETHING ELSE.</span>
+      </div>
+      <h2 class="lp-display">
+        <span data-i18n="lp04_title1">Maybe this is where</span>
+        <span data-i18n="lp04_title2"><em>our paths cross.</em></span>
+      </h2>
+    </div>
+    <p class="lp-body" data-i18n="lp04_sub">I'd love to hear from you.</p>
+    <div class="lp-signature">JINYOU ZHANG</div>
+    <div class="lp-ending-actions">
+      <button type="button" class="lp-link" id="lpGetInTouch">
+        <span data-i18n="lp04_cta">GET IN TOUCH</span><span class="lp-arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
+    <div style="margin-top:30px">
+      <button type="button" class="lp-copy" id="lpCopyEmail" title="Copy email">
+        <span id="lpEmailText"></span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <rect x="9" y="9" width="12" height="12" rx="1"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+      </button>
+      <span class="lp-copy-status" id="lpCopyStatus" role="status" aria-live="polite"></span>
+    </div>
+    <div class="lp-endnote">
+      <span data-i18n="lp04_end1">THANK YOU FOR STOPPING BY.</span>
+      <span data-i18n="lp04_end2">SEE YOU SOMEWHERE.</span>
+    </div>
+    <div class="lp-finale" data-i18n="lp04_finale">THE END — OR MAYBE NOT.</div>
+  </div>
+
 </section>
 
 <footer>
@@ -2851,15 +3504,6 @@ a.dock-item:hover .dock-icon {
 
     </div>
 
-    <!-- COVER -->
-    <div class="modal-cover">
-      <img id="modalImage" alt="Project cover" style="display:none">
-
-      <div class="modal-cover-caption" id="modalCoverCaption">
-        SELECTED WORKS · LIORA
-      </div>
-    </div>
-
     <!-- CATEGORY NAVIGATION -->
     <div class="modal-section-nav" id="modalSectionNav">
     </div>
@@ -2882,6 +3526,13 @@ a.dock-item:hover .dock-icon {
     </div>
 
   </div>
+</div>
+
+<!-- LONG-IMAGE LIGHTBOX -->
+<div class="image-lightbox" id="imageLightbox" aria-hidden="true">
+  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close image">×</button>
+  <img id="lightboxImage" src="" alt="">
+  <video id="lightboxVideo" controls playsinline style="display:none"></video>
 </div>
 
 <!-- FLOATING CONTACT DOCK -->
@@ -2965,7 +3616,7 @@ const translations = {
     hero_desc: "I'm Zhang Jinyou — you can also call me Liora — a Finance undergraduate. I like watching how things work, thinking them through, and turning an idea into something concrete with my own hands. From building a brand website and editing corporate videos to visual design and running events, what interests me most is how an idea actually gets made.",
     hero_btn_work: "EXPLORE MY WORK",
     hero_btn_about: "A LITTLE ABOUT ME",
-    hero_caption: "IDEAS, MOMENTS, AND EVERYTHING IN BETWEEN.",
+    hero_caption: "",
     about_label: "01 — THE PERSON BEHIND THE WORK",
     about_quote: "A curious mind.<br><em>A hands-on maker.</em>",
     about_p1: "My mind is almost always running. I have a lot of ideas about a lot of things, a lot of curiosity, and a lot I want to try. But more than the ideas themselves, what keeps pulling me in is how an idea gets presented and passed on to someone else.",
@@ -2986,9 +3637,9 @@ const translations = {
     works_count: "SELECTED PROJECTS — 06 / 06",
     w0_ph: "Visual<br>Language.", w0_ph_sub: "GRAPHIC DESIGN", w0_cat: "VISUAL DESIGN · CANVA", w0_title: "A Study in Visuals",
     w1_ph: "Stories<br>That Connect.", w1_ph_sub: "EDITORIAL & PHOTO", w1_cat: "CONTENT · LAYOUT & PHOTOGRAPHY", w1_title: "Editorial & Content",
-    w2_ph: "Beyond<br>the Frame.", w2_ph_sub: "VIDEO EDITING · JIANYING", w2_cat: "VIDEO EDITING · MULTI-FORMAT", w2_title: "Editing & Rhythm",
+    w2_ph: "Beyond<br>the Frame.", w2_ph_sub: "VIDEO EDITING · JIANYING", w2_cat: "VIDEO EDITING · MULTI-FORMAT", w2_title: "Video Editing",
     w3_ph: "A Live<br>Website.", w3_ph_sub: "DIGITAL PROJECT", w3_cat: "DIGITAL PROJECT · ELY BAGS", w3_title: "Digital Experience",
-    w4_ph: "On Stage<br>& On Site.", w4_ph_sub: "EVENT MANAGEMENT", w4_cat: "EVENT MANAGEMENT · CAMPUS", w4_title: "Two Events, Two Roles",
+    w4_ph: "On Stage<br>& On Site.", w4_ph_sub: "EVENT MANAGEMENT", w4_cat: "EVENT MANAGEMENT · CAMPUS", w4_title: "Event Planning & Execution",
     w5_ph: "Everyday<br>Tools.", w5_ph_sub: "OFFICE & DATA", w5_cat: "OFFICE & PRODUCTIVITY", w5_title: "Office Tools & Information Handling",
     exp_label: "03 — EXPERIENCE & BACKGROUND",
     exp_title: "Where I've <em>grown.</em>",
@@ -3018,7 +3669,7 @@ const translations = {
     e2_i3_t: "Music Festival", e2_i3_r: "ARTIST TEAM LIAISON",
     e2_i3_d: "The point of contact with the artist team — passing information between both sides and supporting the related on-site execution work.",
     e2_i4_t: "Three Rural Areas · Teaching Project", e2_i4_r: "ON-SITE PHOTOGRAPHY · MUSIC TEACHING",
-    e2_i4_d: "Photographed the teaching activities on site and supplied the images used in the campaign post. The post itself was completed by the team.",
+    e2_i4_d: "Handled on-site photography and music teaching for the teaching project, and supplied the images used in the campaign post.",
     e3_date: "2026",
     e3_title: "Internship",
     e3_sub: "ELY Bags · Website Building · Video Editing",
@@ -3060,15 +3711,15 @@ const translations = {
     m2_desc: "I communicate with different roles, align what each side needs, and keep tasks moving — inside a team and with external partners.",
     m3_title: "Think Across Disciplines",
     m3_sub: "跨领域思考",
-    m3_desc: "I bring my finance background together with digital tools and creative expression — to read a problem from more than one angle and find a workable way forward.",
+    m3_desc: "I read a problem from more than one angle and find a workable way forward.",
     note_label: "05 — A PERSONAL NOTE",
     note_title: "A personal <em>note.</em>",
     nm_title: "Meet Me",
-    nm_sub: "A SHORT INTRODUCTION IN ENGLISH",
-    nm_desc: "A short video introduction in English — who I am, what I study, and what I am looking for.",
+    nm_sub: "A SHORT SELF-INTRODUCTION",
+    nm_desc: "A short self-introduction video in English.",
     nm_video_pending: "VIDEO TO BE ADDED",
-    nm_video_hint: "The English self-introduction video will be placed here.",
-    nm_caption: "ENGLISH SELF-INTRODUCTION",
+    nm_video_hint: "The self-introduction video will be placed here.",
+    nm_caption: "SELF-INTRODUCTION VIDEO",
     ex_title: "Explore My World",
     ex_sub: "FOUR SIDES OF ME",
     ex_desc: "Pick a keyword to see a different side of me — and the projects behind it.",
@@ -3081,8 +3732,10 @@ const translations = {
     lt_sub: "THANK YOU FOR READING",
     lt_cta_open: "OPEN THE LETTER",
     lt_cta_close: "FOLD IT BACK",
-    lt_p1: "Thank you for taking the time to look through my work. A portfolio only shows a small part of a person, so I appreciate the attention you have given it.",
-    lt_p2: "If anything here raised a question, or if you would like to talk about an opportunity, I would be glad to hear from you.",
+    lt_p1: "I'm glad our paths have crossed here. Thank you for taking the time to visit my website, and for your interest in my experiences and work.",
+    lt_p2: "This is a record of my learning, exploring and trying things along the way. Every experience and every project has been a process of understanding business, understanding the world, and getting to know myself better.",
+    lt_p3: "If you have any questions about my experiences or work, please feel free to contact me. Whether it's to talk further, share ideas, or explore future opportunities to work together, I look forward to it.",
+    lt_p4: "I hope to have the chance to meet you, and I look forward to the next chapter.",
     lt_sign: "— Liora",
     aria_letter: "Open or close the thank-you letter",
     contact_label: "06 — GET IN TOUCH",
@@ -3106,7 +3759,59 @@ const translations = {
     aria_menu: "Open navigation",
     aria_close: "Close project",
     aria_dock: "Contact",
-    aria_dock_toggle: "Toggle contact panel"
+    aria_dock_toggle: "Toggle contact panel",
+    lp01_kicker: "THE LAST PAGE",
+    lp01_kicker2: "A LITTLE PINK MOMENT.",
+    lp01_title1: "You didn't come this far",
+    lp01_title2: "just to reach the end.",
+    lp01_line1: "Every experience leaves a trace.",
+    lp01_line2: "Every encounter opens a possibility.",
+    lp01_line3: "And every next chapter begins somewhere.",
+    lp01_cta: "OPEN THE NEXT CHAPTER",
+    lp02_kicker: "A NEW PERSPECTIVE, A NEW CONNECTION.",
+    lp02_title: "Where would you like to go?",
+    lp02_sub1: "Every visit starts with a different reason.",
+    lp02_sub2: "Choose yours.",
+    lp02_c1_title: "BUSINESS", lp02_c1_sub: "New possibilities.",
+    lp02_c1_desc: "For opportunities, collaborations and meaningful professional connections.",
+    lp02_c2_title: "IDEAS", lp02_c2_sub: "A curious mind.",
+    lp02_c2_desc: "For projects, creative work, and a genuine curiosity about how things are made.",
+    lp02_c3_title: "JUST SAY HELLO", lp02_c3_sub: "Start with a little hello.",
+    lp02_c3_desc: "For conversations, new perspectives, and unexpected connections.",
+    lp02_view: "VIEW MORE", lp02_back: "BACK TO CHOICES",
+    lp02_d1_kicker: "01 — BUSINESS", lp02_d1_title: "LET'S EXPLORE WHAT'S POSSIBLE.",
+    lp02_d1_body1: "I'm interested in the ideas, people and opportunities that bring business forward.",
+    lp02_d1_body2: "If you see a possibility for us to work together, I'd be glad to hear from you.",
+    lp02_d1_cta: "LET'S CONNECT",
+    lp02_d2_kicker: "02 — IDEAS", lp02_d2_title: "A LITTLE SPACE FOR IDEAS.",
+    lp02_d2_body1: "From international business to digital projects, I'm always curious about how things work, how markets evolve, and what comes next.",
+    lp02_d2_body2: "Take a look around, explore my work, and feel free to share your thoughts.",
+    lp02_d2_cta: "EXPLORE MY WORK",
+    lp02_d3_kicker: "03 — JUST SAY HELLO", lp02_d3_title: "NO PARTICULAR REASON NEEDED.",
+    lp02_d3_body1: "Sometimes, a good conversation is reason enough to start.",
+    lp02_d3_body2: "A thought, a question, or simply a little hello. I'd love to hear from you.",
+    lp02_d3_cta: "LEAVE A NOTE",
+    lp03_kicker: "A LITTLE NOTE TO JINYOU.", lp03_title: "Dear Jinyou,",
+    lp03_sub1: "A thought, a question,", lp03_sub2: "or something you'd like to share.",
+    lp03_skip: "MAYBE LATER",
+    lp03_name: "Name", lp03_email: "Email", lp03_message: "Your message",
+    lp03_optional: "(optional)", lp03_required: "*",
+    lp03_name_ph: "Your name", lp03_email_ph: "you@example.com", lp03_message_ph: "Write something here…",
+    lp03_err_email: "Please enter a valid email address.",
+    lp03_err_message: "Please write a little something before sending.",
+    lp03_send: "SEND NOTE", lp03_sending: "SENDING…",
+    lp03_err_network: "Something went wrong. Please try again, or email me directly.",
+    lp03_config: "Note: the note delivery service is not connected yet. Please fill in your Web3Forms access key in NOTE_FORM_CONFIG (see the script) to receive notes by email. Until then, submitting opens your email app with the message ready to send — nothing is sent automatically.",
+    lp03_ok1: "Your words have found their way here.",
+    lp03_ok2: "Thank you for taking a moment to write.",
+    lp03_ok3: "Hope our paths cross again.",
+    lp04_kicker: "END OF THIS PAGE.", lp04_kicker2: "BEGINNING OF SOMETHING ELSE.",
+    lp04_title1: "Maybe this is where", lp04_title2: "our paths cross.",
+    lp04_sub: "I'd love to hear from you.", lp04_cta: "GET IN TOUCH",
+    lp04_end1: "THANK YOU FOR STOPPING BY.", lp04_end2: "SEE YOU SOMEWHERE.",
+    lp04_finale: "THE END — OR MAYBE NOT.",
+    lp_copy_ok: "COPIED TO CLIPBOARD.", lp_copy_fail: "COPY FAILED — PLEASE SELECT MANUALLY.",
+    aria_note: "Leave a note"
   },
   zh: {
     title: "LIORA. — 个人作品集",
@@ -3123,7 +3828,7 @@ const translations = {
     hero_desc: "我是张锦优，也可以叫我Liora，是一名金融专业本科生。喜欢观察、构思，也喜欢亲手把想法变成具体的作品。从品牌网站搭建、企业视频剪辑，到视觉设计与活动执行，我始终对创意如何落地充满兴趣。",
     hero_btn_work: "看看我的作品",
     hero_btn_about: "关于我",
-    hero_caption: "想法、瞬间，以及其间的一切。",
+    hero_caption: "",
     about_label: "01 — 作品背后的人",
     about_quote: "保持好奇，<br><em>也认真创造。</em>",
     about_p1: "我的大脑时常处于高速运转阶段，关于世间万物我有很多想法很多好奇很多想要尝试的事情。但比起停留在想法本身，我也一直对如何呈现和传递一个想法充满兴趣。",
@@ -3144,9 +3849,9 @@ const translations = {
     works_count: "精选项目 — 06 / 06",
     w0_ph: "视觉<br>语言。", w0_ph_sub: "平面设计", w0_cat: "视觉设计 CANVA", w0_title: "视觉设计习作",
     w1_ph: "有温度的<br>故事。", w1_ph_sub: "排版与摄影", w1_cat: "内容 · 排版与摄影", w1_title: "图文编辑与内容",
-    w2_ph: "镜头之中<br>的故事。", w2_ph_sub: "视频剪辑-剪映", w2_cat: "视频剪辑 · 多类型", w2_title: "剪辑与节奏",
+    w2_ph: "镜头之中<br>的故事。", w2_ph_sub: "视频剪辑-剪映", w2_cat: "视频剪辑 · 多类型", w2_title: "视频剪辑",
     w3_ph: "一个真实<br>上线的网站。", w3_ph_sub: "数字项目", w3_cat: "数字项目 · ELY BAGS", w3_title: "数字项目落地",
-    w4_ph: "台前<br>与幕后。", w4_ph_sub: "活动组织", w4_cat: "活动组织 · 校园", w4_title: "两场活动，两种角色",
+    w4_ph: "台前<br>与幕后。", w4_ph_sub: "活动组织", w4_cat: "活动组织 · 校园", w4_title: "活动策划与执行",
     w5_ph: "日常<br>工具。", w5_ph_sub: "办公与数据", w5_cat: "办公工具应用", w5_title: "办公工具与信息处理",
     exp_label: "03 — 经历与背景",
     exp_title: "我成长的<br><em>轨迹。</em>",
@@ -3176,7 +3881,7 @@ const translations = {
     e2_i3_t: "音乐节", e2_i3_r: "艺人团队对接人",
     e2_i3_d: "作为与艺人团队沟通的窗口，在双方之间准确传递信息，并配合活动现场的相关执行工作。",
     e2_i4_t: "三下乡支教", e2_i4_r: "现场摄影 音乐教学",
-    e2_i4_d: "负责支教活动的现场摄影，并为宣传推送提供图片素材。推送内容本身由团队共同完成。",
+    e2_i4_d: "负责支教活动的现场摄影与音乐教学，并为宣传推送提供图片素材。",
     e3_date: "2026",
     e3_title: "实习经历",
     e3_sub: "ELY Bags · 网站搭建 · 视频剪辑",
@@ -3218,15 +3923,15 @@ const translations = {
     m2_desc: "与不同角色沟通信息、协调需求，在团队合作和外部对接中推动任务顺利进行。",
     m3_title: "Think Across Disciplines",
     m3_sub: "跨领域思考",
-    m3_desc: "把金融专业背景、数字工具和创意表达结合起来，从不同角度理解问题，并找到可执行的解决方式。",
+    m3_desc: "从不同角度理解问题，并找到可执行的解决方式。",
     note_label: "05 — 个人寄语",
     note_title: "一点个人<br><em>寄语。</em>",
     nm_title: "Meet Me",
-    nm_sub: "英文自我介绍",
-    nm_desc: "一段英文自我介绍视频——我是谁、学什么、想找什么样的机会。",
+    nm_sub: "自我介绍视频",
+    nm_desc: "一段简短的英语自我介绍视频。",
     nm_video_pending: "视频待添加",
-    nm_video_hint: "英文自我介绍视频将放在这里。",
-    nm_caption: "英文自我介绍",
+    nm_video_hint: "自我介绍视频将放在这里。",
+    nm_caption: "自我介绍视频",
     ex_title: "Explore My World",
     ex_sub: "我的四个侧面",
     ex_desc: "点击一个关键词，看看我的不同侧面，以及它背后的作品。",
@@ -3239,8 +3944,10 @@ const translations = {
     lt_sub: "感谢你读到这里",
     lt_cta_open: "打开这封信",
     lt_cta_close: "把信折回去",
-    lt_p1: "感谢你花时间看完这些作品。作品集只是一个人的一小部分，所以很珍惜你给到它的注意力。",
-    lt_p2: "如果这里有任何内容让你产生疑问，或者你想聊聊某个机会，我很乐意收到你的消息。",
+    lt_p1: "很高兴与你在这里相遇。感谢你愿意花时间浏览我的个人网站，也感谢你对我的经历与作品的关注。",
+    lt_p2: "这里记录了我一路以来的学习、探索与尝试。每一段经历、每一个项目，都是我认识商业、认识世界，也不断认识自己的过程。",
+    lt_p3: "如果你对我的经历或作品有任何疑问，欢迎随时与我联系。无论是进一步交流、分享想法，还是探讨未来的合作机会，我都非常期待。",
+    lt_p4: "期待有机会与你相识，也期待下一段新的故事。",
     lt_sign: "— Liora",
     aria_letter: "打开或收起感谢信",
     contact_label: "06 — 联系我",
@@ -3264,7 +3971,59 @@ const translations = {
     aria_menu: "打开导航",
     aria_close: "关闭项目",
     aria_dock: "联系方式",
-    aria_dock_toggle: "展开或收起联系方式"
+    aria_dock_toggle: "展开或收起联系方式",
+    lp01_kicker: "最后一页",
+    lp01_kicker2: "一点粉色的时刻。",
+    lp01_title1: "你不会走到这里",
+    lp01_title2: "只是为了抵达终点。",
+    lp01_line1: "每一段经历都会留下痕迹。",
+    lp01_line2: "每一次相遇都打开一种可能。",
+    lp01_line3: "而每一个新的章节，都始于某个地方。",
+    lp01_cta: "开启下一章",
+    lp02_kicker: "一种新的视角，一种新的连接。",
+    lp02_title: "你想往哪里走？",
+    lp02_sub1: "每一次到访，都始于不同的缘由。",
+    lp02_sub2: "选择属于你的那一个。",
+    lp02_c1_title: "商业合作", lp02_c1_sub: "新的可能。",
+    lp02_c1_desc: "关于机会、合作，以及有意义的职业连接。",
+    lp02_c2_title: "创意灵感", lp02_c2_sub: "一颗好奇的心。",
+    lp02_c2_desc: "关于项目、创作，以及对事物如何被创造出的真诚好奇。",
+    lp02_c3_title: "打个招呼", lp02_c3_sub: "从一句你好开始。",
+    lp02_c3_desc: "关于对话、新的视角，以及不期而遇的连接。",
+    lp02_view: "查看内容", lp02_back: "返回选择",
+    lp02_d1_kicker: "01 — 商业合作", lp02_d1_title: "让我们一起看看有什么可能。",
+    lp02_d1_body1: "我感兴趣的是那些推动商业向前的想法、人与机会。",
+    lp02_d1_body2: "如果你觉得我们有合作的可能，我很乐意收到你的消息。",
+    lp02_d1_cta: "联系我",
+    lp02_d2_kicker: "02 — 创意灵感", lp02_d2_title: "给想法留一点空间。",
+    lp02_d2_body1: "从国际商业到数字项目，我一直好奇事物如何运作、市场如何演变，以及接下来会发生什么。",
+    lp02_d2_body2: "四处看看，逛逛我的作品，也欢迎分享你的想法。",
+    lp02_d2_cta: "浏览我的作品",
+    lp02_d3_kicker: "03 — 打个招呼", lp02_d3_title: "不需要特别的理由。",
+    lp02_d3_body1: "有时候，一次愉快的交谈本身就是足够的理由。",
+    lp02_d3_body2: "一个想法、一个问题，或者只是一句简单的你好。我很乐意听到你的声音。",
+    lp02_d3_cta: "留下留言",
+    lp03_kicker: "给锦优的一张小纸条。", lp03_title: "亲爱的锦优，",
+    lp03_sub1: "一个想法、一个问题，", lp03_sub2: "或是任何想分享的事。",
+    lp03_skip: "下次再说",
+    lp03_name: "姓名", lp03_email: "邮箱", lp03_message: "你的留言",
+    lp03_optional: "（选填）", lp03_required: "*",
+    lp03_name_ph: "你的名字", lp03_email_ph: "you@example.com", lp03_message_ph: "在这里写下点什么…",
+    lp03_err_email: "请输入有效的邮箱地址。",
+    lp03_err_message: "发送前请先写点内容。",
+    lp03_send: "寄出留言", lp03_sending: "正在发送…",
+    lp03_err_network: "出了点问题，请重试，或直接给我发邮件。",
+    lp03_config: "说明：留言发送服务尚未接入。请在脚本的 NOTE_FORM_CONFIG 中填入你的 Web3Forms access key，即可通过邮件收取留言。在此之前，提交会打开你的邮件应用并预填好内容——不会自动发送任何东西。",
+    lp03_ok1: "你的文字已经抵达这里。",
+    lp03_ok2: "谢谢你花时间写下这些。",
+    lp03_ok3: "希望我们还会再相遇。",
+    lp04_kicker: "这一页到此为止。", lp04_kicker2: "也是另一段的开始。",
+    lp04_title1: "也许就在这里，", lp04_title2: "我们相遇。",
+    lp04_sub: "我很期待收到你的消息。", lp04_cta: "取得联系",
+    lp04_end1: "谢谢你在这里停留。", lp04_end2: "期待在某处再见。",
+    lp04_finale: "完 —— 或许并没有完。",
+    lp_copy_ok: "已复制到剪贴板。", lp_copy_fail: "复制失败——请手动选择复制。",
+    aria_note: "留下留言"
   }
 };
 
@@ -3282,7 +4041,7 @@ const projects = [
       description: "围绕视觉层级、字体搭配、色彩情绪与信息传达展开的海报设计合集，使用 Canva 完成，注重版面清晰度与整体一致性。",
       tags: ["Canva","平面设计","视觉传达"]
     },
-    image: "assets/poster.jpg"
+    image: "assets/poster.png"
   },
   {
     en: {
@@ -3297,68 +4056,68 @@ const projects = [
       description: "两个子项目呈现内容工作的两面：微信公众号的图文排版，以及三下乡支教活动的现场摄影。涵盖排版能力、信息层级梳理与视觉素材采集。",
       tags: ["秀米","微信公众号","现场摄影","内容创作"]
     },
-    image: "assets/xiumi.jpg"
+    image: "assets/xiumi.png"
   },
   {
     en: {
       category: "VIDEO EDITING · MULTI-FORMAT",
-      title: "Editing & Rhythm",
-      description: "A selection of video works spanning corporate promotion, event coverage, personal travel and beat-synced edits. Each piece was cut by me, with a focus on narrative rhythm, shot continuity and matching the format to the platform.",
+      title: "Video Editing",
+      description: "A selection of video works spanning corporate promotion, event coverage, an AI-assisted advertising promo and beat-synced edits. Each piece was cut by me, with a focus on narrative rhythm, shot continuity and matching the format to the platform.",
       tags: ["Video Editing","Beat Sync","Storytelling","16:9 & 9:16"]
     },
     zh: {
       category: "视频剪辑 · 多类型",
-      title: "剪辑与节奏",
-      description: "涵盖企业宣传、活动记录、个人游玩与卡点剪辑的视频作品合集，均由我独立完成剪辑，重点放在叙事节奏、镜头衔接，以及根据不同平台调整画幅与时长。",
+      title: "视频剪辑",
+      description: "涵盖企业宣传、活动记录、AI 辅助制作的广告宣传短片与卡点剪辑的视频作品合集，均由我独立完成剪辑，重点放在叙事节奏、镜头衔接，以及根据不同平台调整画幅与时长。",
       tags: ["视频剪辑","卡点","叙事节奏","横屏与竖屏"]
     },
-    image: "assets/video-cover.jpg"
+    image: "assets/video-cover.png"
   },
   {
     en: {
       category: "DIGITAL PROJECT · ELY BAGS",
       title: "Digital Experience",
-      description: "A complete commercial website built independently for ELY Bags — from page structure and page building to product presentation, content organisation and launch. What came out is not a set of mock-ups but a live site that overseas buyers actually use.",
+      description: "A complete commercial website built independently for ELY Bags — from page structure and page building to product presentation, content organisation and launch. I also built a personal workbench for myself to record daily life and organise work.",
       tags: ["Website Structure","Page Development","Product Presentation","Project Ownership"]
     },
     zh: {
       category: "数字项目 · ELY BAGS",
       title: "数字项目落地",
-      description: "为 ELY Bags 独立搭建的完整商业网站，从页面结构、页面搭建到产品展示、内容整理与上线。成品不是一组效果图，而是一个海外买家真实在用的线上网站。",
+      description: "为 ELY Bags 独立搭建的完整商业网站，从页面结构、页面搭建到产品展示、内容整理与上线。以及为自己搭建的个人工作台，意在记录日常及工作梳理。",
       tags: ["网站结构","页面搭建","产品展示","独立完成"]
     },
-    image: "assets/website.jpg",
+    image: "assets/website.png",
     link: "https://elybags.com/"
   },
   {
     en: {
       category: "EVENT MANAGEMENT · CAMPUS",
-      title: "Two Events, Two Roles",
-      description: "Two campus events, two different roles: overall lead of a college talent competition, and artist team liaison on a music festival. Both were about coordination, taking responsibility and getting things done on site.",
+      title: "Event Planning & Execution",
+      description: "",
       tags: ["Event Planning","Team Coordination","On-site Execution","Artist Liaison"]
     },
     zh: {
       category: "活动组织 · 校园",
-      title: "两场活动，两种角色",
-      description: "两场校园活动，两种不同的角色：学院才艺大赛的活动总负责人，以及音乐节的艺人团队对接人。两者都关乎协调、承担责任与把事情在现场真正落地。",
+      title: "活动策划与执行",
+      description: "",
       tags: ["活动筹备","团队协调","现场执行","艺人对接"]
     },
-    image: "assets/event.jpg"
+    image: "assets/event.png"
   },
   {
     en: {
       category: "OFFICE & PRODUCTIVITY",
       title: "Office & Productivity Tools",
-      description: "The everyday tools behind my study and work: PowerPoint for presenting, Excel for organising data, Word for documents. Shown through real examples rather than skill ratings.",
-      tags: ["PowerPoint","Excel","Word","Information Handling"]
+      description: "The everyday tools behind my study and work: PowerPoint for presenting, Excel for organising data, Word for documents and XMind for organising ideas.",
+      tags: ["PowerPoint","Excel","Word","XMind","Information Handling"]
     },
     zh: {
       category: "办公工具应用",
       title: "办公工具与信息处理",
-      description: "学习和工作中每天在用的工具：PowerPoint 做展示，Excel 整理数据，Word 处理文档。用真实作品来说明，而不是熟练度百分比。",
-      tags: ["PowerPoint","Excel","Word","信息处理"]
+      description: "学习和工作中每天在用的工具：PowerPoint 做展示，Excel 整理数据，Word 处理文档，XMind 梳理思路。",
+      tags: ["PowerPoint","Excel","Word","XMind","信息处理"]
     },
-    image: "assets/office.jpg"
+    image: "assets/office.png"
   }
 ];
 
@@ -3410,6 +4169,15 @@ function applyLang(lang) {
     if (dict[key] !== undefined) el.setAttribute("aria-label", dict[key]);
   });
 
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+    const key = el.getAttribute("data-i18n-ph");
+    if (dict[key] !== undefined) el.setAttribute("placeholder", dict[key]);
+  });
+
+  if (window.LastPage && typeof window.LastPage.onLangChange === "function") {
+    window.LastPage.onLangChange(currentLang, dict);
+  }
+
   renderContactDock();
   renderExplore();
   renderLetterCta();
@@ -3448,45 +4216,45 @@ const projectCollections = [
     en: [
       {
         title: "Furniture Brand Promotion",
-        desc: "Promotional visuals for a furniture manufacturer, built around product presentation and a clean commercial look. The aim is for the product to read clearly at a glance, with restrained colour and generous spacing.",
+        desc: "Promotional visuals for a furniture manufacturer, built around product presentation and a clean commercial look.",
         slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
       },
       {
         title: "Campus Event & Official Account Covers",
-        desc: "Posters for the university talent competition, plus cover designs for the school's WeChat Official Account. Both have to carry a lot of event information in a small frame, so the work centres on hierarchy, readability on a phone and a consistent visual system.",
-        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+        desc: "Cover designs for the school's WeChat Official Account.",
+        slots: [{ ratio: "2097/890", file: "assets/official-cover.jpg", zoom: true }]
       },
       {
-        title: "Idol Birthday & Fan Support Designs",
-        desc: "Birthday posters for an idol, and hand-held support banners designed and sold to fans. This is where I could work more freely with typography and colour mood, while designing for real print sizes and the way fans actually carry and share them.",
-        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+        title: "Birthday Posters & Album Design",
+        desc: "Birthday posters and album-related designs made around an idol theme.",
+        slots: [{ ratio: "3/4", file: "assets/birthday-poster.png", zoom: true }]
       },
       {
-        title: "JLL · Marketing Concept Visual",
-        desc: "A self-initiated promotional visual prepared for a JLL marketing interview, based on publicly available information about the company's recent business. Still in progress — one slot reserved.",
-        slots: [{ ratio: "4/3", file: "" }]
+        title: "Marketing Promotional Visual",
+        desc: "A promotional visual made with AI tools, exploring how to turn a marketing message into a clear, striking image.",
+        slots: [{ ratio: "4/5", file: "assets/marketing-promo.png", zoom: true }]
       }
     ],
     zh: [
       {
         title: "家具品牌宣传视觉",
-        desc: "为家具厂制作的宣传视觉，围绕产品呈现与干净的商业观感展开。目标是让产品在第一眼就能被看清，用克制的配色和留白突出主体。",
+        desc: "为家具厂制作的宣传视觉，围绕产品呈现与干净的商业观感展开。",
         slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
       },
       {
         title: "校园活动与公众号封面",
-        desc: "学院才艺大赛的宣传海报，以及学校公众号的封面设计。两者都要在有限画面里承载较多活动信息，因此重点放在信息层级、手机端可读性与统一的视觉风格上。",
-        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+        desc: "学校公众号的封面设计。",
+        slots: [{ ratio: "2097/890", file: "assets/official-cover.jpg", zoom: true }]
       },
       {
-        title: "偶像生日海报与应援手幅",
-        desc: "偶像生日海报，以及设计并售卖给粉丝的应援手幅。这一组在字体与色彩情绪上更自由，同时也要考虑实际的印刷尺寸，以及粉丝手持、分享时的呈现效果。",
-        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+        title: "生日海报与专辑设计",
+        desc: "围绕偶像主题创作的生日海报与专辑相关设计。",
+        slots: [{ ratio: "3/4", file: "assets/birthday-poster.png", zoom: true }]
       },
       {
-        title: "JLL 营销宣传图",
-        desc: "为 JLL marketing 岗位面试准备的自主宣传图，基于公开资料梳理其近期业务方向。目前仍在制作中，先预留一个位置。",
-        slots: [{ ratio: "4/3", file: "" }]
+        title: "营销宣传图（AI 制作）",
+        desc: "使用 AI 工具制作的营销宣传图，探索如何把营销信息转化为清晰、有冲击力的画面。",
+        slots: [{ ratio: "4/5", file: "assets/marketing-promo.png", zoom: true }]
       }
     ]
   },
@@ -3501,8 +4269,8 @@ const projectCollections = [
           ["project", "\"Zhiyuan Xida\" WeChat Official Account posts · University Volunteer Service Department"],
           ["role", "Xiumi layout & typesetting"]
         ],
-        desc: "Layout and typesetting for the department's WeChat Official Account posts. The work is about turning raw text and photos into an article that reads well on a phone: section rhythm, heading hierarchy, image placement and consistent styling.",
-        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+        desc: "Layout and typesetting for the department's WeChat Official Account posts. The work is about turning raw text and photos into an article that reads well on a phone: section rhythm, heading hierarchy, image placement and consistent styling. Click an image to view it at full length.",
+        slots: [{ ratio: "4/3", file: "assets/official-post-1.jpg", zoom: true }, { ratio: "4/3", file: "assets/official-post-2.jpg", zoom: true }]
       },
       {
         kicker: "Photography & Visual Documentation",
@@ -3512,8 +4280,8 @@ const projectCollections = [
           ["role", "On-site photography, image material"],
           ["team", "Post content produced collaboratively"]
         ],
-        desc: "I photographed the teaching-support activities on site and supplied the images used in the final post. Rather than filling this with screenshots of the finished article, the focus is on the original photographs — the part I produced myself.",
-        slots: [{ ratio: "16/9", file: "" }]
+        desc: "I photographed the teaching-support activities on site and supplied the images used in the final post.",
+        slots: [{ ratio: "4/3", file: "assets/teaching-project.jpg", zoom: true }]
       }
     ],
     zh: [
@@ -3524,8 +4292,8 @@ const projectCollections = [
           ["project", "校志工部《志愿西大》微信公众号推送"],
           ["role", "秀米图文排版"]
         ],
-        desc: "负责部门微信公众号推送的图文排版。核心是把原始文字和照片整理成在手机上读起来舒服的文章：段落节奏、标题层级、图片位置与统一的样式规范。",
-        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+        desc: "负责部门微信公众号推送的图文排版。核心是把原始文字和照片整理成在手机上读起来舒服的文章：段落节奏、标题层级、图片位置与统一的样式规范。点击图片可查看完整长图。",
+        slots: [{ ratio: "4/3", file: "assets/official-post-1.jpg", zoom: true }, { ratio: "4/3", file: "assets/official-post-2.jpg", zoom: true }]
       },
       {
         kicker: "现场记录与视觉素材采集",
@@ -3535,8 +4303,8 @@ const projectCollections = [
           ["role", "现场摄影、图片素材提供"],
           ["team", "共同完成推送内容制作"]
         ],
-        desc: "我在支教活动现场负责拍摄，并为最终推送提供图片素材。这里不放成篇的推送截图，重点放在我自己拍摄的原始照片上——这才是我独立完成的部分。",
-        slots: [{ ratio: "16/9", file: "" }]
+        desc: "我在支教活动现场负责拍摄，并为最终推送提供图片素材。",
+        slots: [{ ratio: "4/3", file: "assets/teaching-project.jpg", zoom: true }]
       }
     ]
   },
@@ -3547,44 +4315,44 @@ const projectCollections = [
       {
         title: "Corporate Promotional Video",
         desc: "A corporate promotional video cut for ELY Bags. I handled the edit itself: selecting shots, building a narrative line from factory footage to finished product, pacing the cut and placing on-screen text.",
-        videos: [{ ratio: "16/9", file: "" }]
+        videos: [{ ratio: "16/9", file: "assets/elybags-promo.mp4" }]
       },
       {
         title: "DJI Event · A Hundred Yuan in Xi'an",
-        desc: "An event video for a DJI campaign. Event footage can't be planned in advance, so the edit is about finding a thread in the material and keeping the pace tight enough for social platforms.",
-        videos: [{ ratio: "16/9", file: "" }]
+        desc: "A video for a DJI event.",
+        videos: [{ ratio: "16/9", file: "assets/dji-event.mp4" }]
       },
       {
-        title: "Personal Travel Video",
-        desc: "A travel video I shot and cut for myself. No brief and no client — just a chance to practise mood, music sync and transitions on my own footage.",
-        videos: [{ ratio: "16/9", file: "" }]
+        title: "Advertising Promo Short",
+        desc: "An advertising promo short co-created with ChatGPT and Muse, from concept and script to visuals and final edit — an exploration of how AI tools can support the whole production workflow.",
+        videos: [{ ratio: "16/9", file: "assets/ai-ad.mp4" }]
       },
       {
-        title: "Idol Beat-Sync Edits",
-        desc: "Beat-synced edits cut to the rhythm of the music. Two vertical pieces, the format short-video platforms use. This set is almost entirely about timing: every cut lands on the beat.",
-        videos: [{ ratio: "9/16", file: "" }, { ratio: "9/16", file: "" }]
+        title: "Beat-Sync Editing",
+        desc: "Beat-synced edits cut entirely by hand in CapCut — every cut placed manually on the beat, with no automated beat-detection or one-click templates.",
+        videos: [{ ratio: "9/16", file: "assets/beat-portrait.mp4" }, { ratio: "16/9", file: "assets/beat-landscape.mp4" }]
       }
     ],
     zh: [
       {
         title: "企业宣传视频",
         desc: "为 ELY Bags 剪辑的企业宣传视频。我负责剪辑本身：筛选镜头、把工厂画面到成品的线索串成叙事、把握整体节奏，并安排字幕与文字信息。",
-        videos: [{ ratio: "16/9", file: "" }]
+        videos: [{ ratio: "16/9", file: "assets/elybags-promo.mp4" }]
       },
       {
         title: "大疆活动 · 百元寻西安",
-        desc: "大疆活动的视频。现场素材无法提前设计，剪辑的重点是在素材里找到一条线索，并把节奏压到适合社交平台传播的密度。",
-        videos: [{ ratio: "16/9", file: "" }]
+        desc: "大疆活动视频。",
+        videos: [{ ratio: "16/9", file: "assets/dji-event.mp4" }]
       },
       {
-        title: "个人游玩视频",
-        desc: "自己拍摄并剪辑的游玩视频。没有需求也没有客户，纯粹用来练手：在自己的素材上尝试情绪、音乐卡点和转场。",
-        videos: [{ ratio: "16/9", file: "" }]
+        title: "广告宣传短片",
+        desc: "一支由 ChatGPT 与 Muse 联合制作的广告宣传短片——从创意构思到画面生成，借助 AI 工具协作完成，再用剪辑串联成片。",
+        videos: [{ ratio: "16/9", file: "assets/ai-ad.mp4" }]
       },
       {
-        title: "偶像卡点视频",
-        desc: "跟着音乐节奏剪的卡点视频，两条竖屏作品，对应短视频平台的常用画幅。这组几乎全靠时间点：每一刀都要落在节拍上。",
-        videos: [{ ratio: "9/16", file: "" }, { ratio: "9/16", file: "" }]
+        title: "卡点剪辑",
+        desc: "完全使用剪映手工完成的卡点剪辑，不依赖自动卡点功能，每一处剪辑点都手动对齐音乐节拍。",
+        videos: [{ ratio: "9/16", file: "assets/beat-portrait.mp4" }, { ratio: "16/9", file: "assets/beat-landscape.mp4" }]
       }
     ]
   },
@@ -3595,13 +4363,14 @@ const projectCollections = [
       {
         kicker: "01 · Structure",
         title: "Website Structure",
-        desc: "Before building anything, I worked out what the site had to do and how the pages connect. The audience is overseas B2B buyers, so the structure is organised around what a buyer needs to check before sending an inquiry.",
+        link: { label: "elybags.com", url: "https://elybags.com/" }, linkTop: true,
+        desc: "",
         points: [
           ["Overall page structure", "Home, About, OEM & ODM Service, Why Choose Us, eight product category pages and Contact — each page carries one clear job."],
           ["Navigation", "A single top navigation covers the main sections, so a visitor can reach any product category or the contact page from anywhere on the site."],
           ["Page roles", "Home carries the first impression, category pages handle browsing, service pages answer capability questions, and Contact turns interest into an inquiry."]
         ],
-        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+        slots: [{ ratio: "4/3", file: "assets/site-01-home.jpg", zoom: true }, { ratio: "4/3", file: "assets/site-01-inquiry.jpg", zoom: true }]
       },
       {
         kicker: "02 · Development",
@@ -3612,7 +4381,7 @@ const projectCollections = [
           ["Product category pages", "Cosmetic bags, wallets, shopping bags, waist bags, cooler bags, backpacks, shoulder bags and travel bags — each with its own selling points and quote entry."],
           ["Service & company pages", "OEM & ODM Service, Why Choose Us, About and Contact, including the inquiry form and the factory location."]
         ],
-        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+        slots: [{ ratio: "4/3", file: "assets/site-02-catalogue.jpg", zoom: true }, { ratio: "4/3", file: "assets/site-02-categories.jpg", zoom: true }]
       },
       {
         kicker: "03 · Presentation",
@@ -3623,31 +4392,37 @@ const projectCollections = [
           ["Detail page effect", "Category pages follow the same rhythm — headline, selling points, applications — which keeps the reading experience predictable."],
           ["Visual consistency", "One type scale, one colour palette and one spacing system across the whole site, so every page reads as the same brand."]
         ],
-        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+        slots: [{ ratio: "4/3", file: "assets/site-03-detail.jpg", zoom: true }, { ratio: "4/3", file: "assets/website-detail.jpg", zoom: true }]
       },
       {
-        kicker: "04 · Ownership",
-        title: "Project Ownership",
+        kicker: "04 · Personal Project",
+        title: "Personal Workbench Design",
         meta: [
-          ["project", "ELY Bags official website"],
-          ["role", "Page structure, page building, content organisation and launch — completed independently"]
+          ["project", "Liora's Workbench"],
+          ["role", "Independently designed and built"]
         ],
-        desc: "This is a real commercial site, not a mock-up. It is live, indexed and used by the company to receive inquiries from overseas buyers. The link below goes straight to it.",
-        link: { label: "elybags.com", url: "https://elybags.com/" },
-        slots: [{ ratio: "16/9", file: "" }]
+        desc: "A personal workbench built for everyday use — a multifunctional, customisable space that brings together daily check-ins, planning, language learning, goal and habit tracking, diary, memories and more. Modules can be added and rearranged freely, so the whole setup can be tailored to how I actually work and live.",
+        points: [
+          ["Customisable modules", "Sections can be added, renamed and rearranged — the workbench grows with my needs rather than fixing me into a preset structure."],
+          ["Everyday functions", "Daily check-in, to-do list, language learning, goals and weight tracking, growth and travel memories, diary and more, all in one place."],
+          ["Private by design", "A personal space for my own notes and data, with a soft, minimal look I can keep adjusting over time."]
+        ],
+        link: { label: "Open the workbench", url: "https://liora-workbench-42964.app.workbuddy.host/?sharecode" },
+        slots: [{ ratio: "1440/960", file: "assets/workbench.jpg", zoom: true }]
       }
     ],
     zh: [
       {
         kicker: "01 · 结构",
         title: "网站结构",
-        desc: "在动手搭建之前，先理清这个网站要解决什么问题、页面之间怎么连接。受众是海外 B2B 采购方，所以结构是围绕「买家在下询盘之前需要确认什么」来组织的。",
+        link: { label: "elybags.com", url: "https://elybags.com/" }, linkTop: true,
+        desc: "",
         points: [
           ["整体页面结构", "首页、关于我们、OEM & ODM 服务、为什么选择我们、八个产品分类页与联系我们——每个页面只承担一件事。"],
           ["导航关系", "顶部主导航覆盖主要板块，访客在站内任何位置都能到达任一产品分类或联系页面。"],
           ["页面功能", "首页负责第一印象，分类页负责产品浏览，服务页回答能力问题，联系页把意向转成询盘。"]
         ],
-        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+        slots: [{ ratio: "4/3", file: "assets/site-01-home.jpg", zoom: true }, { ratio: "4/3", file: "assets/site-01-inquiry.jpg", zoom: true }]
       },
       {
         kicker: "02 · 搭建",
@@ -3658,7 +4433,7 @@ const projectCollections = [
           ["产品展示页面", "化妆包、钱包、购物袋、腰包、保温包、双肩包、单肩包、旅行包——每个分类都有自己的卖点与询价入口。"],
           ["服务与企业页面", "OEM & ODM 服务、为什么选择我们、关于我们与联系我们，包含询盘表单与工厂位置。"]
         ],
-        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+        slots: [{ ratio: "4/3", file: "assets/site-02-catalogue.jpg", zoom: true }, { ratio: "4/3", file: "assets/site-02-categories.jpg", zoom: true }]
       },
       {
         kicker: "03 · 呈现",
@@ -3669,18 +4444,23 @@ const projectCollections = [
           ["详情页展示效果", "各分类页遵循同一套节奏——标题、卖点、适用场景——让阅读体验保持可预期。"],
           ["整体视觉一致性", "全站统一一套字号层级、配色与间距规范，每个页面看起来都属于同一个品牌。"]
         ],
-        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+        slots: [{ ratio: "4/3", file: "assets/site-03-detail.jpg", zoom: true }, { ratio: "4/3", file: "assets/website-detail.jpg", zoom: true }]
       },
       {
-        kicker: "04 · 独立完成",
-        title: "项目独立完成",
+        kicker: "04 · 个人项目",
+        title: "个人工作台设计",
         meta: [
-          ["project", "ELY Bags 品牌官网"],
-          ["role", "页面结构规划、页面搭建、内容整理与上线——独立完成"]
+          ["project", "Liora's Workbench"],
+          ["role", "自主设计与搭建"]
         ],
-        desc: "这是一个真实运行的商业网站，不是效果图。它已经上线并被搜索引擎收录，公司也在用它接收海外买家的询盘。下方链接可直接访问。",
-        link: { label: "elybags.com", url: "https://elybags.com/" },
-        slots: [{ ratio: "16/9", file: "" }]
+        desc: "一个为自己日常使用搭建的个人工作台，多功能、可自定义：把每日打卡、计划待办、语言学习、目标与体重记录、日记、成长与旅行回忆等内容整合在同一个空间里。各个模块可以自由添加、改名和排序，让整个工作台真正贴合自己的使用习惯，而不是被固定模板限制。",
+        points: [
+          ["可自定义模块", "栏目可以自由添加、改名与排序，工作台随着需求生长，而不是把人固定在预设结构里。"],
+          ["日常功能整合", "每日打卡、待办清单、语言学习、目标与体重记录、成长与旅行回忆、日记等，都集中在一个地方。"],
+          ["私人空间", "一个属于自己的记录空间，收纳个人的笔记与数据；界面保留柔和极简的风格，可以持续调整。"]
+        ],
+        link: { label: "打开工作台", url: "https://liora-workbench-42964.app.workbuddy.host/?sharecode" },
+        slots: [{ ratio: "1440/960", file: "assets/workbench.jpg", zoom: true }]
       }
     ]
   },
@@ -3689,20 +4469,20 @@ const projectCollections = [
   {
     en: [
       {
-        kicker: "01 · Event Lead",
+        kicker: "01 · One of the Event Leads",
         title: "College Talent Competition",
         meta: [
           ["project", "College Talent Competition"],
-          ["role", "Overall event lead"]
+          ["role", "One of the event leads"]
         ],
-        desc: "I was responsible for the event as a whole, from the first planning meeting to the last item on stage. The role meant keeping a lot of moving parts pointing in the same direction.",
+        desc: "",
         points: [
           ["Before the event", "Overall planning and coordination — schedule, programme, venue arrangement and task breakdown."],
           ["During the event", "Running each segment on site, keeping the programme on time and handling whatever came up in the moment."],
           ["Team coordination", "Coordinating everyone involved — performers, hosts, volunteers and supporting staff — so information reached the right person."],
           ["Outcome", "The final on-site result and the event records that came out of it."]
         ],
-        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+        slots: [{ ratio: "4/3", file: "assets/talent-show-1.jpg", zoom: true }, { ratio: "4/3", file: "assets/talent-show-2.jpg", zoom: true }]
       },
       {
         kicker: "02 · Artist Liaison",
@@ -3717,26 +4497,25 @@ const projectCollections = [
           ["Information coordination", "Passing information between both sides accurately, and making sure changes reached everyone affected."],
           ["On-site support", "Supporting the related on-site execution work during the event."]
         ],
-        note: "To be precise about the scope: this was a liaison role inside the organising team — not artist management, and not the overall lead of the festival.",
-        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+        slots: [{ ratio: "4/3", file: "assets/music-festival-1.jpg", zoom: true }, { ratio: "4/3", file: "assets/music-festival-2.jpg", zoom: true }]
       }
     ],
     zh: [
       {
-        kicker: "01 · 活动总负责",
+        kicker: "01 · 活动负责人之一",
         title: "学院才艺大赛",
         meta: [
           ["project", "学院才艺大赛"],
-          ["role", "活动总负责人"]
+          ["role", "负责人之一"]
         ],
-        desc: "从第一次筹备会到舞台上最后一个节目，整场活动由我负责。这个角色要做的，是让很多同时在动的环节始终朝同一个方向走。",
+        desc: "",
         points: [
           ["活动前期", "整体筹备与组织协调——流程安排、节目单、场地与任务拆解。"],
           ["活动过程中", "各环节统筹与现场执行，把控进度，处理现场临时出现的问题。"],
           ["团队协作", "协调参与活动的相关人员——参演同学、主持人、志愿者与协助人员，让信息传到对的人手上。"],
           ["活动成果", "最终现场效果与活动记录。"]
         ],
-        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+        slots: [{ ratio: "4/3", file: "assets/talent-show-1.jpg", zoom: true }, { ratio: "4/3", file: "assets/talent-show-2.jpg", zoom: true }]
       },
       {
         kicker: "02 · 艺人对接",
@@ -3751,8 +4530,7 @@ const projectCollections = [
           ["信息协调", "准确地在双方之间传递信息，确保变动及时同步到所有相关的人。"],
           ["现场执行", "配合活动现场的相关执行工作。"]
         ],
-        note: "关于范围的说明：这是主办团队内部的对接角色，不是艺人经纪，也不是音乐节总负责人。",
-        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+        slots: [{ ratio: "4/3", file: "assets/music-festival-1.jpg", zoom: true }, { ratio: "4/3", file: "assets/music-festival-2.jpg", zoom: true }]
       }
     ]
   },
@@ -3763,24 +4541,24 @@ const projectCollections = [
       {
         kicker: "01 · Microsoft PowerPoint",
         title: "Presentation Design",
-        desc: "Slides I actually made for courses, presentations and project reports.",
+        desc: "Slides I actually made for a course, presentation or project report — building the structure, content and visual layout page by page.",
         points: [
           ["Slide production", "Building slides from an outline, with consistent layouts, type scale and spacing."],
           ["Information structure", "Turning scattered material into a logical sequence, so the audience can follow the argument."],
           ["Layout and visuals", "Arranging text, images and charts so the main point of each slide is obvious at a glance."]
         ],
-        slots: [{ ratio: "16/9", file: "" }, { ratio: "16/9", file: "" }, { ratio: "16/9", file: "" }]
+        slots: [{ ratio: "1179/1331", file: "assets/ppt-1.jpg", zoom: true }, { ratio: "1179/1319", file: "assets/ppt-2.jpg", zoom: true }]
       },
       {
         kicker: "02 · Microsoft Excel",
         title: "Spreadsheet & Data Organization",
-        desc: "The spreadsheets I use to keep data clean and usable — mostly for coursework, lists and straightforward analysis.",
+        desc: "An Excel-based analysis of historical closing prices for five A-share listed companies from 2018 to 2020. I used Excel for data cleaning, calculation and visualisation — comparing standardised price trends to evaluate how each stock performed, and building a daily-return correlation matrix to explore how the stocks move in relation to one another.",
         points: [
-          ["Tables and data cleaning", "Structuring raw data into tables with consistent fields, so it can be filtered and reused."],
-          ["Functions and formulas", "Common functions for lookup, conditional totals and basic calculations."],
-          ["Sorting, filtering and charts", "Sorting and filtering to find what matters, and basic charts to show the result."]
+          ["Data cleaning & organisation", "Turning the raw closing prices of five A-share stocks (2018–2020) into a clean, consistent dataset."],
+          ["Standardised comparison", "Normalising price trends so the market performance of different stocks can be compared on the same scale."],
+          ["Correlation analysis", "Building a daily-return correlation matrix to explore how the stocks move together and how they relate to one another."]
         ],
-        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+        slots: [{ ratio: "2222/1142", file: "assets/excel-stock-trend.jpg", zoom: true }, { ratio: "2360/1640", file: "assets/excel-correlation.png", zoom: true }]
       },
       {
         kicker: "03 · Microsoft Word",
@@ -3791,32 +4569,42 @@ const projectCollections = [
           ["Reports and written material", "Organising reports, assignments and other written documents."],
           ["Page standardisation", "Keeping fonts, spacing and margins consistent across a whole document."]
         ],
-        note: "These are tools I use regularly in study and work. What is shown here reflects my actual level — no skill ratings or proficiency labels.",
-        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+        slots: [{ ratio: "1179/1485", file: "assets/word-1.jpg", zoom: true }, { ratio: "1179/1395", file: "assets/word-2.jpg", zoom: true }]
+      },
+      {
+        kicker: "04 · XMind",
+        title: "Mind Mapping",
+        desc: "Mind maps built in XMind to organise ideas and lay out the structure of a topic — used for brainstorming, project planning and sorting out information.",
+        points: [
+          ["Idea organisation", "Starting from a central topic and branching out into related ideas, so the whole picture is visible at a glance."],
+          ["Structure and hierarchy", "Sorting scattered information into clear levels and groups, with main lines and sub-points."],
+          ["Planning and review", "Using the map to plan tasks and review how the parts connect before turning ideas into slides or documents."]
+        ],
+        slots: [{ ratio: "4/3", file: "assets/xmind-mindmap.jpg", zoom: true }]
       }
     ],
     zh: [
       {
         kicker: "01 · Microsoft PowerPoint",
         title: "演示文稿制作",
-        desc: "在课程、展示与项目汇报中实际制作的幻灯片。",
+        desc: "在课程、展示或项目汇报中实际制作的幻灯片，逐页搭建结构、组织内容并安排视觉版式。",
         points: [
           ["PPT 页面制作", "从大纲出发搭建页面，保持版式、字号层级与间距的一致。"],
           ["信息整理与逻辑呈现", "把零散材料整理成有逻辑的顺序，让听众能跟上你想说的重点。"],
           ["图文排版与视觉表达", "安排文字、图片与图表的位置，让每一页的主信息一眼可见。"]
         ],
-        slots: [{ ratio: "16/9", file: "" }, { ratio: "16/9", file: "" }, { ratio: "16/9", file: "" }]
+        slots: [{ ratio: "1179/1331", file: "assets/ppt-1.jpg", zoom: true }, { ratio: "1179/1319", file: "assets/ppt-2.jpg", zoom: true }]
       },
       {
         kicker: "02 · Microsoft Excel",
         title: "表格与数据整理",
-        desc: "我用来把数据整理干净、变得可用的表格——主要用于课程作业、名单与基础分析。",
+        desc: "基于 2018—2020 年五只 A 股上市公司的历史收盘价数据，运用 Excel 进行数据清洗、计算与可视化分析。通过标准化股价走势对比，分析不同股票的市场表现，并利用每日收益率相关系数矩阵，探索股票之间的联动关系与相关性。",
         points: [
-          ["表格制作与数据整理", "把原始数据规范成字段一致的表格，便于后续筛选与复用。"],
-          ["常用函数与公式", "查找、条件汇总与基础计算等常用函数。"],
-          ["数据筛选、分类和基础图表", "通过排序与筛选找到关键信息，并用基础图表把结果显示出来。"]
+          ["数据清洗与整理", "把五只 A 股 2018—2020 年的原始收盘价整理成干净、规范的数据表。"],
+          ["标准化走势对比", "将股价走势归一化，让不同股票的市场表现能在同一尺度下比较。"],
+          ["相关性分析", "利用每日收益率相关系数矩阵，探索股票之间的联动关系与相关性。"]
         ],
-        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+        slots: [{ ratio: "2222/1142", file: "assets/excel-stock-trend.jpg", zoom: true }, { ratio: "2360/1640", file: "assets/excel-correlation.png", zoom: true }]
       },
       {
         kicker: "03 · Microsoft Word",
@@ -3827,8 +4615,18 @@ const projectCollections = [
           ["报告、作业及文字材料整理", "整理报告、作业与其他文字类文档。"],
           ["页面格式规范化", "让整份文档的字体、间距与页边距保持统一。"]
         ],
-        note: "这些是我在学习和工作中日常使用的工具。这里展示的是实际水平，不标注熟练度或等级。",
-        slots: [{ ratio: "4/3", file: "" }, { ratio: "4/3", file: "" }]
+        slots: [{ ratio: "1179/1485", file: "assets/word-1.jpg", zoom: true }, { ratio: "1179/1395", file: "assets/word-2.jpg", zoom: true }]
+      },
+      {
+        kicker: "04 · XMind",
+        title: "思维导图",
+        desc: "使用 XMind 绘制的思维导图，用来梳理想法、呈现一个主题的结构——常用于头脑风暴、项目规划与信息整理。",
+        points: [
+          ["想法整理", "从一个中心主题出发向外发散，把相关想法组织起来，让整体结构一眼可见。"],
+          ["层级与结构", "把零散信息整理成清晰的层级与分组，区分主线和分支要点。"],
+          ["规划与复盘", "用导图规划任务、检查各部分之间的关系，再进一步转化成幻灯片或文档。"]
+        ],
+        slots: [{ ratio: "4/3", file: "assets/xmind-mindmap.jpg", zoom: true }]
       }
     ]
   }
@@ -3841,13 +4639,23 @@ function renderSlot(slot, kind, dict) {
 
   const isVideo = kind === "video";
   const ratio = slot.ratio || (isVideo ? "16/9" : "4/3");
-  const cls = isVideo ? "modal-slot is-video" : "modal-slot";
+  // 竖屏比例（如 9/16）：高度大于宽度；横屏（如 16/9）：宽度大于高度。
+  // 用这个方向 class 让 cols-2 布局能给横屏更多宽度、竖屏保持窄条。
+  const portrait = (() => {
+    const m = String(ratio).match(/(\d+)\s*\/\s*(\d+)/);
+    return m ? Number(m[1]) < Number(m[2]) : false;
+  })();
+  const orientation = isVideo ? (portrait ? " is-portrait" : " is-landscape") : "";
+  const cls = (isVideo ? "modal-slot is-video" : "modal-slot") + orientation;
   const pending = isVideo ? dict.slot_video_pending : dict.slot_image_pending;
 
   if (slot.file) {
+    const zoom = (!isVideo && slot.zoom) ? ` data-zoom="${slot.file}"` : "";
+    const fit = (!isVideo && slot.fit === "contain") ? ` style="object-fit:contain"` : "";
     const media = isVideo
-      ? `<video src="${slot.file}" controls playsinline preload="metadata"></video>`
-      : `<img src="${slot.file}" alt="" loading="lazy">`;
+      ? `<video src="${slot.file}" controls playsinline preload="metadata"></video>
+         <button type="button" class="video-zoom-btn" data-video-zoom="${slot.file}" aria-label="Enlarge video" title="Enlarge">⤢</button>`
+      : `<img src="${slot.file}" alt="" loading="lazy"${zoom}${fit}>`;
     return `<div class="${cls}" style="aspect-ratio:${ratio}">${media}</div>`;
   }
 
@@ -3895,10 +4703,6 @@ function renderModalText(index) {
 
   document.getElementById("modalDescription").textContent =
     localized.description;
-
-  document.getElementById("modalCoverCaption").textContent =
-    dict.modal_cover_caption;
-
 
   /* CATEGORY NAVIGATION */
 
@@ -3957,6 +4761,8 @@ function renderModalText(index) {
          target="_blank" rel="noopener noreferrer">
         <span>${s.link.label}</span> ↗
       </a>` : "";
+    const topLink = s.link && s.linkTop ? sectionLink : "";
+    const bottomLink = s.link && !s.linkTop ? sectionLink : "";
 
     const slots = resolveMedia(index, i, s, "slots");
     const gallery = slots.length ? `
@@ -3975,11 +4781,12 @@ function renderModalText(index) {
       <div class="modal-section-number">${n} / ${totalSec}</div>
       <h3 class="modal-section-title">${s.title}</h3>
       ${kicker}
+      ${topLink}
       ${meta}
       ${desc}
       ${points}
       ${note}
-      ${sectionLink}
+      ${bottomLink}
       ${gallery}
       ${videoRow}
     </section>`;
@@ -4003,22 +4810,6 @@ function openProject(index) {
   const p = projects[index];
 
   renderModalText(index);
-
-  const img = document.getElementById("modalImage");
-
-  /* COVER IMAGE — 先挂 onerror，再赋 src，避免竞态 */
-
-  img.onerror = () => {
-    img.style.display = "none";
-  };
-
-  if (p.image) {
-    img.src = p.image;
-    img.style.display = "block";
-  } else {
-    img.removeAttribute("src");
-    img.style.display = "none";
-  }
 
   /* OPEN MODAL */
 
@@ -4170,7 +4961,7 @@ function initContactDock() {
    把视频放进 assets/，然后在下面填路径，例如 "assets/intro.mp4"。
    留空则显示占位设计。 */
 
-const NOTE_VIDEO = "";
+const NOTE_VIDEO = "assets/intro.mp4";
 
 function initNoteVideo() {
   const video = document.getElementById("noteVideo");
@@ -4246,23 +5037,26 @@ function renderExplore() {
   }).join("");
 }
 
-document.getElementById("exploreList").addEventListener("click", e => {
-  const btn = e.target.closest(".explore-key");
-  if (!btn) return;
+const exploreListEl = document.getElementById("exploreList");
+if (exploreListEl) {
+  exploreListEl.addEventListener("click", e => {
+    const btn = e.target.closest(".explore-key");
+    if (!btn) return;
 
-  const i = Number(btn.dataset.index);
-  if (i === activeExplore) return;
-  activeExplore = i;
+    const i = Number(btn.dataset.index);
+    if (i === activeExplore) return;
+    activeExplore = i;
 
-  document.querySelectorAll("#exploreList .explore-key").forEach((b, k) => {
-    b.classList.toggle("is-active", k === i);
-    b.setAttribute("aria-pressed", String(k === i));
+    document.querySelectorAll("#exploreList .explore-key").forEach((b, k) => {
+      b.classList.toggle("is-active", k === i);
+      b.setAttribute("aria-pressed", String(k === i));
+    });
+
+    document.querySelectorAll("#explorePanel .explore-pane").forEach((p, k) => {
+      p.classList.toggle("is-active", k === i);
+    });
   });
-
-  document.querySelectorAll("#explorePanel .explore-pane").forEach((p, k) => {
-    p.classList.toggle("is-active", k === i);
-  });
-});
+}
 
 
 /* 05 — A LITTLE MESSAGE */
@@ -4299,6 +5093,439 @@ safeRun(initNoteVideo, "initNoteVideo");
 // 探索区再单独渲染一次，确保即使 applyLang 中途出错，02 区块也有内容
 safeRun(renderExplore, "renderExplore");
 safeRun(renderLetterCta, "renderLetterCta");
+
+/* 作品卡片封面：占位层是绝对定位、会盖住图片。图片加载成功后隐藏占位层，
+   让新封面显示出来；若加载失败，img 的 onerror 会隐藏图片，占位层自然保留作为降级。 */
+safeRun(() => {
+  document.querySelectorAll(".work-image").forEach(box => {
+    const img = box.querySelector("img");
+    const ph = box.querySelector(".work-placeholder");
+    if (!img || !ph) return;
+    const reveal = () => { ph.style.display = "none"; };
+    if (img.complete && img.naturalWidth > 0) reveal();   // 脚本执行前可能已加载完
+    else img.addEventListener("load", reveal);
+  });
+}, "workCover");
+
+/* 查看器：图片看完整原图 / 视频放大播放，Esc / 点背景 / 点关闭按钮退出 */
+safeRun(() => {
+  const box = document.getElementById("imageLightbox");
+  const view = document.getElementById("lightboxImage");
+  const video = document.getElementById("lightboxVideo");
+  const closeBtn = document.getElementById("lightboxClose");
+  if (!box || !view || !video || !closeBtn) return;
+  let previousOverflow = "";
+  let openedVideo = false;
+
+  const close = () => {
+    video.pause();
+    video.removeAttribute("src");
+    video.load();
+    video.style.display = "none";
+    view.style.display = "block";
+    view.removeAttribute("src");
+    openedVideo = false;
+    box.classList.remove("is-open");
+    box.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = previousOverflow;
+  };
+
+  const open = () => {
+    previousOverflow = document.body.style.overflow;
+    box.classList.add("is-open");
+    box.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  };
+
+  document.addEventListener("click", e => {
+    const zoomed = e.target.closest("img[data-zoom]");
+    if (zoomed) {
+      video.pause();
+      video.style.display = "none";
+      view.style.display = "block";
+      view.src = zoomed.dataset.zoom;
+      openedVideo = false;
+      open();
+      return;
+    }
+    const vz = e.target.closest("[data-video-zoom]");
+    if (vz) {
+      view.removeAttribute("src");
+      view.style.display = "none";
+      video.style.display = "block";
+      video.src = vz.dataset.videoZoom;
+      openedVideo = true;
+      open();
+      video.play().catch(() => {});
+      return;
+    }
+    if (e.target === box || e.target.closest("#lightboxClose")) close();
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && box.classList.contains("is-open")) close();
+  });
+}, "imageLightbox");
+
+/* ============================================================
+   THE LAST PAGE — interactive editorial ending
+   ============================================================ */
+window.LastPage = (() => {
+  "use strict";
+
+  /* ---- 留言送达配置 ------------------------------------------
+     已接入 Web3Forms：留言会真实发送到站主邮箱（无需后端）。
+     accessKey 来自 https://web3forms.com，与接收邮箱绑定。
+     如需更换接收邮箱，去 Web3Forms 后台改，或在后台重新生成 key。 */
+  const NOTE_FORM_CONFIG = {
+    accessKey: "a4a4072f-9cde-4ca8-8cb0-439735d28f17",
+    endpoint: "https://api.web3forms.com/submit",
+    subject: "A note from your portfolio"
+  };
+
+  const reduceMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  let dict = translations[currentLang] || translations.en;
+  let activeDoor = -1;
+  let threadReady = false;
+
+  const $ = id => document.getElementById(id);
+  const t = key => (dict[key] !== undefined ? dict[key] : (translations.en[key] || key));
+
+  /* ---------- 三扇门对应的内容 ---------- */
+  const DOORS = [
+    { kicker: "lp02_d1_kicker", title: "lp02_d1_title", body: ["lp02_d1_body1", "lp02_d1_body2"], cta: "lp02_d1_cta",
+      action: () => scrollTo("lp-note") },                       // 留言幕（原 #contact 已删除）
+    { kicker: "lp02_d2_kicker", title: "lp02_d2_title", body: ["lp02_d2_body1", "lp02_d2_body2"], cta: "lp02_d2_cta",
+      action: () => scrollTo("works") },                          // 现有作品区
+    { kicker: "lp02_d3_kicker", title: "lp02_d3_title", body: ["lp02_d3_body1", "lp02_d3_body2"], cta: "lp02_d3_cta",
+      action: () => scrollTo("lp-note") }                         // 留言章节
+  ];
+
+  function scrollTo(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  }
+
+  /* ---------- 章节淡入（进入视口时触发整章的 stagger） ---------- */
+  function initChapterReveal() {
+    const section = $("last-page");
+    if (!section) return;
+    if (!("IntersectionObserver" in window) || reduceMotion) {
+      section.classList.add("in-view");
+      return;
+    }
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { section.classList.add("in-view"); io.disconnect(); }
+      });
+    }, { threshold: 0, rootMargin: "0px 0px -12% 0px" });
+    io.observe(section);
+  }
+
+  /* ---------- 贯穿四章的粉色线条 ---------- */
+  function initThread() {
+    const svg = $("lpThread");
+    const path = $("lpThreadPath");
+    const section = $("last-page");
+    if (!svg || !path || !section) return;
+
+    function build() {
+      const w = section.clientWidth || window.innerWidth;
+      const h = section.offsetHeight || 1;
+      // 一条柔和的 S 形路径，从第一章边缘出发，穿过四章，落到底部
+      const d = [
+        `M ${w * 0.06} 0`,
+        `C ${w * 0.02} ${h * 0.12}, ${w * 0.14} ${h * 0.18}, ${w * 0.10} ${h * 0.30}`,
+        `S ${w * 0.03} ${h * 0.46}, ${w * 0.09} ${h * 0.56}`,
+        `S ${w * 0.15} ${h * 0.70}, ${w * 0.08} ${h * 0.80}`,
+        `S ${w * 0.05} ${h * 0.92}, ${w * 0.11} ${h}`
+      ].join(" ");
+      path.setAttribute("d", d);
+      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      const len = path.getTotalLength();
+      path.style.strokeDasharray = String(len);
+      path.style.strokeDashoffset = reduceMotion ? "0" : String(len);
+      threadReady = true;
+      updateThread();
+    }
+
+    function updateThread() {
+      if (!threadReady) return;
+      if (reduceMotion) { path.style.strokeDashoffset = "0"; return; }
+      const rect = section.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      // 进度：章节顶部进入视口底部 → 章节底部离开视口顶部
+      const total = rect.height + vh;
+      const passed = vh - rect.top;
+      const p = Math.max(0, Math.min(1, passed / total));
+      const len = path.getTotalLength();
+      path.style.strokeDashoffset = String(len * (1 - p));
+    }
+
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => { updateThread(); ticking = false; });
+    };
+
+    build();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", () => { build(); }, { passive: true });
+    // 图片/字体加载后高度可能变化，重算一次
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(build).catch(() => {});
+    window.addEventListener("load", build, { once: true });
+  }
+
+  /* ---------- 三扇门选择 / 返回 ---------- */
+  function renderDoor(i) {
+    const data = DOORS[i];
+    if (!data) return;
+    $("lpDetailKicker").textContent = t(data.kicker);
+    $("lpDetailTitle").textContent = t(data.title);
+    $("lpDetailBody").innerHTML = data.body.map(k => `<span>${t(k)}</span>`).join("");
+    $("lpDetailActionText").textContent = t(data.cta);
+    $("lpDetail").classList.add("is-open");
+  }
+
+  function initDoors() {
+    const grid = $("lpDoorsGrid");
+    const doors = grid ? Array.from(grid.querySelectorAll(".lp-door")) : [];
+    if (!grid || !doors.length) return;
+
+    doors.forEach((door, i) => {
+      door.addEventListener("click", () => {
+        const chosen = Number(door.dataset.lpDoor);
+        if (chosen === activeDoor) { resetDoors(); return; }
+        activeDoor = chosen;
+        doors.forEach((d, k) => {
+          const on = k === chosen;
+          d.classList.toggle("is-active", on);
+          d.setAttribute("aria-expanded", String(on));
+        });
+        grid.classList.add("is-dimmed");
+        renderDoor(chosen);
+      });
+    });
+
+    const back = $("lpBack");
+    if (back) back.addEventListener("click", resetDoors);
+
+    const action = $("lpDetailAction");
+    if (action) action.addEventListener("click", () => {
+      if (activeDoor >= 0 && DOORS[activeDoor]) DOORS[activeDoor].action();
+    });
+  }
+
+  function resetDoors() {
+    const grid = $("lpDoorsGrid");
+    activeDoor = -1;
+    if (grid) {
+      grid.classList.remove("is-dimmed");
+      grid.querySelectorAll(".lp-door").forEach(d => {
+        d.classList.remove("is-active");
+        d.setAttribute("aria-expanded", "false");
+      });
+    }
+    const detail = $("lpDetail");
+    if (detail) detail.classList.remove("is-open");
+  }
+
+  /* ---------- 章节跳转按钮 ---------- */
+  function initGoto() {
+    document.querySelectorAll("[data-lp-goto]").forEach(btn => {
+      btn.addEventListener("click", () => scrollTo(btn.getAttribute("data-lp-goto")));
+    });
+  }
+
+  /* ---------- 邮箱复制（复用 CONTACT_INFO） ---------- */
+  function initCopy() {
+    const btn = $("lpCopyEmail");
+    const label = $("lpEmailText");
+    const status = $("lpCopyStatus");
+    const email = (CONTACT_INFO && CONTACT_INFO.email) ? CONTACT_INFO.email : "";
+    if (label) label.textContent = email;
+    if (!btn || !email) return;
+
+    const show = (msg, ok) => {
+      if (!status) return;
+      status.textContent = msg;
+      status.classList.add("is-shown");
+      btn.classList.toggle("copied", !!ok);
+      window.clearTimeout(show._timer);
+      show._timer = window.setTimeout(() => {
+        status.classList.remove("is-shown");
+        btn.classList.remove("copied");
+      }, 2600);
+    };
+
+    const fallback = () => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = email;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        show(ok ? t("lp_copy_ok") : t("lp_copy_fail"), ok);
+      } catch (e) { show(t("lp_copy_fail"), false); }
+    };
+
+    btn.addEventListener("click", async () => {
+      if (navigator.clipboard && window.isSecureContext) {
+        try { await navigator.clipboard.writeText(email); show(t("lp_copy_ok"), true); }
+        catch (e) { fallback(); }
+      } else { fallback(); }
+    });
+
+    const gt = $("lpGetInTouch");
+    if (gt) gt.addEventListener("click", () => scrollTo("lp-note"));
+  }
+
+  /* ---------- 留言表单：校验 + 状态 + Honeypot + Web3Forms ---------- */
+  function initForm() {
+    const form = $("lpForm");
+    if (!form) return;
+    const status = $("lpFormStatus");
+    const success = $("lpFormSuccess");
+    const submit = $("lpSubmit");
+    const name = $("lpName"), email = $("lpEmail"), message = $("lpMessage");
+    const website = $("lpWebsite"); // honeypot
+
+    const setError = (field, on) => {
+      const wrap = field && field.closest(".lp-field");
+      if (wrap) wrap.classList.toggle("has-error", on);
+    };
+    const clearStatus = () => {
+      if (status) { status.classList.remove("is-shown", "is-error"); status.innerHTML = ""; }
+    };
+    const showStatus = (msg, isError) => {
+      if (!status) return;
+      status.innerHTML = "";
+      const line = document.createElement("span");
+      line.className = "lp-status-line";
+      line.textContent = msg;
+      status.appendChild(line);
+      status.classList.add("is-shown");
+      status.classList.toggle("is-error", !!isError);
+    };
+
+    [name, email, message].forEach(f => {
+      if (!f) return;
+      f.addEventListener("input", () => setError(f, false));
+    });
+
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      clearStatus();
+      [name, email, message].forEach(f => setError(f, false));
+
+      // honeypot: 机器人填了就静默丢弃
+      if (website && website.value.trim() !== "") return;
+
+      const msg = (message && message.value.trim()) || "";
+      const mail = (email && email.value.trim()) || "";
+      let valid = true;
+
+      if (!msg) { setError(message, true); valid = false; }
+      if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { setError(email, true); valid = false; }
+      if (!valid) {
+        if (!msg) showStatus(t("lp03_err_message"), true);
+        else showStatus(t("lp03_err_email"), true);
+        const bad = form.querySelector(".has-error input, .has-error textarea");
+        if (bad) bad.focus();
+        return;
+      }
+
+      const payload = {
+        name: (name && name.value.trim()) || "(not provided)",
+        email: mail || "(not provided)",
+        message: msg,
+        subject: NOTE_FORM_CONFIG.subject,
+        _replyto: mail || undefined
+      };
+
+      /* 情况 A：已配置 access key → 真实提交到 Web3Forms */
+      if (NOTE_FORM_CONFIG.accessKey) {
+        if (submit) { submit.disabled = true; }
+        showStatus(t("lp03_sending"), false);
+        try {
+          const body = new FormData();
+          body.append("access_key", NOTE_FORM_CONFIG.accessKey);
+          Object.keys(payload).forEach(k => {
+            if (payload[k] !== undefined && payload[k] !== null) body.append(k, payload[k]);
+          });
+          const res = await fetch(NOTE_FORM_CONFIG.endpoint, { method: "POST", body });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data && data.success === true) {
+            if (form) form.style.display = "none";
+            if (success) success.classList.add("is-shown");
+          } else {
+            showStatus(t("lp03_err_network"), true);
+          }
+        } catch (err) {
+          showStatus(t("lp03_err_network"), true);
+        } finally {
+          if (submit) submit.disabled = false;
+        }
+        return;
+      }
+
+      /* 情况 B：未配置 → mailto 兜底，明确不假装已发送 */
+      const subject = encodeURIComponent(NOTE_FORM_CONFIG.subject);
+      const lines = [
+        `From: ${payload.name}`,
+        `Email: ${payload.email}`,
+        "",
+        payload.message
+      ];
+      const body = encodeURIComponent(lines.join("\n"));
+      const to = (CONTACT_INFO && CONTACT_INFO.email) ? CONTACT_INFO.email : "";
+      showStatus(t("lp03_sending"), false);
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+      window.setTimeout(() => {
+        clearStatus();
+        if (status && status.classList.contains("is-shown") === false) {
+          // 保留安静：邮件应用已打开，不再显示误导性的"成功"
+        }
+      }, 1200);
+    });
+  }
+
+  /* ---------- 语言切换后刷新动态文案 ---------- */
+  function onLangChange(lang, newDict) {
+    dict = newDict || translations[lang] || translations.en;
+    if (activeDoor >= 0) renderDoor(activeDoor);
+    // 已打开邮件兜底状态时，把提示文案同步
+    const status = $("lpFormStatus");
+    if (status && status.classList.contains("is-shown") && status.textContent === t("lp03_sending")) {
+      status.textContent = t("lp03_sending");
+    }
+  }
+
+  function init() {
+    // 已配置 access key，隐藏"服务尚未接入"的提示
+    if (NOTE_FORM_CONFIG.accessKey) {
+      const cfgNote = $("lpConfigNote");
+      if (cfgNote) cfgNote.style.display = "none";
+    }
+    initChapterReveal();
+    initThread();
+    initDoors();
+    initGoto();
+    initCopy();
+    initForm();
+  }
+
+  return { init, onLangChange };
+})();
+
+safeRun(() => window.LastPage.init(), "lastPage");
 </script>
 
 </body>
