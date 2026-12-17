@@ -1804,6 +1804,138 @@ footer {
   object-fit: contain;
 }
 
+/* ============================================================
+   01 — STUDY IN VISUALS｜Editorial 杂志式排版
+   Korean Editorial / Soft Feminine / Minimalist
+   灰粉 · 雾粉 · 奶白 · 浅灰，充足留白，时尚杂志式层次
+   作用域内前缀 ed-，不影响其它板块
+   ============================================================ */
+
+.ed-section {
+  padding: 0 0 78px;
+  margin-bottom: 66px;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 25px;
+}
+.ed-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 10px; }
+
+.ed-head { max-width: 720px; margin: 0 0 44px; text-align: left; }
+.ed-head-top {
+  display: flex; align-items: center; justify-content: flex-start; gap: 14px;
+  margin-bottom: 20px;
+}
+.ed-project-no {
+  font-size: 9px; letter-spacing: 3px; font-weight: 600;
+  color: var(--ink); text-transform: uppercase;
+  padding: 5px 12px; border: 1px solid var(--pink);
+  background: var(--pink-light);
+}
+.ed-count { font-family: var(--serif); font-size: 12px; color: #b28e98; letter-spacing: 2px; }
+.ed-kicker {
+  font-size: 9px; letter-spacing: 3.5px; text-transform: uppercase;
+  color: #b28e98; margin: 0 0 14px; font-weight: 600;
+}
+.ed-title {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(25px, 3.5vw, 38px); line-height: 1.18;
+  margin: 10px 0 15px; color: var(--ink);
+}
+.ed-subtitle {
+  font-family: var(--serif); font-style: italic;
+  font-size: clamp(15px, 2.4vw, 21px); color: #a98b93;
+  margin: 0 0 18px;
+}
+.ed-desc {
+  font-size: 12px; line-height: 2; color: var(--muted);
+  margin: 0 0 25px; max-width: 620px;
+}
+.ed-tools {
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-top: 20px; padding: 7px 16px;
+  border: 1px solid var(--line); border-radius: 999px;
+  font-size: 10px; letter-spacing: 1px; color: var(--muted);
+}
+.ed-tools-label {
+  font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: #b28e98;
+}
+.ed-note {
+  font-size: 10.5px; line-height: 1.9; color: #a98b93; font-style: italic;
+  margin: 14px 0 0; max-width: 620px;
+}
+
+/* 图格：按原图比例、contain 不裁切、点击放大、悬停轻微放大 */
+.ed-fig {
+  margin: 0; position: relative; overflow: hidden;
+  background: var(--pink-light);
+  display: grid; place-items: center;
+  transition: box-shadow .5s ease;
+}
+.ed-fig-media {
+  width: 100%; height: 100%;
+  display: grid; place-items: center; overflow: hidden;
+}
+.ed-fig img {
+  display: block; width: 100%; height: 100%;
+  object-fit: contain;
+  transition: transform .7s cubic-bezier(.2,.7,.2,1);
+}
+.ed-fig[data-zoom], .ed-fig img[data-zoom] { cursor: zoom-in; }
+.ed-fig:not(.is-pending):hover { box-shadow: 0 18px 46px rgba(120,95,100,.18); }
+.ed-fig:not(.is-pending):hover img { transform: scale(1.045); }
+.ed-fig figcaption {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 22px 16px 12px;
+  font-size: 9px; letter-spacing: 1.6px; text-transform: uppercase;
+  color: #fff; text-align: center;
+  background: linear-gradient(transparent, rgba(40,32,35,.55));
+  opacity: 0; transform: translateY(6px);
+  transition: opacity .4s ease, transform .4s ease;
+  pointer-events: none;
+}
+.ed-fig:hover figcaption { opacity: 1; transform: translateY(0); }
+.ed-pending {
+  font-size: 12px; line-height: 1.9; letter-spacing: 1px;
+  color: #9c848a; text-align: center; padding: 24px;
+}
+.ed-fig.is-pending { border: 1px dashed var(--pink); background: #f4ecec; }
+
+/* 布局 01：两张图规整左右并排 */
+.ed-duo {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 22px;
+  align-items: start; max-width: 860px; margin: 0;
+}
+.ed-duo-main, .ed-duo-side { width: 100%; }
+
+/* 布局 02：完整封面，满宽展示 */
+.ed-wide { max-width: 920px; margin: 0; }
+.ed-wide-figure { width: 100%; }
+
+/* 布局 03：两张海报规整左右并排 */
+.ed-stagger {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 22px;
+  align-items: start; max-width: 860px; margin: 0;
+}
+.ed-stagger-a, .ed-stagger-b { width: 100%; }
+
+/* 布局 04：Campaign 三张竖屏一横排 + 横屏单独第二排 */
+.ed-campaign { max-width: 1040px; margin: 0; }
+.ed-campaign-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  align-items: start; margin-bottom: 24px;
+}
+.ed-campaign-portrait { width: 100%; }
+.ed-campaign-wide { width: 100%; }
+.ed-campaign-landscape { width: 100%; }
+
+/* 移动端：全部单列、取消错落偏移 */
+@media(max-width:650px) {
+  .ed-section { padding-bottom: 52px; margin-bottom: 44px; }
+  .ed-head { margin-bottom: 30px; }
+  .ed-title { font-size: 26px; }
+  .ed-duo, .ed-stagger { grid-template-columns: 1fr; gap: 18px; }
+  .ed-campaign-grid { grid-template-columns: 1fr; gap: 18px; margin-bottom: 18px; }
+}
+
 /* TAGS */
 
 .modal-tags {
@@ -4032,14 +4164,14 @@ const projects = [
     en: {
       category: "VISUAL DESIGN · CANVA",
       title: "A Study in Visuals",
-      description: "A collection of poster designs exploring visual hierarchy, typography, color and communication. Created with Canva, with attention to clarity and visual consistency.",
-      tags: ["Canva","Graphic Design","Visual Communication"]
+      description: "A collection of visual experiments, creative explorations and communication design. Exploring the intersection of visual storytelling, creative expression and digital design.",
+      tags: ["Canva","ChatGPT","Muse","Visual Communication"]
     },
     zh: {
       category: "视觉设计 · CANVA",
       title: "视觉设计习作",
-      description: "围绕视觉层级、字体搭配、色彩情绪与信息传达展开的海报设计合集，使用 Canva 完成，注重版面清晰度与整体一致性。",
-      tags: ["Canva","平面设计","视觉传达"]
+      description: "一组视觉实验、创意探索与传播设计作品。探索视觉叙事、创意表达与数字设计之间的交汇。",
+      tags: ["Canva","ChatGPT","Muse","视觉传达"]
     },
     image: "assets/poster.png"
   },
@@ -4211,50 +4343,112 @@ function toggleLang() {
    以后放图/放视频：把 file 填上即可，例如 { ratio: "4/3", file: "assets/p1-1.jpg" }   */
 
 const projectCollections = [
-  /* 01 — 视觉设计 */
+  /* 01 — 视觉设计｜Editorial 四项目重构 */
   {
     en: [
       {
-        title: "Furniture Brand Promotion",
-        desc: "Promotional visuals for a furniture manufacturer, built around product presentation and a clean commercial look.",
-        slots: [{ ratio: "3/4", file: "assets/furniture-1.jpg", zoom: true }, { ratio: "3/4", file: "assets/furniture-2.png", zoom: true }]
+        editorial: true, layout: "duo",
+        projectNo: "PROJECT 01",
+        kicker: "BRAND VISUAL EXPLORATION",
+        title: "Brand Visual Exploration",
+        desc: "AI-generated promotional visuals for a furniture brand, exploring brand aesthetics, product presentation and visual storytelling.",
+        tools: "ChatGPT / Canva",
+        pieces: [
+          { label: "Main Visual", ratio: "3/4", file: "assets/furniture-2.png", zoom: true },
+          { label: "Supporting Visual", ratio: "3/4", file: "assets/furniture-3.png", zoom: true }
+        ]
       },
       {
-        title: "Campus Event & Official Account Covers",
-        desc: "Cover designs for the school's WeChat Official Account.",
-        slots: [{ ratio: "2097/890", file: "assets/official-cover.jpg", zoom: true }]
+        editorial: true, layout: "wide",
+        projectNo: "PROJECT 02",
+        kicker: "SOCIAL MEDIA COVER DESIGN",
+        title: "Social Media Cover Design",
+        desc: "Social media cover design focused on visual hierarchy, information presentation and digital content communication.",
+        tools: "Canva",
+        pieces: [
+          { label: "WeChat Official Account Cover", ratio: "2097/890", file: "assets/official-cover.jpg", zoom: true }
+        ]
       },
       {
-        title: "Birthday Posters & Album Design",
-        desc: "Birthday posters and album-related designs made around an idol theme.",
-        slots: [{ ratio: "3/4", file: "assets/birthday-poster.png", zoom: true }]
+        editorial: true, layout: "stagger",
+        projectNo: "PROJECT 03",
+        kicker: "CREATIVE POSTER DESIGN",
+        title: "Creative Poster Design",
+        desc: "A collection of personal poster designs exploring visual storytelling through typography, color composition and portrait imagery.",
+        tools: "Canva",
+        pieces: [
+          { label: "Birthday Poster", caption: "Birthday Poster · Shen Wei 1107", ratio: "3/4", file: "assets/birthday-poster.png", zoom: true },
+          { label: "Portrait Poster", caption: "Portrait Poster · Shen Wei", ratio: "3/4", file: "assets/portrait-poster.png", zoom: true }
+        ]
       },
       {
-        title: "Marketing Promotional Visual",
-        desc: "A promotional visual made with AI tools, exploring how to turn a marketing message into a clear, striking image.",
-        slots: [{ ratio: "4/5", file: "assets/marketing-promo.png", zoom: true }]
+        editorial: true, layout: "campaign",
+        projectNo: "PROJECT 04",
+        kicker: "INTEGRATED MARKETING CAMPAIGN",
+        title: "The Future of Work",
+        subtitle: "Rethinking the Modern Workplace",
+        desc: "A self-initiated integrated marketing campaign exploring the future of workplace through visual communication and multi-channel promotional materials.",
+        tools: "Muse",
+        note: "Self-initiated Concept Campaign.",
+        pieces: [
+          { label: "Key Visual", ratio: "2480/3508", file: "assets/campaign-key-visual.jpg", zoom: true },
+          { label: "Social Media Post", ratio: "2160/2700", file: "assets/campaign-social.jpg", zoom: true },
+          { label: "Event Invitation", ratio: "3508/2480", file: "assets/campaign-invitation.jpg", zoom: true },
+          { label: "Newsletter", ratio: "2480/3508", file: "assets/campaign-newsletter.jpg", zoom: true }
+        ]
       }
     ],
     zh: [
       {
-        title: "家具品牌宣传视觉",
-        desc: "为家具厂制作的宣传视觉，围绕产品呈现与干净的商业观感展开。",
-        slots: [{ ratio: "3/4", file: "assets/furniture-1.jpg", zoom: true }, { ratio: "3/4", file: "assets/furniture-2.png", zoom: true }]
+        editorial: true, layout: "duo",
+        projectNo: "PROJECT 01",
+        kicker: "品牌视觉探索",
+        title: "品牌视觉探索",
+        desc: "为家具品牌制作的 AI 生成宣传视觉，探索品牌美学、产品呈现与视觉叙事。",
+        tools: "ChatGPT / Canva",
+        pieces: [
+          { label: "主视觉", ratio: "3/4", file: "assets/furniture-2.png", zoom: true },
+          { label: "辅助视觉", ratio: "3/4", file: "assets/furniture-3.png", zoom: true }
+        ]
       },
       {
-        title: "校园活动与公众号封面",
-        desc: "学校公众号的封面设计。",
-        slots: [{ ratio: "2097/890", file: "assets/official-cover.jpg", zoom: true }]
+        editorial: true, layout: "wide",
+        projectNo: "PROJECT 02",
+        kicker: "社交媒体封面设计",
+        title: "社交媒体封面设计",
+        desc: "聚焦视觉层级、信息呈现与数字内容传播的社交媒体封面设计。",
+        tools: "Canva",
+        pieces: [
+          { label: "微信公众号封面", ratio: "2097/890", file: "assets/official-cover.jpg", zoom: true }
+        ]
       },
       {
-        title: "生日海报与专辑设计",
-        desc: "围绕偶像主题创作的生日海报与专辑相关设计。",
-        slots: [{ ratio: "3/4", file: "assets/birthday-poster.png", zoom: true }]
+        editorial: true, layout: "stagger",
+        projectNo: "PROJECT 03",
+        kicker: "创意海报设计",
+        title: "创意海报设计",
+        desc: "个人创作的海报设计合集，通过字体设计、色彩构成与人物视觉表达探索视觉叙事。",
+        tools: "Canva",
+        pieces: [
+          { label: "生日海报", caption: "生日海报 · 申惟 1107", ratio: "3/4", file: "assets/birthday-poster.png", zoom: true },
+          { label: "人物海报", caption: "人物海报 · 申惟", ratio: "3/4", file: "assets/portrait-poster.png", zoom: true }
+        ]
       },
       {
-        title: "营销宣传图（AI 制作）",
-        desc: "使用 AI 工具制作的营销宣传图，探索如何把营销信息转化为清晰、有冲击力的画面。",
-        slots: [{ ratio: "4/5", file: "assets/marketing-promo.png", zoom: true }]
+        editorial: true, layout: "campaign",
+        projectNo: "PROJECT 04",
+        kicker: "整合营销活动",
+        title: "The Future of Work",
+        subtitle: "Rethinking the Modern Workplace",
+        desc: "一个自发的整合营销概念活动，通过视觉传播与多渠道宣传物料探索未来办公空间。",
+        tools: "Muse",
+        note: "自发概念项目。",
+        pieces: [
+          { label: "主视觉", ratio: "2480/3508", file: "assets/campaign-key-visual.jpg", zoom: true },
+          { label: "社交媒体帖", ratio: "2160/2700", file: "assets/campaign-social.jpg", zoom: true },
+          { label: "活动邀请函", ratio: "3508/2480", file: "assets/campaign-invitation.jpg", zoom: true },
+          { label: "电子简报", ratio: "2480/3508", file: "assets/campaign-newsletter.jpg", zoom: true }
+        ]
       }
     ]
   },
@@ -4663,6 +4857,84 @@ function renderSlot(slot, kind, dict) {
 }
 
 
+/* ============================================================
+   01 — STUDY IN VISUALS｜Editorial 杂志式单项目渲染
+   仅用于第一个作品；图片按原图比例 contain 展示，不裁切、不变形，
+   点击调用现有 lightbox 放大。四种 layout 各不相同。
+   ============================================================ */
+
+function edFigure(piece, cls) {
+  const ratio = piece.ratio || "4/5";
+  const zoom = piece.zoom && piece.file ? ` data-zoom="${piece.file}"` : "";
+  const img = piece.file
+    ? `<img src="${piece.file}" alt="${piece.label || ""}" loading="eager"${zoom}>`
+    : `<div class="ed-pending">${(piece.pending || "").replace(/\n/g, "<br>")}</div>`;
+  const cap = piece.caption || piece.label
+    ? `<figcaption>${piece.caption || piece.label}</figcaption>` : "";
+  return `<figure class="ed-fig ${cls || ""}${piece.file ? "" : " is-pending"}" style="aspect-ratio:${ratio}">
+    <div class="ed-fig-media">${img}</div>${cap ? cap : ""}
+  </figure>`;
+}
+
+function renderEditorial(s, i, total, dict) {
+  const n = String(i + 1).padStart(2, "0");
+  const tot = String(total).padStart(2, "0");
+  const pieces = s.pieces || [];
+  const tools = s.tools
+    ? `<div class="ed-tools"><span class="ed-tools-label">Tools</span><span>${s.tools}</span></div>` : "";
+  const note = s.note ? `<p class="ed-note">${s.note}</p>` : "";
+
+  let gallery = "";
+  const layout = s.layout || "duo";
+
+  if (layout === "duo") {
+    gallery = `<div class="ed-gallery ed-duo">
+      ${edFigure(pieces[0], "ed-duo-main")}
+      ${edFigure(pieces[1], "ed-duo-side")}
+    </div>`;
+  } else if (layout === "wide") {
+    gallery = `<div class="ed-gallery ed-wide">
+      ${edFigure(pieces[0], "ed-wide-figure")}
+    </div>`;
+  } else if (layout === "stagger") {
+    gallery = `<div class="ed-gallery ed-stagger">
+      ${edFigure(pieces[0], "ed-stagger-a")}
+      ${edFigure(pieces[1], "ed-stagger-b")}
+    </div>`;
+  } else if (layout === "campaign") {
+    gallery = `<div class="ed-gallery ed-campaign">
+      <div class="ed-campaign-grid">
+        ${edFigure(pieces[0], "ed-campaign-portrait")}
+        ${edFigure(pieces[1], "ed-campaign-portrait")}
+        ${edFigure(pieces[3], "ed-campaign-portrait")}
+      </div>
+      <div class="ed-campaign-wide">
+        ${edFigure(pieces[2], "ed-campaign-landscape")}
+      </div>
+    </div>`;
+  }
+
+  const subtitle = s.subtitle
+    ? `<p class="ed-subtitle">${s.subtitle}</p>` : "";
+
+  return `<section class="ed-section ed-layout-${layout}" id="modal-section-${i}">
+    <div class="ed-head">
+      <div class="ed-head-top">
+        <span class="ed-project-no">${s.projectNo || "PROJECT " + n}</span>
+        <span class="ed-count">${n} / ${tot}</span>
+      </div>
+      <p class="ed-kicker">${s.kicker || ""}</p>
+      <h3 class="ed-title">${s.title}</h3>
+      ${subtitle}
+      <p class="ed-desc">${s.desc || ""}</p>
+      ${tools}
+      ${note}
+    </div>
+    ${gallery}
+  </section>`;
+}
+
+
 /* 中英两套分类文案各自带 slots / videos，但图片视频路径两种语言应该完全一样。
    这里做互通：哪一边填了 file 就用哪一边，另一边自动跟随 —— 只需在一处填写。 */
 function resolveMedia(index, i, sec, key) {
@@ -4725,6 +4997,17 @@ function renderModalText(index) {
 
   const container = document.getElementById("modalSections");
   const totalSec = String(sections.length).padStart(2, "0");
+
+  /* 01 — STUDY IN VISUALS：杂志式 Editorial 布局，仅作用于第一个作品，
+     其它作品沿用下方统一的分类卡片逻辑，互不影响。 */
+  if (index === 0 && sections.some(s => s.editorial)) {
+    container.innerHTML = sections.map((s, i) =>
+      renderEditorial(s, i, sections.length, dict)
+    ).join("");
+    document.getElementById("modalTags").innerHTML =
+      localized.tags.map(tag => `<span>${tag}</span>`).join("");
+    return;
+  }
 
   container.innerHTML = sections.map((s, i) => {
 
